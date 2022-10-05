@@ -1,3 +1,4 @@
 import React from 'react';
+import './index.scss';
 
-export default ({ title }: { title: string }) => <h1>{title}</h1>;
+export default ({ title }: { title: string }) => <div className="eeee">ddd</div>;
