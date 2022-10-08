@@ -1,0 +1,116 @@
+// The prefix to use on all css classes from ant.
+$aideal-prefix: 'aideal';
+
+// 预置颜色
+$red: #f53f3f !default;
+$orangered: #f77234 !default;
+$orange: #ff7d00 !default;
+$gold: #f7ba1e !default;
+$yellow: #fadc19 !default;
+$lime: #9fdb1d !default;
+$green: #00b42a !default;
+$cyan: #14c9c9 !default; //青色
+$blue: #3491fa !default;
+$arcoblue: #165dff !default; //蓝绿色
+$purple: #722ed1 !default;
+$pinkpurple: #d91ad9 !default;
+$magenta: #f5319d !default; //品红
+
+$gray-1: #f7f8fa !default;
+$gray-2: #f2f3f5 !default;
+$gray-3: #e5e6eb !default;
+$gray-4: #c9cdd4 !default;
+$gray-5: #a9aeb8 !default;
+$gray-6: #86909c !default;
+$gray-7: #6b7785 !default;
+$gray-8: #4e5969 !default;
+$gray-9: #272e3b !default;
+$gray-10: #1d2129 !default;
+
+// 命名具有具体含义，从预置颜色取值
+$primary: $arcoblue !default;
+$secondary: $gray-7 !default;
+$success: $green !default;
+$info: $cyan !default;
+$warning: $yellow !default;
+$danger: $red !default;
+$transparent: transparent !default;
+
+// @font-family: 'nunito_for_arco', 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB',
+//   'Microsoft YaHei', '微软雅黑', Arial, sans-serif;
+$Font-family: Inter, -apple-system, BlinkMacSystemFont, PingFang SC, Hiragino Sans GB, noto sans,
+  Microsoft YaHei, Helvetica Neue, Helvetica, Arial, sans-serif;
+
+// fontSize
+/******** fontSize *******/
+$font-size-base: 16px !default; // Assumes the browser default, typically `16px`
+$font-size-lg: $font-size-base * 1.25 !default;
+$font-size-sm: $font-size-base * 0.875 !default;
+$font-size-root: null !default;
+
+/******** fontColor *******/
+$font-color: $gray-9 !default;
+
+/******** fontWeight ********/
+$font-weight-100: 100 !default;
+$font-weight-200: 200 !default;
+$font-weight-300: 300 !default;
+$font-weight-400: 400 !default;
+$font-weight-500: 500 !default;
+$font-weight-600: 600 !default;
+$font-weight-700: 700 !default;
+$font-weight-800: 800 !default;
+$font-weight-900: 900 !default;
+
+/******** lineHeight ********/
+$line-height-base: 1.5 !default;
+$line-height-lg: 2 !default;
+$line-height-sm: 1.25 !default;
+
+/******** titleSize ********/
+$h1-font-size: $font-size-base * 2.5 !default;
+$h2-font-size: $font-size-base * 2 !default;
+$h3-font-size: $font-size-base * 1.75 !default;
+$h4-font-size: $font-size-base * 1.5 !default;
+$h5-font-size: $font-size-base * 1.25 !default;
+$h6-font-size: $font-size-base !default;
+
+/******** borderSize *******/
+$border-none: 0 !default;
+$border-1: 1px !default;
+$border-2: 2px !default;
+$border-3: 3px !default;
+$border-4: 4px !default;
+$border-5: 5px !default;
+
+/******** radius *******/
+$border-radius-none: 0 !default;
+$border-radius-small: 2px !default;
+$border-radius-medium: 4px !default;
+$border-radius-large: 8px !default;
+$border-radius-circle: 50% !default;
+
+/******** shadow distance *******/
+$shadow-distance-none: 0 !default;
+$shadow-distance-1: 1px !default;
+$shadow-distance-2: 2px !default;
+$shadow-distance-3: 3px !default;
+$shadow-distance-4: 4px !default;
+
+/******** opacity *******/
+$opacity-none: 0;
+$opacity-1: 10%;
+$opacity-2: 20%;
+$opacity-3: 30%;
+$opacity-4: 40%;
+$opacity-5: 50%;
+$opacity-6: 60%;
+$opacity-7: 70%;
+$opacity-8: 80%;
+$opacity-9: 90%;
+$opacity-10: 100%;
+
+// 边框 和 border radius
+/******** shadow distance *******/
+// $border-width: 1px !default;
+// $border-color: $gray-300 !default;

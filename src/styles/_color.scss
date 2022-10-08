@@ -1,0 +1,106 @@
+// $red-1: lighten(#f53f3f, 10%);
+// $red-2: lighten(#f53f3f, 20%);
+// $red-3: lighten(#f53f3f, 30%);
+// $red-4: lighten(#f53f3f, 40%);
+// $red-5: lighten(#f53f3f, 50%);
+// $red-6: #f53f3f;
+// $red-7: darken(#f53f3f, 70%);
+// $red-8: darken(#f53f3f, 80%);
+// $red-9: darken(#f53f3f, 90%);
+// $red-10: darken(#f53f3f, 100%);
+
+// 预置颜色
+$red: #f53f3f;
+$orangered: #f77234;
+$orange: #ff7d00;
+$gold: #f7ba1e;
+$yellow: #fadc19;
+$lime: #9fdb1d;
+$green: #00b42a;
+$cyan: #14c9c9; //青色
+$blue: #3491fa;
+$arcoblue: #165dff; //蓝绿色
+$purple: #722ed1;
+$pinkpurple: #d91ad9;
+$magenta: #f5319d; //品红
+
+$gray-1: #f7f8fa;
+$gray-2: #f2f3f5;
+$gray-3: #e5e6eb;
+$gray-4: #c9cdd4;
+$gray-5: #a9aeb8;
+$gray-6: #86909c;
+$gray-7: #6b7785;
+$gray-8: #4e5969;
+$gray-9: #272e3b;
+$gray-10: #1d2129;
+
+// 命名具有具体含义，从预置颜色取值
+$primary: $arcoblue !default;
+$secondary: $gray-7 !default;
+$success: $green !default;
+$info: $cyan !default;
+$warning: $yellow !default;
+$danger: $red !default;
+$transparent: transparent !default;
+
+// @font-family: 'nunito_for_arco', 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB',
+//   'Microsoft YaHei', '微软雅黑', Arial, sans-serif;
+$Font-family: Inter, -apple-system, BlinkMacSystemFont, PingFang SC, Hiragino Sans GB, noto sans,
+  Microsoft YaHei, Helvetica Neue, Helvetica, Arial, sans-serif;
+
+// fontSize
+/******** fontSize *******/
+$font-size-base: 16px !default; // Assumes the browser default, typically `16px`
+$font-size-lg: $font-size-base * 1.25 !default;
+$font-size-sm: $font-size-base * 0.875 !default;
+$font-size-root: null !default;
+
+/******** fontColor *******/
+$font-color: $gray-9 !default;
+
+/******** fontWeight ********/
+$font-weight-100: 100;
+$font-weight-200: 200;
+$font-weight-300: 300;
+$font-weight-400: 400;
+$font-weight-500: 500;
+$font-weight-600: 600;
+$font-weight-700: 700;
+$font-weight-800: 800;
+$font-weight-900: 900;
+
+/******** lineHeight ********/
+$line-height-base: 1.5 !default;
+$line-height-lg: 2 !default;
+$line-height-sm: 1.25 !default;
+
+/******** titleSize ********/
+$h1-font-size: $font-size-base * 2.5 !default;
+$h2-font-size: $font-size-base * 2 !default;
+$h3-font-size: $font-size-base * 1.75 !default;
+$h4-font-size: $font-size-base * 1.5 !default;
+$h5-font-size: $font-size-base * 1.25 !default;
+$h6-font-size: $font-size-base !default;
+
+/******** borderSize *******/
+$border-none: 0;
+$border-1: 1px;
+$border-2: 2px;
+$border-3: 3px;
+$border-4: 4px;
+$border-5: 5px;
+
+/******** radius *******/
+$border-radius-none: 0;
+$border-radius-small: 2px;
+$border-radius-medium: 4px;
+$border-radius-large: 8px;
+$border-radius-circle: 50%;
+
+/******** shadow distance *******/
+$shadow-distance-none: 0;
+$shadow-distance-1: 1px;
+$shadow-distance-2: 2px;
+$shadow-distance-3: 3px;
+$shadow-distance-4: 4px;

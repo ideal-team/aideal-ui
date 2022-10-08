@@ -1,0 +1,39 @@
+@mixin button-size($padding-y, $padding-x, $font-size, $border-radius) {
+  padding: $padding-y $padding-x;
+  font-size: $font-size;
+  border-radius: $border-radius;
+}
+
+@mixin button-style(
+  $background,
+  $border,
+  $color,
+  $hover-background: lighten($background, 7.5%),
+  $hover-border: lighten($border, 10%),
+  $hover-color: $color
+) {
+  color: $color;
+  background: $background;
+  border-color: $border;
+  transition: all $animate-time $animate-type;
+
+  &:hover {
+    color: $hover-color;
+    background: lighten($hover-background, 7.5%);
+    border-color: lighten($hover-border, 10%);
+  }
+
+  &:focus,
+  &.focus {
+    color: $hover-color;
+    background: lighten($hover-background, 7.5%);
+    border-color: lighten($hover-border, 10%);
+  }
+
+  &:disabled,
+  &.disabled {
+    color: $color;
+    background: $background;
+    border-color: $border;
+  }
+}

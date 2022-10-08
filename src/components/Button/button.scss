@@ -1,0 +1,32 @@
+@import '../../styles/variables';
+@import './token';
+
+$btn-prefix-cls: #{$aideal-prefix}-btn;
+
+.#{$btn-prefix-cls} {
+  // color: red;
+  position: relative;
+  display: inline-block;
+  font-weight: $btn-font-weight;
+  line-height: $btn-line-height;
+  white-space: nowrap;
+  text-align: center;
+  background-image: none;
+  border: $btn-border-width solid transparent;
+  box-shadow: $btn-shadow;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  user-select: none;
+  outline: none;
+
+  &.disables,
+  &[disabled] {
+      cursor: not-allowed;
+      opacity: $btn-disabled-opacity;
+      box-shadow: none;
+
+      >* {
+          pointer-events: none;
+      }
+  }
+}
