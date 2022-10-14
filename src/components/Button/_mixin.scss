@@ -5,35 +5,36 @@
 }
 
 @mixin button-style(
+  $border-color,
   $background,
-  $border,
   $color,
-  $hover-background: lighten($background, 7.5%),
-  $hover-border: lighten($border, 10%),
-  $hover-color: $color
+  $hover-background: lighten($background, 2.5%),
+  $hover-border: lighten($border-color, 2%),
+  $hover-color: $color,
+  $border-style: solid
 ) {
   color: $color;
   background: $background;
-  border-color: $border;
-  transition: all $animate-time $animate-type;
+  border: 1px $border-color $border-style;
+  // transition: all $animate-time $animate-type;
 
   &:hover {
     color: $hover-color;
     background: lighten($hover-background, 7.5%);
-    border-color: lighten($hover-border, 10%);
+    border: 1px lighten($border-color, 10%) $border-style;
   }
 
   &:focus,
   &.focus {
     color: $hover-color;
     background: lighten($hover-background, 7.5%);
-    border-color: lighten($hover-border, 10%);
+    border: 1px lighten($border-color, 10%) $border-style;
   }
 
   &:disabled,
   &.disabled {
     color: $color;
     background: $background;
-    border-color: $border;
+    border-color: 1px lighten($border-color, 10%) $border-style;
   }
 }

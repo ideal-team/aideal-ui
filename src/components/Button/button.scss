@@ -1,10 +1,10 @@
 @import '../../styles/variables';
+@import './mixin';
 @import './token';
 
 $btn-prefix-cls: #{$aideal-prefix}-btn;
 
 .#{$btn-prefix-cls} {
-  // color: red;
   position: relative;
   display: inline-block;
   font-weight: $btn-font-weight;
@@ -29,4 +29,49 @@ $btn-prefix-cls: #{$aideal-prefix}-btn;
           pointer-events: none;
       }
   }
+}
+
+// 按钮大小
+.#{$btn-prefix-cls}-small {
+  @include button-size($btn-padding-y-sm, $btn-padding-x-sm, $btn-font-size-sm, $btn-border-radius-sm)
+}
+
+.#{$btn-prefix-cls}-middle {
+  @include button-size($btn-padding-y-mi, $btn-padding-x-mi, $btn-font-size-mi, $btn-border-radius-mi)
+}
+
+.#{$btn-prefix-cls}-large {
+  @include button-size($btn-padding-y-lg, $btn-padding-x-lg, $btn-font-size-lg, $btn-border-radius-lg)
+}
+
+// $border,
+// $background,
+// $color,
+// $hover-background: lighten($background, 2.5%),
+// $hover-border: lighten($border, 2%),
+// $hover-color: $color
+// 按钮样式
+// primary
+.#{$btn-prefix-cls}-primary{
+  @include button-style($btn-primary-border-color, $btn-primary-background-color, $btn-primary-color-text)
+}
+
+// secondary
+.#{$btn-prefix-cls}-secondary{
+  @include button-style($btn-secondary-border-color, $btn-secondary-background-color, $btn-secondary-color-text, $hover-background: darken($btn-secondary-background-color, 10%),  $hover-border:darken($btn-secondary-background-color, 10%))
+}
+
+// dashed
+.#{$btn-prefix-cls}-dashed{
+  @include button-style($btn-dashed-border-color, $btn-dashed-background-color, $btn-dashed-color-text, $hover-background: darken($btn-secondary-background-color, 10%),  $hover-border:darken($btn-secondary-background-color, 10%), $border-style: dashed)
+}
+
+// dashed
+.#{$btn-prefix-cls}-outline{
+  @include button-style($btn-outline-border-color, $btn-outline-background-color, $btn-outline-color-text, )
+}
+
+// text
+.#{$btn-prefix-cls}-text{
+  @include button-style($btn-text-border-color, $btn-text-background-color, $btn-text-color-text)
 }

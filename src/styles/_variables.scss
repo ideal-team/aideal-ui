@@ -15,6 +15,8 @@ $arcoblue: #165dff !default; //蓝绿色
 $purple: #722ed1 !default;
 $pinkpurple: #d91ad9 !default;
 $magenta: #f5319d !default; //品红
+$white: #ffffff !default;
+$black: #000000 !default;
 
 $gray-1: #f7f8fa !default;
 $gray-2: #f2f3f5 !default;
@@ -29,7 +31,7 @@ $gray-10: #1d2129 !default;
 
 // 命名具有具体含义，从预置颜色取值
 $primary: $arcoblue !default;
-$secondary: $gray-7 !default;
+$secondary: $gray-3 !default;
 $success: $green !default;
 $info: $cyan !default;
 $warning: $yellow !default;

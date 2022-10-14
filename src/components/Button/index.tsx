@@ -56,11 +56,11 @@ export type ButtonProps = Partial<NativeButtonProps & AnchorButtonProps>;
 const Button: FC<ButtonProps> = (props) => {
   const {
     className,
-    type = 'default',
+    type = 'primary',
     disabled,
     // TODO 从全局 config 获取 prefixCls
     prefixCls: customizePrefixCls,
-    size,
+    size = 'middle',
     // loading,
     onClick,
     children,

@@ -1,7 +1,51 @@
 @import '../../styles//variables';
 
+// 基础属性
 $btn-font-weight: $font-weight-400;
 $btn-line-height: $line-height-base;
+
 $btn-border-width: $border-1;
 $btn-shadow: 0 2px 0 rgba(0, 0, 0, 0.015);
 $btn-disabled-opacity: $opacity-6;
+
+// 不同大小的 padding font-size border-radius
+$btn-padding-x-sm: 14px;
+$btn-padding-y-sm: 2px;
+$btn-font-size-sm: 14px;
+$btn-border-radius-sm: 2px;
+
+$btn-padding-x-mi: 18px;
+$btn-padding-y-mi: 4px;
+$btn-font-size-mi: 14px;
+$btn-border-radius-mi: 2px;
+
+$btn-padding-x-lg: 22px;
+$btn-padding-y-lg: 6px;
+$btn-font-size-lg: 14px;
+$btn-border-radius-lg: 2px;
+
+// background border color
+// primary
+$btn-primary-border-color: $primary;
+$btn-primary-background-color: $primary;
+$btn-primary-color-text: $white;
+
+// secondary
+$btn-secondary-border-color: $secondary;
+$btn-secondary-background-color: $secondary;
+$btn-secondary-color-text: $black;
+
+// dashed
+$btn-dashed-border-color: $black;
+$btn-dashed-background-color: $secondary;
+$btn-dashed-color-text: $black;
+
+// outline
+$btn-outline-border-color: $primary;
+$btn-outline-background-color: $transparent;
+$btn-outline-color-text: $primary;
+
+// text
+$btn-text-border-color: $transparent;
+$btn-text-background-color: $transparent;
+$btn-text-color-text: $primary;
