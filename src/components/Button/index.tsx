@@ -44,6 +44,10 @@ export interface BaseButtonProps {
    * 设置 button 原生的 type 值，可选值请参考 HTML 标准
    */
   htmlType?: 'button' | 'submit' | 'reset';
+  /**
+   * 设置按钮状态，优先级会大于type
+   */
+  status?: 'warning' | 'success' | 'info' | 'danger';
 }
 
 // button本身属性
@@ -65,6 +69,7 @@ const Button: FC<ButtonProps> = (props) => {
     onClick,
     children,
     htmlType,
+    status,
     ...restProps
   } = props;
 
@@ -82,6 +87,7 @@ const Button: FC<ButtonProps> = (props) => {
   const classes = classNames(prefixCls, className, {
     [`${prefixCls}-${type}`]: type,
     [`${prefixCls}-${size}`]: size,
+    [`${prefixCls}-${status}`]: status,
     // [`${prefixCls}-loading`]: loading,
     [`${prefixCls}-disabled`]: disabled,
   });

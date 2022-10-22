@@ -49,3 +49,12 @@ $btn-outline-color-text: $primary;
 $btn-text-border-color: $transparent;
 $btn-text-background-color: $transparent;
 $btn-text-color-text: $primary;
+
+// status
+// primary warning
+$btn-primary-border-color-warning: $warning;
+$btn-primary-bg-color-warning: $warning;
+$btn-primary-hover-color-warning: $white;
+$btn-primary-border-hover-color-warning: lighten($warning, 20%);
+$btn-primary-bg-hover-color-warning: lighten($warning, 20%);
+$btn-primary-text-hover-color-warning: $warning;

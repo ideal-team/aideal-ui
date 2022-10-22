@@ -62,6 +62,8 @@ export default () => {
 
 ## 按钮状态
 
+按钮状态分为 警告，危险，成功 三种，可以与按钮类型同时生效，优先级高于按钮类型。
+
 ```tsx
 import React from 'react';
 import { Button } from 'aideal-ui';
@@ -69,14 +71,46 @@ export default () => {
   return (
     <div>
       <p>
-        <Button type="primary">按钮</Button>
+        <Button status="warning" style={{ 'margin-right': '20px', 'margin-bottom': '20px' }}>
+          warning
+        </Button>
+        <Button type="secondary" style={{ 'margin-right': '20px', 'margin-bottom': '20px' }}>
+          secondary
+        </Button>
+        <Button type="dashed" style={{ 'margin-right': '20px', 'margin-bottom': '20px' }}>
+          dashed
+        </Button>
+        <Button type="outline" style={{ 'margin-right': '20px', 'margin-bottom': '20px' }}>
+          outline
+        </Button>
       </p>
-
       <p>
-        <Button size="middle">按钮</Button>
+        <Button type="primary" style={{ 'margin-right': '20px', 'margin-bottom': '20px' }}>
+          primary
+        </Button>
+        <Button type="secondary" style={{ 'margin-right': '20px', 'margin-bottom': '20px' }}>
+          secondary
+        </Button>
+        <Button type="dashed" style={{ 'margin-right': '20px', 'margin-bottom': '20px' }}>
+          dashed
+        </Button>
+        <Button type="outline" style={{ 'margin-right': '20px', 'margin-bottom': '20px' }}>
+          outline
+        </Button>
       </p>
       <p>
-        <Button size="large">按钮</Button>
+        <Button type="primary" style={{ 'margin-right': '20px', 'margin-bottom': '20px' }}>
+          primary
+        </Button>
+        <Button type="secondary" style={{ 'margin-right': '20px', 'margin-bottom': '20px' }}>
+          secondary
+        </Button>
+        <Button type="dashed" style={{ 'margin-right': '20px', 'margin-bottom': '20px' }}>
+          dashed
+        </Button>
+        <Button type="outline" style={{ 'margin-right': '20px', 'margin-bottom': '20px' }}>
+          outline
+        </Button>
       </p>
     </div>
   );

@@ -4,24 +4,24 @@
   border-radius: $border-radius;
 }
 
-@mixin button-style(
+@mixin button-type(
   $border-color,
   $background,
   $color,
-  $hover-background: lighten($background, 2.5%),
   $hover-border: lighten($border-color, 2%),
+  $hover-background: lighten($background, 2.5%),
   $hover-color: $color,
   $border-style: solid
 ) {
   color: $color;
   background: $background;
   border: 1px $border-color $border-style;
-  // transition: all $animate-time $animate-type;
+  transition: all 0.2s linear;
 
   &:hover {
     color: $hover-color;
     background: lighten($hover-background, 7.5%);
-    border: 1px lighten($border-color, 10%) $border-style;
+    border: 1px lighten($hover-border, 10%) $border-style;
   }
 
   &:focus,
@@ -37,4 +37,32 @@
     background: $background;
     border-color: 1px lighten($border-color, 10%) $border-style;
   }
+}
+
+@mixin button-status($type, $status) {
+  // color: \%btn-#{$type}-border-color-#{$status};
+  // color: calc()
+  // background: $background;
+  // border: 1px $border-color $border-style;
+  // transition: all 0.2s linear;
+
+  // &:hover {
+  //   color: $hover-color;
+  //   background: lighten($hover-background, 7.5%);
+  //   border: 1px lighten($hover-border, 10%) $border-style;
+  // }
+
+  // &:focus,
+  // &.focus {
+  //   color: $hover-color;
+  //   background: lighten($hover-background, 7.5%);
+  //   border: 1px lighten($border-color, 10%) $border-style;
+  // }
+
+  // &:disabled,
+  // &.disabled {
+  //   color: $color;
+  //   background: $background;
+  //   border-color: 1px lighten($border-color, 10%) $border-style;
+  // }
 }

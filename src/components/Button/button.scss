@@ -44,34 +44,33 @@ $btn-prefix-cls: #{$aideal-prefix}-btn;
   @include button-size($btn-padding-y-lg, $btn-padding-x-lg, $btn-font-size-lg, $btn-border-radius-lg)
 }
 
-// $border,
-// $background,
-// $color,
-// $hover-background: lighten($background, 2.5%),
-// $hover-border: lighten($border, 2%),
-// $hover-color: $color
-// 按钮样式
+// 按钮类型
 // primary
 .#{$btn-prefix-cls}-primary{
-  @include button-style($btn-primary-border-color, $btn-primary-background-color, $btn-primary-color-text)
+  @include button-type($btn-primary-border-color, $btn-primary-background-color, $btn-primary-color-text)
+}
+
+// primary status
+.#{$btn-prefix-cls}-warning{
+  @include button-status('primary', 'warning')
 }
 
 // secondary
 .#{$btn-prefix-cls}-secondary{
-  @include button-style($btn-secondary-border-color, $btn-secondary-background-color, $btn-secondary-color-text, $hover-background: darken($btn-secondary-background-color, 10%),  $hover-border:darken($btn-secondary-background-color, 10%))
+  @include button-type($btn-secondary-border-color, $btn-secondary-background-color, $btn-secondary-color-text,$hover-border:darken($btn-secondary-background-color, 10%), $hover-background: darken($btn-secondary-background-color, 10%),  )
 }
 
 // dashed
 .#{$btn-prefix-cls}-dashed{
-  @include button-style($btn-dashed-border-color, $btn-dashed-background-color, $btn-dashed-color-text, $hover-background: darken($btn-secondary-background-color, 10%),  $hover-border:darken($btn-secondary-background-color, 10%), $border-style: dashed)
+  @include button-type($btn-dashed-border-color, $btn-dashed-background-color, $btn-dashed-color-text, $hover-background: darken($btn-secondary-background-color, 10%), $border-style: dashed)
 }
 
-// dashed
+// outline
 .#{$btn-prefix-cls}-outline{
-  @include button-style($btn-outline-border-color, $btn-outline-background-color, $btn-outline-color-text, )
+  @include button-type($btn-outline-border-color, $btn-outline-background-color, $btn-outline-color-text, $hover-border:lighten($btn-outline-border-color, 10%), $hover-color: lighten($btn-outline-color-text, 10%), $hover-background: $btn-outline-background-color, )
 }
 
 // text
 .#{$btn-prefix-cls}-text{
-  @include button-style($btn-text-border-color, $btn-text-background-color, $btn-text-color-text)
+  @include button-type($btn-text-border-color, $btn-text-background-color, $btn-text-color-text, $hover-background: darken($btn-secondary-background-color, 10%))
 }
