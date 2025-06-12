@@ -1,18 +1,9 @@
----
-nav:
-  title: Components
-  path: /components
----
+# Foo
 
-## Foo
+This is an example component.
 
-Demo:
-
-```tsx
-import React from 'react';
+```jsx
 import { Foo } from 'aideal-ui';
 
-export default () => <Foo title="First Demo" />;
+export default () => <Foo title="Hello dumi!" />
 ```
-
-More skills for writing demo: https://d.umijs.org/guide/basic#write-component-demo

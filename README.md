@@ -1,33 +1,43 @@
 # aideal-ui
 
-## Getting Started
+[![NPM version](https://img.shields.io/npm/v/aideal-ui.svg?style=flat)](https://npmjs.org/package/aideal-ui)
+[![NPM downloads](http://img.shields.io/npm/dm/aideal-ui.svg?style=flat)](https://npmjs.org/package/aideal-ui)
 
-Install dependencies,
+A react library developed with dumi
 
-```bash
-$ npm i
-```
+## Usage
 
-Start the dev server,
+TODO
 
-```bash
-$ npm start
-```
+## Options
 
-Build documentation,
+TODO
 
-```bash
-$ npm run docs:build
-```
-
-Run test,
+## Development
 
 ```bash
-$ npm test
+# install dependencies
+$ pnpm install
+
+# develop library by docs demo
+$ pnpm start
+
+# build library source code
+$ pnpm run build
+
+# build library source code in watch mode
+$ pnpm run build:watch
+
+# build docs
+$ pnpm run docs:build
+
+# Locally preview the production build.
+$ pnpm run docs:preview
+
+# check your project for potential problems
+$ pnpm run doctor
 ```
 
-Build library via `father`,
+## LICENSE
 
-```bash
-$ npm run build
-```
+MIT
