@@ -1,0 +1,14 @@
+{
+  "exportName": "Button",
+  "purpose": "执行一个带文字的操作。提交表单时要明确写出 htmlType。当前原型不提供加载态。",
+  "props": {
+    "children": "必填的文字内容，如保存、提交订单。",
+    "htmlType": "原生按钮类型，可选 button、submit、reset，默认 button。",
+    "disabled": "布尔值。设为 true 时禁用操作。",
+    "onClick": "点击处理函数，接收 React 鼠标事件。"
+  },
+  "examples": [
+    "<Button disabled>保存</Button>",
+    "<Button htmlType=\"submit\">提交订单</Button>"
+  ]
+}

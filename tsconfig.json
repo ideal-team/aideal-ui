@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmitOnError": true,
+    "rootDir": ".",
+    "outDir": ".build",
+    "types": ["react"]
+  },
+  "include": ["src/**/*.tsx", "checks/examples.tsx"]
+}

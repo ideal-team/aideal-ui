@@ -1,0 +1,38 @@
+[
+  {
+    "name": "@types/react",
+    "version": "19.1.6",
+    "publishedUTC": "2025-05-27T08:02:51.849Z",
+    "registry": "https://registry.npmjs.org/@types%2freact"
+  },
+  {
+    "name": "csstype",
+    "version": "3.1.3",
+    "publishedUTC": "2023-12-07T10:18:21.772Z",
+    "registry": "https://registry.npmjs.org/csstype"
+  },
+  {
+    "name": "react",
+    "version": "19.1.0",
+    "publishedUTC": "2025-03-28T19:59:42.053Z",
+    "registry": "https://registry.npmjs.org/react"
+  },
+  {
+    "name": "react-dom",
+    "version": "19.1.0",
+    "publishedUTC": "2025-03-28T19:59:53.229Z",
+    "registry": "https://registry.npmjs.org/react-dom"
+  },
+  {
+    "name": "scheduler",
+    "version": "0.26.0",
+    "publishedUTC": "2025-03-28T20:00:42.033Z",
+    "registry": "https://registry.npmjs.org/scheduler"
+  },
+  {
+    "name": "typescript",
+    "version": "5.8.3",
+    "publishedUTC": "2025-04-05T00:17:37.851Z",
+    "registry": "https://registry.npmjs.org/typescript"
+  }
+]

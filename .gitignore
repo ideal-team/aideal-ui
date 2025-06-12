@@ -1,0 +1,11 @@
+node_modules/
+.build/
+dist/
+artifacts/
+*.tgz
+*.log
+.env*
+.DS_Store
+.cache/
+.dumi/tmp*
+lab-dist/

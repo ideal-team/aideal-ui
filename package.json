@@ -1,0 +1,20 @@
+{
+  "name": "aideal-button-lab",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "tsc && node checks/verify.mjs",
+    "typecheck": "tsc --noEmit",
+    "diagnose": "node checks/verify.mjs --diagnose",
+    "demo": "tsc && node checks/demo.mjs"
+  },
+  "dependencies": {
+    "react": "19.1.0",
+    "react-dom": "19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.6",
+    "typescript": "5.8.3"
+  }
+}
