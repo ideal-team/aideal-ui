@@ -1,10 +1,10 @@
 # 从零构建生产级、AI 友好的 React 组件库
 
-**AiDeal UI · 第二版**　|　React 19 · TypeScript · 第 001 课
+**AiDeal UI · 第二版**　|　React 19 · TypeScript · 第 002 课
 
 从一张会误提交的订单开始，最后把包交给一个独立的订单工作台。读者应掌握基本的组件、事件、泛型与命令行操作。
 
-[阅读当前课 · 团队真的需要自研组件库吗？](column/001.md)　·　[从第一课出发](column/001.md)
+[阅读当前课 · 同一个提交动作，三种组件库怎么表达？](column/002.md)　·　[从第一课出发](column/001.md)
 
 ## 在这一课启动
 
@@ -13,7 +13,7 @@
 ```sh
 npm ci
 npm test
-npm run demo
+node labs/002.mjs
 ```
 
 首课原型位于 src，打开 demo.html 可以比较提交次数。
@@ -31,3 +31,4 @@ npm run demo
 ### 01　架构与技术选型
 
 - [001　团队真的需要自研组件库吗？](column/001.md)
+- [002　同一个提交动作，三种组件库怎么表达？](column/002.md)
