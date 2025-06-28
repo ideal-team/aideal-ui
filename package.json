@@ -1,20 +1,29 @@
 {
-  "name": "aideal-button-lab",
-  "version": "0.0.1",
+  "name": "aideal-course",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
   "scripts": {
-    "test": "tsc && node checks/verify.mjs",
-    "typecheck": "tsc --noEmit",
-    "diagnose": "node checks/verify.mjs --diagnose",
-    "demo": "tsc && node checks/demo.mjs"
+    "build": "node tools/build.mjs",
+    "test": "npm run build && node tools/test.mjs",
+    "lesson": "node tools/lesson.mjs",
+    "typecheck": "tsc -p packages/ui/tsconfig.json --noEmit",
+    "demo": "tsc && node checks/demo.mjs",
+    "diagnose": "node checks/verify.mjs --diagnose"
   },
   "dependencies": {
     "react": "19.1.0",
-    "react-dom": "19.1.0"
+    "react-dom": "19.1.0",
+    "@aideal/ui": "0.1.0"
   },
   "devDependencies": {
     "@types/react": "19.1.6",
+    "@types/react-dom": "19.1.1",
+    "esbuild": "0.21.5",
     "typescript": "5.8.3"
   }
 }
