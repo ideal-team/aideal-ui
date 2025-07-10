@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+node labs/008.mjs
+if test -x node_modules/.bin/eslint; then node_modules/.bin/eslint apps/docs/index.mjs apps/trial/index.mjs; fi
+if test -x node_modules/.bin/prettier; then node_modules/.bin/prettier --check apps/docs/index.mjs apps/trial/index.mjs; fi
