@@ -10,3 +10,7 @@ copyFileSync('packages/tokens/theme.css',dist+'/style.css')
 run(tsc,'-p','packages/ui')
 run('apps/docs/index.mjs')
 run('apps/trial/index.mjs')
+
+import {build} from 'esbuild'
+await build({entryPoints:['packages/ui/src/index.ts'],bundle:true,platform:'node',format:'cjs',
+  external:['react','react-dom'],outfile:dist+'/index.cjs'})

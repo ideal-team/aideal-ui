@@ -1,10 +1,10 @@
 # 从零构建生产级、AI 友好的 React 组件库
 
-**AiDeal UI · 第二版**　|　React 19 · TypeScript · 第 008 课
+**AiDeal UI · 第二版**　|　React 19 · TypeScript · 第 009 课
 
 从一张会误提交的订单开始，最后把包交给一个独立的订单工作台。读者应掌握基本的组件、事件、泛型与命令行操作。
 
-[阅读当前课 · 让规范检查挡住真实错误](column/008.md)　·　[从第一课出发](column/001.md)
+[阅读当前课 · 一份源码如何交给 ESM 和 CommonJS 用户？](column/009.md)　·　[从第一课出发](column/001.md)
 
 ## 在这一课启动
 
@@ -42,3 +42,4 @@ npm test
 - [006　从内部文件到稳定的公共入口](column/006.md)
 - [007　为什么仓库里的类型提示到了用户那里会消失？](column/007.md)
 - [008　让规范检查挡住真实错误](column/008.md)
+- [009　一份源码如何交给 ESM 和 CommonJS 用户？](column/009.md)
