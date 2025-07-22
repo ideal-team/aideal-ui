@@ -1,10 +1,10 @@
 # 从零构建生产级、AI 友好的 React 组件库
 
-**AiDeal UI · 第二版**　|　React 19 · TypeScript · 第 010 课
+**AiDeal UI · 第二版**　|　React 19 · TypeScript · 第 011 课
 
 从一张会误提交的订单开始，最后把包交给一个独立的订单工作台。读者应掌握基本的组件、事件、泛型与命令行操作。
 
-[阅读当前课 · 只用 Button 的页面会带上整套库吗？](column/010.md)　·　[从第一课出发](column/001.md)
+[阅读当前课 · 让文档里的例子成为可以运行的测试](column/011.md)　·　[从第一课出发](column/001.md)
 
 ## 在这一课启动
 
@@ -18,6 +18,8 @@ npm test
 首课原型位于 src，打开 demo.html 可以比较提交次数。
 
 从第 005 课开始，库的源文件在 packages/ui/src。根 src 与 checks 保留为对照实验。新增模块后在 packages/ui/src/index.ts 加入相应的具名转出。模板里的 .js 指向编译产物。运行 `npm run lesson -- 005` 可只重建并执行一课。先完成一次 `npm ci`，切到另一个快照而依赖有变化时再安装。
+
+构建后打开 artifacts/preview.html 试用按钮。
 
 ## 怎样跟做
 
@@ -44,3 +46,4 @@ npm test
 - [008　让规范检查挡住真实错误](column/008.md)
 - [009　一份源码如何交给 ESM 和 CommonJS 用户？](column/009.md)
 - [010　只用 Button 的页面会带上整套库吗？](column/010.md)
+- [011　让文档里的例子成为可以运行的测试](column/011.md)
