@@ -1,0 +1,28 @@
+name: course-check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Build and exercise consumer
+        shell: bash
+        run: |
+          set -eo pipefail
+          {
+            node --version
+            npm ci
+            node labs/004.mjs
+            npm test
+          } 2>&1 | tee verification.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: course-log
+          path: verification.log
