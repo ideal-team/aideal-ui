@@ -1,1 +1,2 @@
-/* 组件的局部覆盖写在这里 */
+.ad-checkout{display:flex;align-items:center;flex-wrap:wrap;gap:var(--ad-space);max-inline-size:100%}
+.ad-button{font:600 1rem/1.5 system-ui,sans-serif;min-block-size:2.75rem;max-inline-size:100%;overflow-wrap:anywhere;white-space:normal;border:1px solid transparent;border-radius:.5rem}
