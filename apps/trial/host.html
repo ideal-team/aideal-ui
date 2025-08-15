@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>样式边界</title>
+<link rel="stylesheet" href="../../packages/ui/dist/style.css">
+<style>button{background:transparent}body{margin:40px}.refund{--ad-button-bg:#a43127}</style>
+<button class="ad-button">普通操作</button>
+<span class="refund"><button class="ad-button">退款</button></span>
+<button>宿主操作</button>
+<pre id="report"></pre>
+<script>window.onload=()=>{document.getElementById('report').textContent=
+Array.from(document.querySelectorAll('button'),b=>b.textContent+' '+getComputedStyle(b).backgroundColor).join('\n')}</script></html>

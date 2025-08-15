@@ -1,2 +1,6 @@
 .ad-checkout{display:flex;align-items:center;flex-wrap:wrap;gap:var(--ad-space);max-inline-size:100%}
 .ad-button{font:600 1rem/1.5 system-ui,sans-serif;min-block-size:2.75rem;max-inline-size:100%;overflow-wrap:anywhere;white-space:normal;border:1px solid transparent;border-radius:.5rem}
+ .ad-button:focus-visible{outline:3px solid var(--ad-focus,#063f89);outline-offset:3px}
+.ad-button:disabled{cursor:not-allowed;opacity:.65}
+.ad-button[data-variant="danger"]{--ad-button-bg:#a43127}
+.ad-button:not(:disabled){cursor:pointer}
