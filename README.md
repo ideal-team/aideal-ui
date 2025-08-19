@@ -1,10 +1,10 @@
 # 从零构建生产级、AI 友好的 React 组件库
 
-**AiDeal UI · 第二版**　|　React 19 · TypeScript · 第 017 课
+**AiDeal UI · 第二版**　|　React 19 · TypeScript · 第 018 课
 
 从一张会误提交的订单开始，最后把包交给一个独立的订单工作台。读者应掌握基本的组件、事件、泛型与命令行操作。
 
-[阅读当前课 · 组件样式怎样与宿主共存？](column/017.md)　·　[从第一课出发](column/001.md)
+[阅读当前课 · ConfigProvider 应该继承什么？](column/018.md)　·　[从第一课出发](column/001.md)
 
 ## 在这一课启动
 
@@ -56,3 +56,4 @@ npm test
 - [015　怎样生成可用的品牌色阶？](column/015.md)
 - [016　从结算页反推字号、行高和间距](column/016.md)
 - [017　组件样式怎样与宿主共存？](column/017.md)
+- [018　ConfigProvider 应该继承什么？](column/018.md)
