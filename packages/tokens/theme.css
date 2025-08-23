@@ -4,3 +4,8 @@
 .ad-button:disabled{cursor:not-allowed;opacity:.65}
 .ad-button[data-variant="danger"]{--ad-button-bg:#a43127}
 .ad-button:not(:disabled){cursor:pointer}
+
+.ad-scope[data-theme=light]{--ad-surface:#ffffff;--ad-ink:#152338;--ad-error:#9d241f;--ad-focus:#063f89;color-scheme:light}
+.ad-scope[data-theme=dark]{--ad-surface:#152338;--ad-ink:#f5f8ff;--ad-error:#ffb3a9;--ad-focus:#ffd16a;color-scheme:dark}
+.ad-scope{color:var(--ad-ink);background:var(--ad-surface);padding:calc(2 * var(--ad-space))}
+.ad-scope [role=alert]{color:var(--ad-error)}
