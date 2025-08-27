@@ -9,3 +9,4 @@
 .ad-scope[data-theme=dark]{--ad-surface:#152338;--ad-ink:#f5f8ff;--ad-error:#ffb3a9;--ad-focus:#ffd16a;color-scheme:dark}
 .ad-scope{color:var(--ad-ink);background:var(--ad-surface);padding:calc(2 * var(--ad-space))}
 .ad-scope [role=alert]{color:var(--ad-error)}
+.ad-scope label{margin-inline-start:var(--ad-space)}
