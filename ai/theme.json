@@ -1,0 +1,7 @@
+{
+  "uses": [
+    "accent",
+    "space"
+  ],
+  "instruction": "强调操作用 --ad-accent，兄弟间距用 --ad-space。"
+}

@@ -1,10 +1,10 @@
 # 从零构建生产级、AI 友好的 React 组件库
 
-**AiDeal UI · 第二版**　|　React 19 · TypeScript · 第 020 课
+**AiDeal UI · 第二版**　|　React 19 · TypeScript · 第 021 课
 
 从一张会误提交的订单开始，最后把包交给一个独立的订单工作台。读者应掌握基本的组件、事件、泛型与命令行操作。
 
-[阅读当前课 · 切换语言时，日期和键盘方向怎么办？](column/020.md)　·　[从第一课出发](column/001.md)
+[阅读当前课 · 让设计师、组件和 AI 使用同一套变量](column/021.md)　·　[从第一课出发](column/001.md)
 
 ## 在这一课启动
 
@@ -19,7 +19,7 @@ npm test
 
 从第 005 课开始，库的源文件在 packages/ui/src。根 src 与 checks 保留为对照实验。新增模块后在 packages/ui/src/index.ts 加入相应的具名转出。模板里的 .js 指向编译产物。运行 `npm run lesson -- 005` 可只重建并执行一课。先完成一次 `npm ci`，切到另一个快照而依赖有变化时再安装。
 
-构建后打开 artifacts/preview.html 试用按钮。
+构建后打开 artifacts/preview.html 试用按钮。 可用 artifacts/tokens.html 查看语义变量。
 
 ## 怎样跟做
 
@@ -59,3 +59,4 @@ npm test
 - [018　ConfigProvider 应该继承什么？](column/018.md)
 - [019　暗色模式下，为什么表单错误字看不清？](column/019.md)
 - [020　切换语言时，日期和键盘方向怎么办？](column/020.md)
+- [021　让设计师、组件和 AI 使用同一套变量](column/021.md)
