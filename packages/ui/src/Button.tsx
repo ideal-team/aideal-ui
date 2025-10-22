@@ -1,19 +1,68 @@
+import {useEffect,useState,type MouseEventHandler,type Ref} from 'react'
 import {useConfig} from './config.js'
-import type { MouseEventHandler } from 'react';
+import {scheduleDelay,type DelayJob} from './motion.js'
 
-export type ButtonProps = {
-  children: string;
-  htmlType?: 'button' | 'submit' | 'reset';
-  disabled?: boolean;
-  onClick?: MouseEventHandler<HTMLButtonElement>;
-};
+type ButtonBase = {
+  children:string
+  variant?:'primary'|'secondary'|'danger'
+  disabled?:boolean
+  loading?:boolean
+  delay?:number
+}
+type NativeAction = ButtonBase & {
+  ref?:Ref<HTMLButtonElement>
+} & (
+  | {htmlType?:'button'|'submit'|'reset',onClick?:MouseEventHandler<HTMLButtonElement>,onAction?:never,onError?:never}
+  | {htmlType?:'button',onAction:()=>Promise<void>,onError?:(error:unknown)=>void,onClick?:never}
+)
 
-export function Button({ children, htmlType = 'button', disabled, onClick }: ButtonProps) {
-  // 只有明确写出 htmlType="submit" 时，这个按钮才负责提交表单。
-  const config = useConfig()
-  return (
-    <button type={htmlType} className="ad-button" disabled={disabled ?? config.disabled} onClick={onClick}>
-      {children}
-    </button>
-  );
+export type ButtonProps = NativeAction
+
+export function createActionGate() {
+  let pending = false
+  return {
+    get busy(){return pending},
+    async run(action:()=>Promise<void>) {
+      if (pending) return false
+      pending = true
+      try { await action(); return true }
+      finally { pending = false }
+    }
+  }
+}
+
+export function showAfterDelay(show:()=>void, delay:number, schedule:DelayJob=scheduleDelay) {
+  return schedule(show,Math.max(0,delay))
+}
+
+export function Button(props:ButtonProps) {
+  const cfg = useConfig()
+  const [gate] = useState(createActionGate)
+  const [pending,setPending] = useState(false)
+  const [spinning,setSpinning] = useState(false)
+  const [failed,setFailed] = useState(false)
+  const {children,variant='secondary',delay=180} = props
+  const busy = pending || !!props.loading
+  const disabled = (props.disabled ?? cfg.disabled) || busy
+  useEffect(()=>{
+    if (!busy) { setSpinning(false); return }
+    return showAfterDelay(()=>setSpinning(true),delay)
+  },[busy,delay])
+  const content = <>{busy && spinning && <span aria-hidden="true">⏳ </span>}{children}</>
+  const {htmlType='button',onAction,onClick,onError} = props
+  return <>
+    <button type={htmlType} className="ad-button" data-variant={variant} ref={props.ref}
+      disabled={disabled} aria-busy={busy || undefined}
+      onClick={event=>{
+        if (disabled || gate.busy) { event.preventDefault(); return }
+        if (!onAction) { onClick?.(event); return }
+        setPending(true)
+        setFailed(false)
+        void gate.run(onAction).catch(error=>{
+          if (onError) onError(error)
+          else setFailed(true)
+        }).finally(()=>setPending(false))
+      }}>{content}</button>
+    {failed && <span role="alert">{cfg.locale.startsWith('zh')?'操作失败，请重试':'Action failed. Try again.'}</span>}
+  </>
 }
