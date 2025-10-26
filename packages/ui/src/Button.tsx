@@ -10,13 +10,24 @@ type ButtonBase = {
   delay?:number
 }
 type NativeAction = ButtonBase & {
+  href?:never
   ref?:Ref<HTMLButtonElement>
 } & (
   | {htmlType?:'button'|'submit'|'reset',onClick?:MouseEventHandler<HTMLButtonElement>,onAction?:never,onError?:never}
   | {htmlType?:'button',onAction:()=>Promise<void>,onError?:(error:unknown)=>void,onClick?:never}
 )
 
-export type ButtonProps = NativeAction
+type LinkAction = Omit<ButtonBase,'loading'|'delay'> & {
+  href:string
+  ref?:Ref<HTMLAnchorElement>
+  onClick?:MouseEventHandler<HTMLAnchorElement>
+  loading?:never
+  delay?:never
+  htmlType?:never
+  onAction?:never
+  onError?:never
+}
+export type ButtonProps = NativeAction | LinkAction
 
 export function createActionGate() {
   let pending = false
@@ -49,6 +60,15 @@ export function Button(props:ButtonProps) {
     return showAfterDelay(()=>setSpinning(true),delay)
   },[busy,delay])
   const content = <>{busy && spinning && <span aria-hidden="true">⏳ </span>}{children}</>
+  if (props.href !== undefined) {
+    return <a className="ad-button" data-variant={variant} ref={props.ref}
+      href={disabled ? undefined : props.href} role={disabled?'link':undefined}
+      aria-disabled={disabled || undefined} tabIndex={disabled?-1:undefined}
+      onClick={event=>{
+        if (disabled) {event.preventDefault(); return}
+        props.onClick?.(event)
+      }}>{children}</a>
+  }
   const {htmlType='button',onAction,onClick,onError} = props
   return <>
     <button type={htmlType} className="ad-button" data-variant={variant} ref={props.ref}
