@@ -1,10 +1,10 @@
 # 从零构建生产级、AI 友好的 React 组件库
 
-**AiDeal UI · 第二版**　|　React 19 · TypeScript · 第 039 课
+**AiDeal UI · 第二版**　|　React 19 · TypeScript · 第 040 课
 
 从一张会误提交的订单开始，最后把包交给一个独立的订单工作台。读者应掌握基本的组件、事件、泛型与命令行操作。
 
-[阅读当前课 · 输入金额时，为什么要保留字符串？](column/039.md)　·　[从第一课出发](column/001.md)
+[阅读当前课 · Checkbox 的半选与 Radio 的互斥如何计算？](column/040.md)　·　[从第一课出发](column/001.md)
 
 ## 在这一课启动
 
@@ -84,3 +84,4 @@ npm test
 - [037　用 Flex、Grid 和 Space 拼出结算栏](column/037.md)
 - [038　怎样让 Input 支持中文输入和粘贴？](column/038.md)
 - [039　输入金额时，为什么要保留字符串？](column/039.md)
+- [040　Checkbox 的半选与 Radio 的互斥如何计算？](column/040.md)
