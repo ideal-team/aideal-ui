@@ -1,10 +1,10 @@
 # 从零构建生产级、AI 友好的 React 组件库
 
-**AiDeal UI · 第二版**　|　React 19 · TypeScript · 第 047 课
+**AiDeal UI · 第二版**　|　React 19 · TypeScript · 第 048 课
 
 从一张会误提交的订单开始，最后把包交给一个独立的订单工作台。读者应掌握基本的组件、事件、泛型与命令行操作。
 
-[阅读当前课 · 从 URL 推导 Menu、面包屑和办单进度](column/047.md)　·　[从第一课出发](column/001.md)
+[阅读当前课 · 有固定页头时，锚点如何避开遮挡？](column/048.md)　·　[从第一课出发](column/001.md)
 
 ## 在这一课启动
 
@@ -92,3 +92,4 @@ npm test
 - [045　输入建议和受限选择该用哪个组件？](column/045.md)
 - [046　Tabs 和 Segmented 为什么需要不同的焦点模型？](column/046.md)
 - [047　从 URL 推导 Menu、面包屑和办单进度](column/047.md)
+- [048　有固定页头时，锚点如何避开遮挡？](column/048.md)
