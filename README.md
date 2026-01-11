@@ -1,43 +1,17 @@
-# aideal-ui
+# AiDeal UI
 
-[![NPM version](https://img.shields.io/npm/v/aideal-ui.svg?style=flat)](https://npmjs.org/package/aideal-ui)
-[![NPM downloads](http://img.shields.io/npm/dm/aideal-ui.svg?style=flat)](https://npmjs.org/package/aideal-ui)
+用于 React 19 的 TypeScript 组件库与中文工程实战专栏。项目仍处于 alpha 阶段。MIT 授权，组件源码、测试和配套文章随同一次提交交付。
 
-A react library developed with dumi
+使用 Node 22.21、pnpm 10.23。在仓库根目录执行以下命令。
 
-## Usage
-
-TODO
-
-## Options
-
-TODO
-
-## Development
-
-```bash
-# install dependencies
-$ pnpm install
-
-# develop library by docs demo
-$ pnpm start
-
-# build library source code
-$ pnpm run build
-
-# build library source code in watch mode
-$ pnpm run build:watch
-
-# build docs
-$ pnpm run docs:build
-
-# Locally preview the production build.
-$ pnpm run docs:preview
-
-# check your project for potential problems
-$ pnpm run doctor
+```sh
+pnpm install --frozen-lockfile
+pnpm check
+pnpm pack
 ```
 
-## LICENSE
+在 React 项目中通过本地 tgz 安装，应用入口引入 `aideal-ui/style.css`。仓库名称不代表 npm 上已有同名正式版本。
 
-MIT
+## 专栏目录
+
+1. [从一个会在 Node 里报错的包开始，搭建 AiDeal UI](column/01-package.md)
