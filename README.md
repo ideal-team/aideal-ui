@@ -15,3 +15,4 @@ pnpm pack
 ## 专栏目录
 
 1. [从一个会在 Node 里报错的包开始，搭建 AiDeal UI](column/01-package.md)
+2. [同一页面两套主题，ConfigProvider 怎样继承颜色与交互配置](column/02-theme.md)
