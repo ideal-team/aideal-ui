@@ -1,0 +1,112 @@
+.ai-btn {
+  --btn-ink: var(--ai-text);
+  --btn-label: var(--ai-surface);
+  --btn-h: 34px;
+  box-sizing: border-box;
+  vertical-align: middle;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: var(--btn-h);
+  padding: 4px 15px;
+  border: 1px solid var(--ai-border);
+  border-radius: var(--ai-radius);
+  background: var(--ai-surface);
+  color: var(--btn-ink);
+  font: inherit;
+  line-height: 1.5;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+}
+.ai-btn[data-size='small'] {
+  --btn-h: 26px;
+  padding: 2px 8px;
+  font-size: 13px;
+}
+.ai-btn[data-size='large'] {
+  --btn-h: 42px;
+  font-size: 16px;
+}
+.ai-btn[data-color='primary'] {
+  --btn-ink: var(--ai-primary);
+  --btn-label: var(--ai-on-primary);
+  border-color: var(--btn-ink);
+}
+.ai-btn[data-color='danger'] {
+  --btn-ink: var(--ai-danger);
+  border-color: var(--btn-ink);
+}
+.ai-btn[data-variant='solid'] {
+  background: var(--btn-ink);
+  color: var(--btn-label);
+  border-color: var(--btn-ink);
+}
+.ai-btn[data-variant='dashed'] {
+  border-style: dashed;
+}
+.ai-btn:is([data-variant='text'], [data-variant='link'], [data-variant='filled']) {
+  background: transparent;
+  border-color: transparent;
+}
+.ai-btn[data-variant='filled'] {
+  background: color-mix(in srgb, var(--btn-ink) 12%, transparent);
+}
+.ai-btn[data-ghost] {
+  color: var(--btn-ink);
+  background: transparent;
+}
+.ai-btn[data-variant='link']:hover {
+  text-decoration: underline;
+}
+.ai-btn[data-shape='round'] {
+  border-radius: 100px;
+}
+.ai-btn[data-shape='circle'] {
+  border-radius: 50%;
+  width: var(--btn-h);
+  padding: 0;
+}
+.ai-btn[data-block] {
+  width: 100%;
+}
+.ai-btn:not(:disabled, [aria-disabled='true']):hover {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--btn-ink) 20%, transparent);
+}
+.ai-btn:focus-visible {
+  outline: 2px solid var(--ai-primary);
+  outline-offset: 3px;
+}
+.ai-btn:is(:disabled, [aria-disabled='true']) {
+  cursor: not-allowed;
+  opacity: 0.57;
+}
+.ai-btn-mark {
+  display: inline-flex;
+}
+.ai-spin {
+  display: block;
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation: ai-spin 0.75s linear infinite;
+}
+@keyframes ai-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-spin {
+    animation: none;
+  }
+  .ai-btn {
+    transition: none;
+  }
+}
