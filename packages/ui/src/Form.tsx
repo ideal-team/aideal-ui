@@ -1,6 +1,7 @@
+import { FormList } from './FormList.js'
 import { createContext, useContext, useEffect, useId, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { useField } from './formStore.js'
+import { useField, createFormStore } from './formStore.js'
 import type { FormStore } from './formStore.js'
 import { createRegistry } from './fieldRegistry.js'
 
@@ -87,4 +88,7 @@ function FormItem({ name, label, validate, children }: {
   </div>
 }
 
-export const Form = Object.assign(FormRoot, { Item: FormItem })
+export function useForm(initial: Record<string,string> = {}) {
+  return useState(() => createFormStore(initial))[0]
+}
+export const Form = Object.assign(FormRoot, { Item: FormItem, List: FormList, useForm })
