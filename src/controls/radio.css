@@ -1,0 +1,18 @@
+.ai-radio-button {
+  border: 1px solid var(--ai-border);
+  border-radius: var(--ai-radius);
+  padding-inline: 0.75em;
+  background: var(--ai-surface);
+}
+.ai-radio-button:has(input:checked) {
+  border-color: var(--ai-primary);
+  box-shadow: inset 0 0 0 1px var(--ai-primary);
+}
+.ai-radio-button:not([data-disabled]):hover {
+  border-color: var(--ai-primary);
+}
+@media (forced-colors: active) {
+  .ai-radio-button:has(input:checked) {
+    outline: 2px solid Highlight;
+  }
+}
