@@ -23,3 +23,4 @@ pnpm pack
 7. [两组 Radio 为什么互相取消？从浏览器分组规则设计单选 API](column/07-radio.md)
 8. [Switch 从点击到确认，如何处理键盘、等待与失败](column/08-switch.md)
 9. [做一个懂中文输入法的 Input，再给 TextArea 加上自适应高度](column/09-input.md)
+10. [每输入一个字都重画整张表？用字段订阅与快照实现 Form Store](column/10-form-store.md)
