@@ -1,0 +1,26 @@
+.ai-form,
+.ai-form-item {
+  display: grid;
+  min-inline-size: 0;
+  gap: 1rem;
+  color: var(--ai-text);
+}
+.ai-form-item {
+  gap: 0.375rem;
+}
+.ai-form-item > label:first-child {
+  font-weight: 600;
+  justify-self: start;
+}
+.ai-form-hint,
+.ai-form-error {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.ai-form-hint {
+  color: var(--ai-muted);
+}
+.ai-form-error,
+.ai-form-item > label:first-child > span[aria-hidden] {
+  color: var(--ai-danger);
+}
