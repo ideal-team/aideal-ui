@@ -28,3 +28,4 @@ pnpm pack
 12. [InputNumber 里为什么要同时存一个字符串和一个数字](column/12-input-number.md)
 13. [InputOTP 该有几个输入框？从前导零、整段粘贴和移动端填写说起](column/13-otp.md)
 14. [Slider 的拖动预览和完成回调，怎样避免松手后多查一次](column/14-slider.md)
+15. [五星评价里的三种状态，为什么鼠标移过第三颗星不该改写订单](column/15-rate.md)
