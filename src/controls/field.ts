@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-type Control = HTMLInputElement | HTMLTextAreaElement | HTMLFieldSetElement;
+type Control = HTMLSelectElement | HTMLInputElement | HTMLTextAreaElement | HTMLFieldSetElement;
 
 export const useClientLayoutEffect =
   typeof document === 'undefined' ? React.useEffect : React.useLayoutEffect;
