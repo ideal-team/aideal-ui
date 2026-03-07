@@ -15,3 +15,4 @@ export * from './controls/InputOTP';
 export * from './controls/Slider';
 export * from './controls/Rate';
 export * from './controls/NativeSelect';
+export * from './controls/AutoComplete';
