@@ -31,3 +31,4 @@ pnpm pack
 15. [五星评价里的三种状态，为什么鼠标移过第三颗星不该改写订单](column/15-rate.md)
 16. [NativeSelect 如何同时处理数字 1 和字符串 "1"](column/16-native-select.md)
 17. [AutoComplete 如何在不夺走输入焦点的情况下选中候选项](column/17-auto-complete.md)
+18. [搜索后只移动看得见的门店，Transfer 的三个集合如何协作](column/18-transfer.md)

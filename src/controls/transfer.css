@@ -1,0 +1,48 @@
+.ai-transfer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  border: none;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  color: var(--ai-text);
+}
+.ai-transfer > fieldset {
+  display: flex;
+  flex: 1 1 14rem;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  border: 1px solid var(--ai-border);
+  border-radius: var(--ai-radius);
+  padding: 12px;
+  margin: 0;
+}
+.ai-transfer-list {
+  display: flex;
+  flex-direction: column;
+  block-size: 12rem;
+  overflow: auto;
+  border-top: 1px solid var(--ai-border);
+  padding: 4px;
+  overflow-wrap: anywhere;
+}
+.ai-transfer-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ai-transfer-controls button {
+  padding: 0.5em;
+  cursor: pointer;
+  color: var(--ai-on-primary);
+  background: var(--ai-primary);
+  border-radius: var(--ai-radius);
+  border: none;
+}
+.ai-transfer-controls button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

@@ -16,3 +16,4 @@ export * from './controls/Slider';
 export * from './controls/Rate';
 export * from './controls/NativeSelect';
 export * from './controls/AutoComplete';
+export * from './controls/Transfer';
