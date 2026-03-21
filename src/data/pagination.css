@@ -1,0 +1,42 @@
+.ai-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+  font: inherit;
+  color: var(--ai-text);
+}
+.ai-pagination > :is(button, select, input) {
+  box-sizing: border-box;
+  font: inherit;
+  color: inherit;
+  background: var(--ai-surface);
+  border: 1px solid var(--ai-border);
+  border-radius: var(--ai-radius);
+  min-inline-size: 2rem;
+  min-block-size: 2rem;
+  padding-inline: 0.45rem;
+}
+.ai-pagination > input {
+  inline-size: 5rem;
+}
+.ai-pagination > :is(button, select):enabled {
+  cursor: pointer;
+}
+.ai-pagination > button:is(:enabled:hover, [aria-current='page']) {
+  border-color: var(--ai-primary);
+  color: var(--ai-primary);
+}
+.ai-pagination > [aria-current='page'] {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.ai-pagination > :disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.ai-pagination > :focus-visible {
+  outline: 2px solid var(--ai-primary);
+  outline-offset: 1px;
+}

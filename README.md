@@ -33,3 +33,4 @@ pnpm pack
 17. [AutoComplete 如何在不夺走输入焦点的情况下选中候选项](column/17-auto-complete.md)
 18. [搜索后只移动看得见的门店，Transfer 的三个集合如何协作](column/18-transfer.md)
 19. [Upload 上传队列怎么限流，移除以后又怎么挡住迟到的成功回调](column/19-upload.md)
+20. [Pagination 实战，删掉最后一条订单以后应该显示哪一页？](column/20-pagination.md)
