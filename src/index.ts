@@ -20,3 +20,5 @@ export * from './controls/Transfer';
 export * from './controls/Upload';
 export { Pagination, pageRange } from './data/Pagination';
 export type { PaginationProps, PaginationLabels } from './data/Pagination';
+export { Table } from './data/Table';
+export type { TableColumn, TableKey, TableSort, TableProps } from './data/Table';
