@@ -1,10 +1,10 @@
 # 从零构建生产级、AI 友好的 React 组件库
 
-**AiDeal UI · 第二版**　|　React 19 · TypeScript · 第 072 课
+**AiDeal UI · 第二版**　|　React 19 · TypeScript · 第 073 课
 
 从一张会误提交的订单开始，最后把包交给一个独立的订单工作台。读者应掌握基本的组件、事件、泛型与命令行操作。
 
-[阅读当前课 · 日期为什么不能一律保存成时间戳？](column/072.md)　·　[从第一课出发](column/001.md)
+[阅读当前课 · 键盘切换月份时要不要重新请求？](column/073.md)　·　[从第一课出发](column/001.md)
 
 ## 在这一课启动
 
@@ -120,3 +120,4 @@ npm test
 - [070　退款对话框里再开抽屉，谁接管 Escape？](column/070.md)
 - [071　Tooltip、Popover 和 Dropdown 怎样共享触发器？](column/071.md)
 - [072　日期为什么不能一律保存成时间戳？](column/072.md)
+- [073　键盘切换月份时要不要重新请求？](column/073.md)
