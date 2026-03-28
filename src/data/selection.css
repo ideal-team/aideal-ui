@@ -1,0 +1,18 @@
+.ai-table-selection {
+  inline-size: 2.5rem;
+  white-space: nowrap;
+  text-align: center;
+}
+.ai-table-selection > input {
+  accent-color: var(--ai-primary);
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+  cursor: pointer;
+  vertical-align: middle;
+}
+.ai-table-selection > input:disabled {
+  cursor: not-allowed;
+}
+.ai-table-scroll > table > tbody > tr[data-selected] {
+  background: color-mix(in srgb, var(--ai-primary) 9%, var(--ai-surface));
+}
