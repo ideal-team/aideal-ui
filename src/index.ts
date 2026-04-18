@@ -36,3 +36,7 @@ export { List } from './data/List';
 export type { ListProps } from './data/List';
 export { Timeline } from './data/Timeline';
 export type { TimelineProps, TimelineItem } from './data/Timeline';
+export { Avatar } from './data/Avatar';
+export type { AvatarProps } from './data/Avatar';
+export { Badge } from './data/Badge';
+export type { BadgeProps } from './data/Badge';
