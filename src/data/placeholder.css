@@ -1,0 +1,77 @@
+.ai-empty {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding-block: 24px;
+  color: var(--ai-muted);
+  text-align: center;
+}
+.ai-empty-image {
+  max-inline-size: 100%;
+  color: var(--ai-border);
+}
+.ai-empty-image img {
+  max-inline-size: 100%;
+  max-block-size: 8rem;
+}
+.ai-skeleton {
+  position: relative;
+}
+.ai-skeleton-label {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.ai-skeleton-parts {
+  display: flex;
+  gap: 16px;
+}
+.ai-skeleton-avatar,
+.ai-skeleton-lines > span {
+  display: block;
+  border-radius: var(--ai-radius);
+  background: color-mix(in srgb, var(--ai-border) 25%, var(--ai-surface));
+  height: 1em;
+  max-width: 100%;
+}
+.ai-skeleton-avatar {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+.ai-skeleton-lines {
+  flex: 1;
+  display: flex;
+  gap: 12px;
+  flex-direction: column;
+  min-width: 0;
+}
+.ai-skeleton-lines > .ai-skeleton-title {
+  height: 1.2em;
+  margin-block-end: 8px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ai-skeleton[data-active='true'] .ai-skeleton-parts {
+    animation: ai-skeleton-pulse 1.4s ease-in-out infinite alternate;
+  }
+}
+@keyframes ai-skeleton-pulse {
+  to {
+    opacity: 0.45;
+  }
+}
+@media (forced-colors: active) {
+  .ai-skeleton-label {
+    position: static;
+    clip-path: none;
+    inline-size: auto;
+    block-size: auto;
+  }
+  .ai-skeleton-parts {
+    display: none;
+  }
+}
