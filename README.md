@@ -42,3 +42,4 @@ pnpm pack
 26. [Card 和 Descriptions，给订单详情设计一套不会丢掉零值的布局](column/26-detail.md)
 27. [用 List 和 Timeline 描述订单历史，倒序时怎样保住阅读顺序](column/27-history.md)
 28. [Avatar 换人后仍然显示旧占位符？用图片身份管理失败状态与 Badge 计数](column/28-identity.md)
+29. [从 99+ 到 100%，Statistic 和 Progress 如何避免误报](column/29-metrics.md)
