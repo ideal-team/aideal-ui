@@ -1,0 +1,6 @@
+{
+  "name": "aideal-browser-lab",
+  "private": true,
+  "type": "module",
+  "dependencies": { "playwright-core": "1.56.1", "axe-core": "4.11.1" }
+}
