@@ -1,0 +1,88 @@
+.ai-tabs {
+  color: var(--ai-text);
+  min-inline-size: 0;
+}
+.ai-tabs > [role='tablist'] {
+  display: flex;
+  overflow: auto;
+  gap: 0.25rem;
+  border-block-end: 1px solid var(--ai-border);
+}
+.ai-tabs > [role='tablist'] > button {
+  flex: none;
+  font: inherit;
+  padding: 0.625rem 0.875rem;
+  background: none;
+  color: inherit;
+  border: none;
+  border-block-end: 3px solid transparent;
+  cursor: pointer;
+}
+.ai-tabs > [role='tablist'] > button[aria-selected='true'] {
+  font-weight: 600;
+  color: var(--ai-primary);
+  border-color: currentColor;
+}
+.ai-tabs > [role='tablist'] > button:disabled {
+  color: var(--ai-muted);
+  cursor: not-allowed;
+}
+.ai-tabs > [role='tabpanel'] {
+  padding: 1rem 0.25rem;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.ai-tabs > [role='tablist'] > button:focus-visible,
+.ai-tabs > [role='tabpanel']:focus-visible {
+  outline: 2px solid var(--ai-primary);
+  outline-offset: -2px;
+}
+.ai-tabs[data-orientation='vertical'] {
+  display: flex;
+  gap: 0.75rem;
+}
+.ai-tabs[data-orientation='vertical'] > [role='tablist'] {
+  flex-direction: column;
+  max-inline-size: 42%;
+  border-block-end: none;
+  border-inline-end: 1px solid var(--ai-border);
+}
+.ai-tabs[data-orientation='vertical'] > [role='tablist'] > button {
+  border-block-end: none;
+  border-inline-end: 3px solid transparent;
+  overflow-wrap: anywhere;
+}
+.ai-tabs[data-orientation='vertical'] > [role='tablist'] > button[aria-selected='true'] {
+  border-inline-end-color: currentColor;
+}
+.ai-options.ai-segmented {
+  gap: 0.25rem;
+  display: inline-flex;
+  max-inline-size: 100%;
+}
+.ai-segmented[data-block] {
+  display: flex;
+}
+.ai-segmented[data-block] .ai-radio-button {
+  flex: 1;
+  justify-content: center;
+}
+.ai-segmented .ai-radio-button {
+  position: relative;
+}
+@supports selector(label:has(input:checked)) {
+  .ai-segmented .ai-radio-button > input {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    clip-path: inset(50%);
+  }
+  .ai-segmented .ai-radio-button:has(input:checked) {
+    color: var(--ai-on-primary);
+    background: var(--ai-primary);
+  }
+  .ai-segmented .ai-radio-button:has(input:focus-visible) {
+    outline: 2px solid var(--ai-primary);
+    outline-offset: 2px;
+  }
+}

@@ -48,3 +48,4 @@ export { Empty } from './data/Empty';
 export type { EmptyProps } from './data/Empty';
 export { Skeleton } from './data/Skeleton';
 export type { SkeletonProps } from './data/Skeleton';
+export * from './navigation/Tabs';
