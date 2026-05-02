@@ -50,3 +50,4 @@ export { Skeleton } from './data/Skeleton';
 export type { SkeletonProps } from './data/Skeleton';
 export * from './navigation/Tabs';
 export * from './navigation/Steps';
+export * from './navigation/Menu';

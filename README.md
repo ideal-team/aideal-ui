@@ -46,3 +46,4 @@ pnpm pack
 30. [等待、空结果和失败，Empty 与 Skeleton 应该在哪一刻交接](column/30-placeholder.md)
 31. [选项卡还是分段选择？Tabs 与 Segmented 的两种焦点模型](column/31-nav-tabs.md)
 32. [页面位置与流程进度，给 Breadcrumb 和 Steps 找准“当前”](column/32-nav-steps.md)
+33. [展开侧栏会改变当前页吗？把 Menu 和 Collapse 的状态分开](column/33-nav-menu.md)

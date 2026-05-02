@@ -1,3 +1,4 @@
+import { navigationHref } from './navigationHref';
 import { forwardRef, type ReactNode } from 'react';
 import { cx } from '../cx';
 import { useConfig } from '../theme';
@@ -14,16 +15,6 @@ export interface BreadcrumbProps {
   separator?: ReactNode;
   className?: string;
   disabled?: boolean;
-}
-
-function navigationHref(href?: string) {
-  if (!href) return;
-  try {
-    const parsed = new URL(href, 'https://aideal.invalid/');
-    if (parsed.protocol === 'http:' || parsed.protocol === 'https:') return href;
-  } catch {
-    return;
-  }
 }
 
 export const Breadcrumb = forwardRef<HTMLElement, BreadcrumbProps>(function Breadcrumb(
