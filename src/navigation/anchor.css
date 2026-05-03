@@ -1,0 +1,24 @@
+.ai-anchor {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ai-anchor a {
+  border-inline-start: 2px solid var(--ai-border);
+  padding: 6px 14px;
+  color: var(--ai-muted);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.ai-anchor a[aria-current='location'],
+.ai-anchor a:hover {
+  border-color: var(--ai-primary);
+  color: var(--ai-primary);
+}
+.ai-anchor a[aria-current='location'] {
+  font-weight: 600;
+}
+.ai-anchor a:focus-visible {
+  outline: 2px solid var(--ai-primary);
+  outline-offset: -2px;
+}
