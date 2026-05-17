@@ -54,3 +54,4 @@ export * from './navigation/Menu';
 export * from './navigation/Anchor';
 export * from './navigation/FloatButton';
 export * from './surface/dialog';
+export * from './surface/popup';

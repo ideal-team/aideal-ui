@@ -1,0 +1,42 @@
+.ai-trigger {
+  display: inline-block;
+}
+.ai-trigger > button,
+.ai-actions > button:not(.ai-btn) {
+  font: inherit;
+  color: var(--ai-primary);
+  background: none;
+  border: 0;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+.ai-trigger > button:disabled,
+.ai-actions > button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.ai-popup {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  z-index: 1050;
+  box-sizing: border-box;
+  max-width: min(360px, 100vw - 16px);
+  max-height: calc(100dvh - 16px);
+  overflow: auto;
+  border: 1px solid var(--ai-border);
+  padding: 10px 12px;
+  border-radius: var(--ai-radius);
+  background: var(--ai-surface);
+  color: var(--ai-text);
+  box-shadow: 0 6px 24px #152e5424;
+}
+.ai-popup > strong {
+  display: block;
+  margin-bottom: 8px;
+}
+.ai-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}

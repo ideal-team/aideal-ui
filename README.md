@@ -50,3 +50,4 @@ pnpm pack
 34. [目录总是选错最后一节？用 Anchor 和 Affix 统一滚动坐标](column/34-nav-anchor.md)
 35. [回到顶部之后，下一次按 Tab 会去哪里？实现 FloatButton 与 BackTop](column/35-nav-float.md)
 36. [一套关闭协议实现 Modal 和 Drawer，按下 Escape 之后谁做决定](column/36-dialog.md)
+37. [退款按钮靠近屏幕边缘时，Tooltip 与 Popover 该往哪边开](column/37-popup.md)
