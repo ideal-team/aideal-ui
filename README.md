@@ -52,3 +52,4 @@ pnpm pack
 36. [一套关闭协议实现 Modal 和 Drawer，按下 Escape 之后谁做决定](column/36-dialog.md)
 37. [退款按钮靠近屏幕边缘时，Tooltip 与 Popover 该往哪边开](column/37-popup.md)
 38. [同一个请求的两条通知，让旧计时器找不到新错误](column/38-feedback.md)
+39. [一串相同的“关闭”，让图标和标签说清自己会移除什么](column/39-text.md)
