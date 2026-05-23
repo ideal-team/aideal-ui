@@ -51,3 +51,4 @@ pnpm pack
 35. [回到顶部之后，下一次按 Tab 会去哪里？实现 FloatButton 与 BackTop](column/35-nav-float.md)
 36. [一套关闭协议实现 Modal 和 Drawer，按下 Escape 之后谁做决定](column/36-dialog.md)
 37. [退款按钮靠近屏幕边缘时，Tooltip 与 Popover 该往哪边开](column/37-popup.md)
+38. [同一个请求的两条通知，让旧计时器找不到新错误](column/38-feedback.md)
