@@ -53,3 +53,4 @@ pnpm pack
 37. [退款按钮靠近屏幕边缘时，Tooltip 与 Popover 该往哪边开](column/37-popup.md)
 38. [同一个请求的两条通知，让旧计时器找不到新错误](column/38-feedback.md)
 39. [一串相同的“关闭”，让图标和标签说清自己会移除什么](column/39-text.md)
+40. [XScroll 实战，滚动到底触发了三次请求怎么办](column/40-scroll.md)

@@ -1,0 +1,18 @@
+.ai-scroll {
+  min-width: 0;
+  max-width: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ai-border) transparent;
+}
+.ai-scroll[data-axis='x'] {
+  overflow-y: hidden;
+}
+.ai-scroll[data-axis='y'] {
+  overflow-x: hidden;
+}
+.ai-scroll:focus-visible {
+  outline: 2px solid var(--ai-primary);
+  outline-offset: 2px;
+}
