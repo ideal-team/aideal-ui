@@ -1,0 +1,25 @@
+@keyframes ai-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.ai-transition {
+  animation: ai-fade ease both;
+}
+.ai-transition[data-state='out'] {
+  animation: ai-fade-out ease both;
+  pointer-events: none;
+}
+@keyframes ai-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-transition[data-state] {
+    animation: none;
+  }
+}
