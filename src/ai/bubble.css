@@ -1,0 +1,71 @@
+.ai-bubble {
+  display: flex;
+  gap: 0.625rem;
+  align-items: flex-start;
+  color: var(--ai-text);
+  overflow-wrap: anywhere;
+}
+.ai-bubble[data-placement='end'] {
+  flex-direction: row-reverse;
+}
+.ai-bubble-main {
+  min-inline-size: 0;
+  max-inline-size: min(100%, 64ch);
+}
+.ai-bubble-body,
+.ai-markdown {
+  white-space: pre-wrap;
+}
+.ai-bubble-body {
+  padding: 0.65rem 1rem;
+  border-radius: var(--ai-radius);
+}
+.ai-bubble[data-variant='filled'] .ai-bubble-body {
+  background: var(--ai-surface);
+  background: color-mix(in srgb, var(--ai-primary) 8%, var(--ai-surface));
+}
+.ai-bubble[data-variant='outlined'] .ai-bubble-body {
+  border: 1px solid var(--ai-border);
+}
+.ai-bubble[data-variant='borderless'] .ai-bubble-body {
+  padding: 0;
+}
+.ai-bubble-main > :not(:first-child) {
+  margin-block-start: 0.375rem;
+}
+.ai-bubble-loading {
+  display: block;
+  color: var(--ai-muted);
+  font-size: 0.875em;
+}
+.ai-code-block {
+  margin: 0.5rem 0;
+  background: var(--ai-surface);
+  color: var(--ai-text);
+  border: 1px solid var(--ai-border);
+  border-radius: var(--ai-radius);
+}
+.ai-code-block figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.75rem;
+  border-block-end: 1px solid var(--ai-border);
+}
+.ai-code-block pre {
+  margin: 0;
+  padding: 0.75rem;
+  white-space: pre;
+  overflow: auto;
+}
+.ai-code-block button {
+  color: var(--ai-primary);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+.ai-code-block :is(button, pre):focus-visible {
+  outline: 2px solid var(--ai-primary);
+  outline-offset: -2px;
+}
