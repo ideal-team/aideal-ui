@@ -57,3 +57,4 @@ pnpm pack
 41. [点在弹层里面却被关掉，沿着两棵树排查 Portal](column/41-portal.md)
 42. [先淡出还是先销毁？把动画中断和渲染故障圈在一张卡片内](column/42-boundary.md)
 43. [让代码留在气泡里，给模型回复划一条渲染边界](column/43-ai-bubble.md)
+44. [回车究竟归谁，Sender 的输入法、发送与附件队列](column/44-ai-sender.md)
