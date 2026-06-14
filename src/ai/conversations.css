@@ -1,0 +1,59 @@
+.ai-conversations,
+.ai-sources {
+  color: var(--ai-text);
+  overflow-wrap: anywhere;
+}
+.ai-conversations {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ai-conversations button,
+.ai-sources button {
+  text-align: start;
+  background: none;
+  border: 0;
+  border-radius: var(--ai-radius);
+  cursor: pointer;
+  font: inherit;
+  padding: 0.5rem 0.75rem;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+.ai-conversations button {
+  width: 100%;
+}
+.ai-conversations [aria-current='true'] {
+  color: var(--ai-on-primary);
+  background: var(--ai-primary);
+  font-weight: 600;
+}
+.ai-conversations button:disabled,
+.ai-sources button:disabled {
+  color: var(--ai-muted);
+  background: var(--ai-surface);
+  cursor: not-allowed;
+}
+.ai-sources a {
+  color: var(--ai-primary);
+}
+.ai-sources ol {
+  padding-inline-start: 2rem;
+  margin-block: 0.375rem;
+}
+.ai-sources li + li {
+  margin-block-start: 0.625rem;
+}
+.ai-sources li div {
+  font-size: 0.875rem;
+  color: var(--ai-muted);
+}
+.ai-sources button:enabled:hover,
+.ai-conversations button:enabled:hover {
+  text-decoration: underline;
+}
+.ai-sources :focus-visible,
+.ai-conversations button:focus-visible {
+  outline: 2px solid var(--ai-primary);
+  outline-offset: 2px;
+}
