@@ -66,3 +66,5 @@ export * from './ai/Suggestion';
 export * from './ai/Conversations';
 export * from './ai/StreamingText';
 export * from './ai/sse';
+export * from './ai/ThoughtChain';
+export * from './ai/useTextStream';
