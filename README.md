@@ -1,10 +1,10 @@
 # 从零构建生产级、AI 友好的 React 组件库
 
-**AiDeal UI · 第二版**　|　React 19 · TypeScript · 第 096 课
+**AiDeal UI · 第二版**　|　React 19 · TypeScript · 第 097 课
 
 从一张会误提交的订单开始，最后把包交给一个独立的订单工作台。读者应掌握基本的组件、事件、泛型与命令行操作。
 
-[阅读当前课 · 用户说“选门店”，为什么不能直接推荐 Select？](column/096.md)　·　[从第一课出发](column/001.md)
+[阅读当前课 · 为什么查 Input.TextArea 却拿到 Input？](column/097.md)　·　[从第一课出发](column/001.md)
 
 ## 在这一课启动
 
@@ -153,3 +153,4 @@ npm test
 - [094　从公开声明提取属性，哪里容易丢掉信息？](column/094.md)
 - [095　怎样让 AI 学到可用示例和明确的反例？](column/095.md)
 - [096　用户说“选门店”，为什么不能直接推荐 Select？](column/096.md)
+- [097　为什么查 Input.TextArea 却拿到 Input？](column/097.md)
