@@ -1,0 +1,34 @@
+.ai-vtree {
+  overflow: auto;
+  overflow-anchor: none;
+  color: var(--ai-text);
+  background: var(--ai-surface);
+}
+.ai-vtree [role='treeitem'] {
+  box-sizing: border-box;
+  inset-inline: 0;
+  position: absolute;
+  align-content: center;
+  white-space: nowrap;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ai-vtree [role='treeitem'] > span {
+  display: inline-block;
+  text-align: center;
+  inline-size: 1.75em;
+  font-weight: 600;
+}
+.ai-vtree [aria-selected='true'] {
+  background: var(--ai-primary);
+  color: var(--ai-on-primary);
+}
+.ai-vtree [aria-disabled='true'] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.ai-vtree:focus [data-active] {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}

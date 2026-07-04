@@ -69,3 +69,4 @@ export * from './ai/sse';
 export * from './ai/ThoughtChain';
 export * from './ai/useTextStream';
 export * from './advanced/VirtualTable';
+export { VirtualTree, type VirtualTreeProps } from './advanced/VirtualTree';
