@@ -71,3 +71,4 @@ export * from './ai/useTextStream';
 export * from './advanced/VirtualTable';
 export { VirtualTree, type VirtualTreeProps } from './advanced/VirtualTree';
 export * from './advanced/Select';
+export * from './advanced/Cascader';
