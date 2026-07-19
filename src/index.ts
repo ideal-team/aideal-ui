@@ -79,3 +79,5 @@ export type {
   RangePickerProps,
   DateRange,
 } from './extras/DatePicker';
+export { Calendar } from './extras/Calendar';
+export type { CalendarProps } from './extras/Calendar';
