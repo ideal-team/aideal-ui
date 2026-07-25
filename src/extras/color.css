@@ -1,0 +1,49 @@
+.ai-color {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ai-color > button,
+.ai-color input {
+  padding: 3px;
+  border: 1px solid var(--ai-border);
+  border-radius: var(--ai-radius);
+  background: var(--ai-surface);
+  color: var(--ai-text);
+  box-sizing: border-box;
+  block-size: 32px;
+}
+.ai-color-code {
+  font: inherit;
+  font-family: monospace;
+}
+.ai-color-code[aria-invalid='true'] {
+  border-color: var(--ai-danger);
+}
+.ai-color > button,
+.ai-swatch {
+  inline-size: 32px;
+  cursor: pointer;
+}
+.ai-color > button[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 2px var(--ai-surface),
+    0 0 0 4px var(--ai-primary);
+}
+.ai-color :focus-visible {
+  outline: 2px solid var(--ai-text);
+  outline-offset: 3px;
+}
+.ai-color :disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+@media (forced-colors: active) {
+  .ai-color > button {
+    forced-color-adjust: none;
+  }
+  .ai-color > button[aria-pressed='true'] {
+    outline: 2px solid Highlight;
+  }
+}
