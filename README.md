@@ -1,10 +1,10 @@
 # 从零构建生产级、AI 友好的 React 组件库
 
-**AiDeal UI · 第二版**　|　React 19 · TypeScript · 第 103 课
+**AiDeal UI · 第二版**　|　React 19 · TypeScript · 第 104 课
 
 从一张会误提交的订单开始，最后把包交给一个独立的订单工作台。读者应掌握基本的组件、事件、泛型与命令行操作。
 
-[阅读当前课 · 如何拿到与当前版本相符的例子？](column/103.md)　·　[从第一课出发](column/001.md)
+[阅读当前课 · 怎样把类型报错翻译成可修正的建议？](column/104.md)　·　[从第一课出发](column/001.md)
 
 ## 在这一课启动
 
@@ -21,7 +21,7 @@ npm test
 
 构建后打开 artifacts/preview.html 试用按钮。 可用 artifacts/tokens.html 查看语义变量。
 
-运行 `node tools/export-context.mjs` 生成有版本号的助手资料。
+运行 `node tools/export-context.mjs` 生成有版本号的助手资料。 运行 `node tools/mcp.mjs` 启动标准输入输出工具。
 
 ## 怎样跟做
 
@@ -165,3 +165,4 @@ npm test
 - [101　把什么能力交给编程助手？](column/101.md)
 - [102　从自然语言找到候选，再查真实 API](column/102.md)
 - [103　如何拿到与当前版本相符的例子？](column/103.md)
+- [104　怎样把类型报错翻译成可修正的建议？](column/104.md)
