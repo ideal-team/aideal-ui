@@ -1,0 +1,53 @@
+.ai-splitter {
+  display: flex;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  color: var(--ai-text);
+}
+.ai-splitter[data-layout='vertical'] {
+  flex-direction: column;
+}
+.ai-splitter-pane {
+  flex-basis: 0px;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+.ai-splitter-bar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  cursor: col-resize;
+  width: 20px;
+  touch-action: none;
+  user-select: none;
+}
+.ai-splitter-bar::after {
+  content: '';
+  display: block;
+  width: 4px;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--ai-border);
+}
+.ai-splitter-bar[aria-orientation='horizontal'] {
+  width: 100%;
+  height: 20px;
+  cursor: row-resize;
+}
+.ai-splitter-bar[aria-orientation='horizontal']::after {
+  width: 100%;
+  height: 4px;
+}
+.ai-splitter-bar:is(:hover, :focus-visible)::after {
+  background: var(--ai-primary);
+}
+.ai-splitter-bar:focus-visible {
+  outline: 2px solid var(--ai-primary);
+  outline-offset: -2px;
+}
+.ai-splitter-bar[aria-disabled='true'] {
+  touch-action: auto;
+  cursor: default;
+}
