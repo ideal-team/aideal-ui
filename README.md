@@ -72,3 +72,4 @@ pnpm pack
 56. [Mentions 的替换范围，从 @ 符号到光标，右侧文字怎么办](column/56-mentions.md)
 57. [Image 的备用图也坏了怎么办？让 Carousel 给用户留出阅读时间](column/57-media.md)
 58. [Splitter 拖动了 40 像素，为什么两栏没有变成 70 比 30](column/58-splitter.md)
+59. [水印可以盖在凭证上，二维码为什么要留白？两个 SVG 图层的不同职责](column/59-marks.md)
