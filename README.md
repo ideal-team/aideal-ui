@@ -74,3 +74,4 @@ pnpm pack
 58. [Splitter 拖动了 40 像素，为什么两栏没有变成 70 比 30](column/58-splitter.md)
 59. [水印可以盖在凭证上，二维码为什么要留白？两个 SVG 图层的不同职责](column/59-marks.md)
 60. [让 AI 查到真实的组件参数，用 TypeScript 生成组件目录](column/60-catalog.md)
+61. [读者复制示例就报错？用声明文件编译整套专栏](column/61-demo-contract.md)

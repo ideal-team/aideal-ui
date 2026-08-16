@@ -32,8 +32,9 @@
     "typecheck": "tsc --noEmit -p tsconfig.check.json",
     "test": "vitest run",
     "build": "father build && node scripts/finish.mjs && node scripts/catalog.mjs",
-    "check": "pnpm typecheck && pnpm test && pnpm build && node scripts/smoke.mjs",
-    "prepack": "pnpm build"
+    "check": "pnpm typecheck && pnpm test && pnpm build && node scripts/smoke.mjs && pnpm demos",
+    "prepack": "pnpm build",
+    "demos": "node scripts/demos.mjs"
   },
   "peerDependencies": {
     "react": "^19.2.3",
