@@ -76,3 +76,4 @@ pnpm pack
 60. [让 AI 查到真实的组件参数，用 TypeScript 生成组件目录](column/60-catalog.md)
 61. [读者复制示例就报错？用声明文件编译整套专栏](column/61-demo-contract.md)
 62. [把组件库做成只读 MCP，让助手先查参数再写代码](column/62-mcp.md)
+63. [用五个反例检验 AI 编程助手拿到的组件说明](column/63-skill.md)
