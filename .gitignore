@@ -10,3 +10,4 @@ node_modules
 *.tgz
 *.tsbuildinfo
 /.generated
+/lab-dist

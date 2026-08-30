@@ -77,3 +77,4 @@ pnpm pack
 61. [读者复制示例就报错？用声明文件编译整套专栏](column/61-demo-contract.md)
 62. [把组件库做成只读 MCP，让助手先查参数再写代码](column/62-mcp.md)
 63. [用五个反例检验 AI 编程助手拿到的组件说明](column/63-skill.md)
+64. [一份专栏如何长出两个入口，dumi 开发实验室和离线组件官网](column/64-site.md)
