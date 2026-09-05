@@ -59,6 +59,7 @@ function Layer({
       style={{ width: edge === 'top' || edge === 'bottom' ? '100%' : width }}
       aria-labelledby={id}
       onCancel={(e) => {
+        if (e.target !== e.currentTarget) return;
         e.preventDefault();
         if (keyboard) onCancel();
       }}
