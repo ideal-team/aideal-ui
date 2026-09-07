@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict'
+import {createConversations} from '@aideal/ui'
+const book=createConversations('A17')
+book.begin('A17','r1')
+book.edit('A17','还需要')
+book.scroll('A17',320)
+book.select('B04')
+book.edit('B04','新问题')
+const snapshot=book.current()
+book.receive({chat:'A17',id:'r1',seq:1,kind:'delta',text:'旧会话的答案'})
+assert.equal(book.current(),snapshot)
+assert.equal(book.current().draft,'新问题')
+book.select('A17')
+assert.equal(book.current().draft,'还需要')
+assert.equal(book.current().top,320)
+assert.equal(book.current().reply.text,'旧会话的答案')
+book.receive({chat:'A17',id:'r1',seq:2,kind:'done'})
+book.begin('A17','r2')
+assert.equal(book.current().history[0].id,'r1')
+
+await import('./114-extra.mjs')
