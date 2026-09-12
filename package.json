@@ -39,7 +39,8 @@
     "mcp:test": "node scripts/check-mcp.mjs",
     "eval:api": "node scripts/eval.mjs",
     "lab:build": "dumi build",
-    "e2e": "node scripts/browser.mjs"
+    "e2e": "node scripts/browser.mjs",
+    "consumer": "node scripts/consumer.mjs"
   },
   "peerDependencies": {
     "react": "^19.2.3",
