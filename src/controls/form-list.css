@@ -1,0 +1,63 @@
+.ai-form-list {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--ai-border);
+  border-radius: var(--ai-radius);
+  color: var(--ai-text);
+  background: var(--ai-surface);
+}
+.ai-form-list legend {
+  font-weight: 600;
+  padding-inline: 4px;
+}
+.ai-form-list > ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ai-form-list > ol > li,
+.ai-form-list-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.ai-form-list > ol > li {
+  margin-block-end: 12px;
+}
+.ai-form-list-fields {
+  flex: 1 1 12rem;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.ai-form-list-actions > button,
+.ai-form-list > button {
+  font: inherit;
+  color: var(--ai-primary);
+  background: var(--ai-surface);
+  border-radius: var(--ai-radius);
+  border: 1px solid var(--ai-border);
+  padding: 4px 10px;
+  min-block-size: 32px;
+  cursor: pointer;
+}
+.ai-form-list-actions > button:last-child {
+  color: var(--ai-danger);
+}
+.ai-form-list :is(li, button):focus-visible {
+  outline: 2px solid var(--ai-primary);
+  outline-offset: 2px;
+}
+.ai-form-list button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.ai-form-list-status {
+  position: absolute;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  overflow: hidden;
+  inline-size: 1px;
+  block-size: 1px;
+}
