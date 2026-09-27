@@ -1,16 +1,63 @@
 # AiDeal UI
 
-用于 React 19 的 TypeScript 组件库与中文工程实战专栏。项目仍处于 alpha 阶段。MIT 授权，组件源码、测试和配套文章随同一次提交交付。
+[![验证状态](https://github.com/ideal-team/aideal-ui/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ideal-team/aideal-ui/actions/workflows/ci.yml)
 
-使用 Node 22.21、pnpm 10.23。在仓库根目录执行以下命令。
+面向 React 19 的 TypeScript 组件库，附中文工程实战专栏。每章有独立提交，可按当时的源码、锁文件和测试复现实验。代码沿用 [MIT 许可](LICENSE)，当前版本为 0.1.0-alpha.1。
+
+## 先看官网
+
+官网源码在 [site/](site/)。修改首页、组件文档和专栏导航请看 [main.tsx](site/main.tsx)，订单演示和模拟问答在 [Showcase.tsx](site/Showcase.tsx)。运行 `pnpm docs:build` 时，[构建脚本](scripts/site.mjs)会读取 [专栏文章](column/) 和组件目录，生成 `docs-dist/index.html`。
+
+在 [Actions](https://github.com/ideal-team/aideal-ui/actions/workflows/ci.yml) 的成功运行页下载 aideal-site 产物，解压后打开 index.html。也可以完成下面的本机构建，直接打开 docs-dist/index.html。首页有可操作的订单示例和本地模拟问答，可在组件页面试用交互、查属性、复制代码，或进入专栏阅读对应章节。部署配置见[第 67 篇](column/67-pages.md)。
+
+## 本地验证
+
+使用 Node 22.21.1、pnpm 10.23.0 和完整 Git 历史。
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm check
+pnpm consumer
+pnpm docs:build
+pnpm exec playwright-core install chromium
+pnpm e2e
 pnpm pack
 ```
 
-在 React 项目中通过本地 tgz 安装，应用入口引入 `aideal-ui/style.css`。仓库名称不代表 npm 上已有同名正式版本。
+macOS 上已安装 Chrome 时可直接运行端到端测试。Linux CI 固定使用 Ubuntu 24.04 并安装 Chromium 系统依赖。pnpm dev 启动 dumi 示例实验室，pnpm lab:build 生成 lab-dist。对外展示的官网由 Vite 打包，包含文章、演示和 API 检索。
+
+## 在应用中试用
+
+在 React 19.2.8 应用中安装刚生成的本地压缩包。以下命令假设压缩包已放到应用根目录。应用需自行安装相同版本的 react 和 react-dom。
+
+```sh
+pnpm add ./aideal-ui-0.1.0-alpha.1.tgz
+```
+
+```tsx
+import { Button } from 'aideal-ui';
+import 'aideal-ui/style.css';
+
+export function SaveOrder({ onSave }: { onSave: () => void }) {
+  return <Button type="primary" onClick={onSave}>保存订单</Button>;
+}
+```
+
+## 查看组件契约与 AI 工具
+
+- pnpm build 使用 father 构建 ESM、CommonJS 和声明文件，并从公开类型生成 dist/components.json、llms.txt 和 llms-full.txt。样式单独引入一次。
+- 将 MCP 客户端的工作目录设为本仓库，使用 node scripts/mcp.mjs 启动只读服务。可先试 search_components、get_component_api 和 get_component_examples，随后用 TypeScript 验证生成结果。参阅[项目技能](.agents/skills/aideal-ui/SKILL.md)与[工具测试](scripts/check-mcp.mjs)。
+- pnpm check 包括类型、单测、构建、消费入口、示例编译、只读 MCP、检索与类型样例、打包体积和草稿离线测试。pnpm consumer 另在临时工程安装真实压缩包，检查服务端渲染及 CSS。
+
+## 使用边界
+
+当前回归范围为 React 19.2.8，其他版本需单独验证。Select 和 TreeSelect 只支持单选，Slider 是单滑块，虚拟表格使用固定行高。Upload 需业务提供传输逻辑，Markdown 仅处理文本和代码围栏。示例问答没有接入真实模型，静态检索与类型用例也不能代替实际模型评估。对照 Ant Design 的设计和用例时，请以本库声明、示例与测试为准。
+
+## 复现与编辑
+
+- 从[第一篇](column/01-package.md)开始。运行 node scripts/history.mjs 检查章节与提交，并用 node scripts/history.mjs --replay 03 在临时目录验证指定章节。
+- pnpm csdn 只把已提交的首发版本导出到 .generated/csdn。发送草稿前应在本机配置扩展，审查内容并核对仓库读者权限，详见[第 71 篇](column/71-csdn.md)。
+- 贡献新功能时，请增加能复现问题的测试、可编译示例和检索词。采用本系列的一篇一提交约定时，请先阅读上一篇，按序新增专栏文章，与实现一起提交。
 
 ## 专栏目录
 
@@ -84,3 +131,4 @@ pnpm pack
 68. [主分支全绿，能证明读者检出的第 3 章能跑吗？](column/68-history-check.md)
 69. [给订单加一组可移动的地址，FormList 如何把焦点留给正确的人](column/69-form-list.md)
 70. [新增 FormList 后，只用 Button 的页面多下载了多少代码？](column/70-size.md)
+71. [如何把专栏送进 CSDN 草稿箱，断线后也找得回原稿](column/71-csdn.md)

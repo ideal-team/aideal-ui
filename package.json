@@ -32,7 +32,7 @@
     "typecheck": "tsc --noEmit -p tsconfig.check.json",
     "test": "vitest run",
     "build": "father build && node scripts/finish.mjs && node scripts/catalog.mjs",
-    "check": "pnpm typecheck && pnpm test && pnpm build && node scripts/smoke.mjs && pnpm demos && pnpm mcp:test && pnpm eval:api && pnpm size",
+    "check": "pnpm typecheck && pnpm test && pnpm build && node scripts/smoke.mjs && pnpm demos && pnpm mcp:test && pnpm eval:api && pnpm size && node scripts/check-csdn.mjs",
     "prepack": "pnpm build",
     "demos": "node scripts/demos.mjs",
     "mcp": "node scripts/mcp.mjs",
@@ -41,7 +41,8 @@
     "lab:build": "dumi build",
     "e2e": "node scripts/browser.mjs",
     "consumer": "node scripts/consumer.mjs",
-    "size": "node scripts/size.mjs"
+    "size": "node scripts/size.mjs",
+    "csdn": "node scripts/csdn.mjs"
   },
   "peerDependencies": {
     "react": "^19.2.3",
