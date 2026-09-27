@@ -1,0 +1,5 @@
+[
+  {"kind":"delta","text":"预览用普通按钮。"},
+  {"kind":"delta","text":"只有确认时设置 htmlType 为 submit。"},
+  {"kind":"done"}
+]
