@@ -53,17 +53,33 @@ export const AutoComplete = React.forwardRef<HTMLInputElement, AutoCompleteProps
     const [show, toggle] = React.useState(false);
     const [active, highlight] = React.useState<string | null>(null);
     const composing = React.useRef(false);
+    const trailing = React.useRef<
+      { text: string; timer: ReturnType<typeof setTimeout> } | undefined
+    >(undefined);
+    const forgetTrailing = React.useCallback(() => {
+      if (trailing.current) clearTimeout(trailing.current.timer);
+      trailing.current = undefined;
+    }, []);
     const id = React.useId();
-    const close = () => {
+    const close = React.useCallback(() => {
+      forgetTrailing();
       highlight(null);
       toggle(false);
-    };
+    }, [forgetTrailing]);
+    React.useEffect(() => {
+      if (blocked) {
+        composing.current = false;
+        close();
+      }
+      return forgetTrailing;
+    }, [blocked, close, forgetTrailing]);
     const [text, request, reset] = useControllableState({
       value,
       defaultValue,
       onChange: (s) => onChange?.(s),
     });
     const input = useFieldRef<HTMLInputElement>(forwarded, () => {
+      composing.current = false;
       reset();
       close();
     });
@@ -95,7 +111,7 @@ export const AutoComplete = React.forwardRef<HTMLInputElement, AutoCompleteProps
           ref={input}
           onFocus={(e) => {
             onFocus?.(e);
-            toggle(true);
+            if (!blocked) toggle(true);
           }}
           onBlur={(e) => {
             composing.current = false;
@@ -109,18 +125,25 @@ export const AutoComplete = React.forwardRef<HTMLInputElement, AutoCompleteProps
           }}
           onCompositionEnd={(e) => {
             composing.current = false;
+            const next = e.currentTarget.value;
             onCompositionEnd?.(e);
             if (!blocked) {
-              onSearch?.(e.currentTarget.value);
+              // Some event sequences deliver a matching input just after compositionend.
+              // Suppress only that first search until the timer runs, never the value update.
+              forgetTrailing();
+              trailing.current = { text: next, timer: setTimeout(forgetTrailing, 0) };
+              onSearch?.(next);
               toggle(true);
             }
           }}
           onValueChange={(s) => {
+            const duplicate = trailing.current?.text === s;
+            forgetTrailing();
             request(s);
             highlight(null);
             if (!composing.current) {
               toggle(true);
-              onSearch?.(s);
+              if (!duplicate) onSearch?.(s);
             }
           }}
           onKeyDown={(e) => {

@@ -132,3 +132,4 @@ export function SaveOrder({ onSave }: { onSave: () => void }) {
 69. [给订单加一组可移动的地址，FormList 如何把焦点留给正确的人](column/69-form-list.md)
 70. [新增 FormList 后，只用 Button 的页面多下载了多少代码？](column/70-size.md)
 71. [如何把专栏送进 CSDN 草稿箱，断线后也找得回原稿](column/71-csdn.md)
+72. [搜索框为何查了两次？修复中文输入和下拉框恢复时的焦点问题](column/72-search-lifecycle.md)
