@@ -85,8 +85,10 @@ try {
   writeFileSync(
     join(dir, 'consumer.tsx'),
     `
-    import { Button, Table, type TableColumn, Sender, Input } from 'aideal-ui';
+    import { Button, Table, type TableColumn, Sender, Input, Typography } from 'aideal-ui';
     import { createRef } from 'react';
+    // An inferred DOMElement leaks version-specific event types and requires a ref.
+    const heading: ReturnType<typeof Typography.Title> = <h2>订单</h2>;
     const link = <Button ref={createRef<HTMLAnchorElement>()} href="/orders">订单</Button>;
     type Order = {id:number; amount:number};
     const columns: TableColumn<Order>[]=[{key:'amount',title:'金额',dataIndex:'amount'}];
@@ -134,7 +136,7 @@ try {
       const text=readFileSync(require.resolve('aideal-ui/'+file),'utf8');
       assert.ok(text.includes('AiDeal UI '+catalog.version) && text.includes('Button'));
     }
-    assert.equal(version, '19.2.8');
+    assert.equal(version, '19.3.0');
     assert.match(import.meta.resolve('aideal-ui'),/\\/dist\\/esm\\/index[.]js$/);
     assert.ok(require.resolve('aideal-ui').replaceAll('\\\\','/').endsWith('/dist/cjs/index.js'));
     assert.deepEqual(Object.keys(esm).sort(),Object.keys(cjs).filter(k=>k!=='__esModule').sort());

@@ -37,7 +37,10 @@ describe('Form', () => {
     expect(invalid).toHaveBeenCalledWith({ name: '请填写姓名' });
     expect(finish).not.toHaveBeenCalled();
     await user.type(name, '张');
-    await user.click(screen.getByRole('switch', { name: '提醒' }));
+    const toggle = screen.getByRole<HTMLInputElement>('switch', { name: '提醒' });
+    expect(toggle.labels).toHaveLength(1);
+    await user.click(screen.getByText('提醒'));
+    expect(toggle).toBeChecked();
     expect(name).toHaveAccessibleDescription('汉字或拼音');
     await user.click(submit);
     expect(finish).toHaveBeenCalledExactlyOnceWith({

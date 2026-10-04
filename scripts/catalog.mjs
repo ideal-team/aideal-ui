@@ -153,7 +153,7 @@ fs.writeFileSync('dist/components.json', str + '\n');
 const summary = [
   '# AiDeal UI ' + pkg.version,
   '',
-  '> React 19.2.8 · import "aideal-ui/style.css"',
+  '> React 19.3.0 · import "aideal-ui/style.css"',
   '',
   ...exports.map((e) => '- ' + e.name + ' (' + e.kind + ') ' + e.description + ' — ' + e.file),
 ];

@@ -3,6 +3,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import MarkdownIt from 'markdown-it';
 const md = new MarkdownIt({ html: false, linkify: false });
+// Markdown is parsed with raw HTML disabled. Keep table semantics inside the scrolling wrapper.
+md.renderer.rules.table_open = () => '<div class="lib-table-scroll"><table>\n';
+md.renderer.rules.table_close = () => '</table></div>\n';
 const parse = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
 const catalog = parse('dist/components.json');
 const chapters = fs

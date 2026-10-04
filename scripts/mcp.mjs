@@ -90,7 +90,7 @@ add(
 );
 add('get_migration_guide', '当前测试范围与升级步骤', {}, () => ({
   version: catalog.version,
-  react: '19.2.8',
+  react: '19.3.0',
   steps: [
     '比较目标版本 components.json',
     '检查主题与样式入口',

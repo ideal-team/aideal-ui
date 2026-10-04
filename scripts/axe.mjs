@@ -1,0 +1,139 @@
+import { chromium } from 'playwright-core';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
+
+const chrome = existsSync('/Applications/Google Chrome.app') ? 'chrome' : undefined;
+const axe = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
+const url = pathToFileURL('docs-dist/index.html').href;
+const components = JSON.parse(readFileSync('docs-dist/components.json', 'utf8')).exports.filter(
+  (item) => item.kind === 'component',
+);
+const articles = readdirSync('column')
+  .filter((file) => file.endsWith('.md'))
+  .sort();
+if (!articles.length || !components.some(({ name }) => name === 'Modal')) {
+  throw new Error('Missing articles or component catalog. Build the site before auditing.');
+}
+const widths = [1280, 390];
+const results = [];
+const browser = await chromium.launch({
+  channel: process.env.CHROME_CHANNEL || (process.env.CI ? undefined : chrome),
+});
+
+async function audit(width) {
+  const page = await browser.newPage({
+    viewport: { width, height: 840 },
+    reducedMotion: 'reduce',
+  });
+  page.setDefaultTimeout(10000);
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.route(/^https?:/, (route) => route.abort());
+  const button = (name) => page.getByRole('button', { name, exact: true });
+  const tab = (name) => page.getByRole('tab', { name, exact: true });
+  const heading = page.locator('.lib-article > h1');
+  let current = '首页';
+  async function inspect() {
+    const result = await page.evaluate(async () => {
+      const scan = await window.axe.run(document, {
+        runOnly: {
+          type: 'tag',
+          values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'],
+        },
+        resultTypes: ['violations', 'incomplete'],
+      });
+      const summarize = ({ id, impact, helpUrl, nodes }) => ({
+        id,
+        impact,
+        helpUrl,
+        nodes: nodes.map(({ target, html, failureSummary }) => ({
+          target,
+          html: html.slice(0, 300),
+          reason: failureSummary,
+        })),
+      });
+      return {
+        axeVersion: scan.testEngine.version,
+        violations: scan.violations.map(summarize),
+        incomplete: scan.incomplete.map(summarize),
+        overflow: document.documentElement.scrollWidth - innerWidth,
+      };
+    });
+    results.push({
+      width,
+      label: current,
+      route: page.url().slice(url.length) || '#/',
+      ...result,
+      errors: errors.splice(0),
+    });
+  }
+  try {
+    await page.goto(url);
+    await tab('订单列表').waitFor();
+    await page.addScriptTag({ path: axe });
+    await inspect();
+    for (const name of ['新建订单', '智能问答']) {
+      current = name;
+      await tab(name).click();
+      await inspect();
+    }
+    for (const { name } of components) {
+      current = name;
+      await page.goto(url + '#/api/' + name);
+      await heading.filter({ hasText: new RegExp('^' + name + '$') }).waitFor();
+      await inspect();
+      if (name === 'Modal') {
+        current = 'Modal · 确认退款';
+        await button('查看订单').click();
+        await button('退款').click();
+        await page.getByRole('dialog', { name: '确认退款' }).waitFor();
+        await inspect();
+        await page.keyboard.press('Escape');
+        await page.waitForFunction(() => document.activeElement?.textContent === '退款');
+        await page.keyboard.press('Escape');
+        await page.waitForFunction(() => document.activeElement?.textContent === '查看订单');
+      }
+    }
+    for (const file of articles) {
+      current = file;
+      const id = file.split('-')[0];
+      await page.goto(url + '#/read/' + id);
+      await heading.filter({ hasText: new RegExp('^' + id + ' ·') }).waitFor();
+      await inspect();
+    }
+  } catch (error) {
+    errors.push(error.message);
+  } finally {
+    if (errors.length)
+      results.push({ width, label: current, violations: [], incomplete: [], errors });
+    await page.close();
+  }
+}
+try {
+  await Promise.all(widths.map(audit));
+} finally {
+  await browser.close();
+}
+
+results.sort((a, b) => b.width - a.width || a.label.localeCompare(b.label, 'zh-CN'));
+const failed = results.filter((r) => r.violations.length || r.errors.length || r.overflow > 1);
+const count = (key) => results.reduce((total, r) => total + r[key].length, 0);
+const summary = {
+  widths,
+  components: components.length,
+  articles: articles.length,
+  states: results.length,
+  failed: failed.length,
+  violations: count('violations'),
+  incomplete: count('incomplete'),
+};
+mkdirSync('.generated', { recursive: true });
+writeFileSync('.generated/axe.json', JSON.stringify({ summary, results }, null, 2) + '\n');
+for (const r of failed) {
+  const messages = r.violations.map(({ id, nodes }) => id + ' (' + nodes.length + ')');
+  if (r.overflow > 1) messages.push('horizontal overflow +' + r.overflow + 'px');
+  console.error(r.width, r.label, ...messages, ...r.errors);
+}
+console.log('Accessibility audit (.generated/axe.json)', summary);
+if (failed.length) process.exitCode = 1;

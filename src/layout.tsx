@@ -131,8 +131,12 @@ export const Layout = Object.assign(
   {
     Header: (p: React.HTMLAttributes<HTMLElement>) => <header {...p} />,
     Sider: (p: React.HTMLAttributes<HTMLElement>) => <aside {...p} />,
-    Content: ({ style, ...p }: React.HTMLAttributes<HTMLElement>) => (
-      <main style={{ flex: 1, minWidth: 0, ...style }} {...p} />
+    Content: ({
+      as: Tag = 'main',
+      style,
+      ...p
+    }: React.HTMLAttributes<HTMLElement> & { as?: 'main' | 'div' | 'section' }) => (
+      <Tag style={{ flex: 1, minWidth: 0, ...style }} {...p} />
     ),
     Footer: (p: React.HTMLAttributes<HTMLElement>) => <footer {...p} />,
   },

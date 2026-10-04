@@ -35,6 +35,8 @@ export const Switch = React.forwardRef<HTMLInputElement, SwitchProps>(function S
   forwarded,
 ) {
   const config = useConfig();
+  const generated = React.useId();
+  const id = attrs.id ?? generated;
   const direction = dir ?? config.direction;
   const blocked = loading || (disabled ?? config.disabled);
   const [selected, request, reset] = useControllableState<boolean>({
@@ -47,7 +49,7 @@ export const Switch = React.forwardRef<HTMLInputElement, SwitchProps>(function S
     node.checked = checked ?? initial.current;
   });
   return (
-    <label
+    <span
       dir={direction}
       className={cx('ai-switch', className)}
       data-size={size ?? config.size}
@@ -57,6 +59,7 @@ export const Switch = React.forwardRef<HTMLInputElement, SwitchProps>(function S
     >
       <input
         {...attrs}
+        id={id}
         type="checkbox"
         role="switch"
         checked={selected}
@@ -93,7 +96,7 @@ export const Switch = React.forwardRef<HTMLInputElement, SwitchProps>(function S
         <span className="ai-switch-knob" />
         <span className="ai-switch-text">{selected ? checkedChildren : unCheckedChildren}</span>
       </span>
-      {children}
-    </label>
+      {children != null && <label htmlFor={id}>{children}</label>}
+    </span>
   );
 });

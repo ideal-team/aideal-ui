@@ -21,6 +21,7 @@ pnpm consumer
 pnpm docs:build
 pnpm exec playwright-core install chromium
 pnpm e2e
+pnpm a11y
 pnpm pack
 ```
 
@@ -28,7 +29,7 @@ macOS 上已安装 Chrome 时可直接运行端到端测试。Linux CI 固定使
 
 ## 在应用中试用
 
-在 React 19.2.8 应用中安装刚生成的本地压缩包。以下命令假设压缩包已放到应用根目录。应用需自行安装相同版本的 react 和 react-dom。
+在 React 19.3.0 应用中安装刚生成的本地压缩包。以下命令假设压缩包已放到应用根目录。应用需自行安装相同版本的 react 和 react-dom。
 
 ```sh
 pnpm add ./aideal-ui-0.1.0-alpha.1.tgz
@@ -51,7 +52,7 @@ export function SaveOrder({ onSave }: { onSave: () => void }) {
 
 ## 使用边界
 
-当前回归范围为 React 19.2.8，其他版本需单独验证。Select 和 TreeSelect 只支持单选，Slider 是单滑块，虚拟表格使用固定行高。Upload 需业务提供传输逻辑，Markdown 仅处理文本和代码围栏。示例问答没有接入真实模型，静态检索与类型用例也不能代替实际模型评估。对照 Ant Design 的设计和用例时，请以本库声明、示例与测试为准。
+当前回归范围为 React 19.3.0，其他版本需单独验证。Select 和 TreeSelect 只支持单选，Slider 是单滑块，虚拟表格使用固定行高。Upload 需业务提供传输逻辑，Markdown 仅处理文本和代码围栏。示例问答没有接入真实模型，静态检索与类型用例也不能代替实际模型评估。对照 Ant Design 的设计和用例时，请以本库声明、示例与测试为准。
 
 ## 复现与编辑
 
@@ -133,3 +134,4 @@ export function SaveOrder({ onSave }: { onSave: () => void }) {
 70. [新增 FormList 后，只用 Button 的页面多下载了多少代码？](column/70-size.md)
 71. [如何把专栏送进 CSDN 草稿箱，断线后也找得回原稿](column/71-csdn.md)
 72. [搜索框为何查了两次？修复中文输入和下拉框恢复时的焦点问题](column/72-search-lifecycle.md)
+73. [代码能复制，为什么键盘读不到最后一行？给官网接入无障碍回归检查](column/73-accessibility.md)

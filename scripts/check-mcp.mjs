@@ -32,7 +32,7 @@ try {
   assert.ok(
     check.variants[0].missing.includes('open') && check.variants[0].unlisted.includes('visible'),
   );
-  assert.equal(JSON.parse(await call('get_migration_guide')).react, '19.2.8');
+  assert.equal(JSON.parse(await call('get_migration_guide')).react, '19.3.0');
   const invalid = await client.callTool({
     name: 'get_component_source',
     arguments: { name: 'MissingComponent' },

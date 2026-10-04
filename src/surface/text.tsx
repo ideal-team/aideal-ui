@@ -54,7 +54,7 @@ Link.displayName = 'Link';
 function Title({
   level = 1,
   ...p
-}: React.HTMLAttributes<HTMLHeadingElement> & { level?: 1 | 2 | 3 | 4 | 5 | 6 }) {
+}: React.HTMLAttributes<HTMLHeadingElement> & { level?: 1 | 2 | 3 | 4 | 5 | 6 }): React.JSX.Element {
   return React.createElement('h' + level, p);
 }
 function Paragraph({
