@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "target": "ES2022",
+    "module": "NodeNext",
+    "strict": true,
+    "noEmit": true
+  },
+  "include": [
+    "*.tsx",
+    "*.ts"
+  ]
+}
