@@ -1,3 +1,4 @@
+import { requireContrast } from './contrast.mjs';
 import { chromium } from 'playwright-core';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -16,12 +17,14 @@ if (!articles.length || !components.some(({ name }) => name === 'Modal')) {
   throw new Error('Missing articles or component catalog. Build the site before auditing.');
 }
 const widths = [1280, 390];
+const themes = ['light', 'dark'];
+const checks = [];
 const results = [];
 const browser = await chromium.launch({
   channel: process.env.CHROME_CHANNEL || (process.env.CI ? undefined : chrome),
 });
 
-async function audit(width) {
+async function audit(width, theme) {
   const page = await browser.newPage({
     viewport: { width, height: 840 },
     reducedMotion: 'reduce',
@@ -62,6 +65,7 @@ async function audit(width) {
     });
     results.push({
       width,
+      theme,
       label: current,
       route: page.url().slice(url.length) || '#/',
       ...result,
@@ -71,12 +75,30 @@ async function audit(width) {
   try {
     await page.goto(url);
     await tab('订单列表').waitFor();
+    if (theme === 'dark') await button('切换明暗主题').click();
+    await page.locator('.lib-site[data-ai-mode="' + theme + '"]').waitFor();
     await page.addScriptTag({ path: axe });
+    for (const tone of ['绿色', '紫色', '橙色', '蓝色']) {
+      await button(tone).click();
+      await page.locator('.lib-tones [aria-label="' + tone + '"][aria-pressed="true"]').waitFor();
+      const [fg, bg] = await button('切换配色').evaluate((el) => {
+        const style = getComputedStyle(el);
+        return [style.color, style.backgroundColor];
+      });
+      const ratio = requireContrast(theme + ' ' + tone, fg, bg);
+      checks.push({ theme, width, tone, fg, bg, ratio });
+    }
     await inspect();
     for (const name of ['新建订单', '智能问答']) {
       current = name;
       await tab(name).click();
       await inspect();
+      if (name === '新建订单') {
+        current = '新建订单 · 空提交';
+        await button('创建订单').click();
+        await page.getByRole('alert').waitFor();
+        await inspect();
+      }
     }
     for (const { name } of components) {
       current = name;
@@ -111,7 +133,7 @@ async function audit(width) {
   }
 }
 try {
-  await Promise.all(widths.map(audit));
+  for (const theme of themes) await Promise.all(widths.map((width) => audit(width, theme)));
 } finally {
   await browser.close();
 }
@@ -121,6 +143,8 @@ const failed = results.filter((r) => r.violations.length || r.errors.length || r
 const count = (key) => results.reduce((total, r) => total + r[key].length, 0);
 const summary = {
   widths,
+  themes,
+  toneChecks: checks.length,
   components: components.length,
   articles: articles.length,
   states: results.length,
@@ -129,11 +153,14 @@ const summary = {
   incomplete: count('incomplete'),
 };
 mkdirSync('.generated', { recursive: true });
-writeFileSync('.generated/axe.json', JSON.stringify({ summary, results }, null, 2) + '\n');
+writeFileSync(
+  '.generated/axe.json',
+  JSON.stringify({ summary, checks, results }, null, 2) + '\n',
+);
 for (const r of failed) {
   const messages = r.violations.map(({ id, nodes }) => id + ' (' + nodes.length + ')');
   if (r.overflow > 1) messages.push('horizontal overflow +' + r.overflow + 'px');
-  console.error(r.width, r.label, ...messages, ...r.errors);
+  console.error(r.theme, r.width, r.label, ...messages, ...r.errors);
 }
 console.log('Accessibility audit (.generated/axe.json)', summary);
 if (failed.length) process.exitCode = 1;
