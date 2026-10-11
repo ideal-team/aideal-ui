@@ -1,3 +1,4 @@
+import { reviewContrast } from './review-contrast.mjs';
 import { requireContrast } from './contrast.mjs';
 import { chromium } from 'playwright-core';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -24,6 +25,42 @@ const browser = await chromium.launch({
   channel: process.env.CHROME_CHANNEL || (process.env.CI ? undefined : chrome),
 });
 
+// Wait for ResizeObserver updates and React commits on each mounted virtual surface.
+async function waitForVirtualLayout(page) {
+  return page.evaluate(async () => {
+    const lists = Array.from(document.querySelectorAll('.ai-virtual'));
+    if (!lists.length) return;
+    await document.fonts.ready;
+    const frame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+    let previous = '',
+      same = 0;
+    for (let i = 0; i < 120; i++) {
+      await frame();
+      const sample = JSON.stringify(
+        lists.map((list) => {
+          if (!list.isConnected) throw Error('Virtual list unmounted during measurement');
+          const rows = Array.from(
+            list.querySelectorAll(':scope > [role="presentation"] > [aria-posinset]'),
+          );
+          return [
+            list.scrollTop,
+            list.scrollHeight,
+            list.clientWidth,
+            ...rows.map((row) => {
+              const rect = row.getBoundingClientRect();
+              return [row.getAttribute('aria-posinset'), rect.top, rect.height];
+            }),
+          ];
+        }),
+      );
+      same = sample === previous ? same + 1 : 0;
+      if (same >= 3) return;
+      previous = sample;
+    }
+    throw Error('Virtual list geometry did not stabilize');
+  });
+}
+
 async function audit(width, theme) {
   const page = await browser.newPage({
     viewport: { width, height: 840 },
@@ -38,8 +75,10 @@ async function audit(width, theme) {
   const heading = page.locator('.lib-article > h1');
   let current = '首页';
   async function inspect() {
-    const result = await page.evaluate(async () => {
+    await waitForVirtualLayout(page);
+    const scanHandle = await page.evaluateHandle(async () => {
       const scan = await window.axe.run(document, {
+        elementRef: true,
         runOnly: {
           type: 'tag',
           values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'],
@@ -57,12 +96,26 @@ async function audit(width, theme) {
         })),
       });
       return {
-        axeVersion: scan.testEngine.version,
-        violations: scan.violations.map(summarize),
-        incomplete: scan.incomplete.map(summarize),
-        overflow: document.documentElement.scrollWidth - innerWidth,
+        nodes: scan.incomplete
+          .filter((group) => group.id === 'color-contrast')
+          .flatMap((group) => group.nodes.map(({ element, target }) => ({ element, target }))),
+        report: {
+          axeVersion: scan.testEngine.version,
+          violations: scan.violations.map(summarize),
+          incomplete: scan.incomplete.map(summarize),
+          overflow: document.documentElement.scrollWidth - innerWidth,
+        },
       };
     });
+    let result;
+    const nodes = await scanHandle.getProperty('nodes');
+    try {
+      result = await scanHandle.evaluate(({ report }) => report);
+      await reviewContrast(page, result.incomplete, nodes);
+    } finally {
+      await nodes.dispose();
+      await scanHandle.dispose();
+    }
     results.push({
       width,
       theme,
@@ -141,7 +194,13 @@ try {
 results.sort((a, b) => b.width - a.width || a.label.localeCompare(b.label, 'zh-CN'));
 const failed = results.filter((r) => r.violations.length || r.errors.length || r.overflow > 1);
 const count = (key) => results.reduce((total, r) => total + r[key].length, 0);
+const flagged = results.flatMap((r) => r.incomplete.flatMap((i) => i.nodes));
+const unreviewed = flagged.filter((n) => n.review?.passed === undefined);
+const contrastFailures = flagged.filter((n) => n.review?.passed === false);
 const summary = {
+  reviewed: flagged.length - unreviewed.length,
+  unreviewed: unreviewed.length,
+  contrastFailures: contrastFailures.length,
   widths,
   themes,
   toneChecks: checks.length,
@@ -163,4 +222,6 @@ for (const r of failed) {
   console.error(r.theme, r.width, r.label, ...messages, ...r.errors);
 }
 console.log('Accessibility audit (.generated/axe.json)', summary);
-if (failed.length) process.exitCode = 1;
+for (const node of [...contrastFailures, ...unreviewed].slice(0, 10))
+  console.error(node.target, node.review);
+if (failed.length || unreviewed.length || contrastFailures.length) process.exitCode = 1;

@@ -49,7 +49,7 @@ export function SaveOrder({ onSave }: { onSave: () => void }) {
 - pnpm build 使用 father 构建 ESM、CommonJS 和声明文件，并从公开类型生成 dist/components.json、llms.txt 和 llms-full.txt。样式单独引入一次。
 - 将 MCP 客户端的工作目录设为本仓库，使用 node scripts/mcp.mjs 启动只读服务。可先试 search_components、get_component_api 和 get_component_examples，随后用 TypeScript 验证生成结果。参阅[项目技能](.agents/skills/aideal-ui/SKILL.md)与[工具测试](scripts/check-mcp.mjs)。
 - pnpm check 包括类型、单测、构建、消费入口、示例编译、只读 MCP、检索与类型样例、打包体积、草稿离线测试与主题对比度检查。pnpm consumer 另在临时工程安装真实压缩包，检查服务端渲染及 CSS。
-- pnpm a11y 扫描桌面和移动宽度的明暗两套主题，并记录 .generated/axe.json。未自动判定的对比度项目应人工复核。
+- pnpm a11y 扫描桌面和移动宽度的明暗两套主题，并记录 .generated/axe.json。对比度复核保留原始记录，补充实际背景取样和叠层检查。无法判定的样式会令检查失败。
 
 ## 使用边界
 
@@ -137,3 +137,4 @@ export function SaveOrder({ onSave }: { onSave: () => void }) {
 72. [搜索框为何查了两次？修复中文输入和下拉框恢复时的焦点问题](column/72-search-lifecycle.md)
 73. [代码能复制，为什么键盘读不到最后一行？给官网接入无障碍回归检查](column/73-accessibility.md)
 74. [主题切换后，为什么空表单的报错变淡了？从 1.98∶1 追到颜色继承](column/74-theme-audit.md)
+75. [406 条对比度待查项里，为什么只改了一个示例？](column/75-review-contrast.md)
