@@ -6,7 +6,7 @@ import type { TreeKey, TreeProps, TreeNode } from '../data/Tree';
 export type VirtualTreeProps = Omit<
   TreeProps,
   'checkable' | 'checkStrictly' | 'checkedKeys' | 'defaultCheckedKeys' | 'onCheck'
-> & { height: number; itemHeight?: number; overscan?: number };
+> & { multiple?: boolean; height: number; itemHeight?: number; overscan?: number };
 type Entry = {
   node: TreeNode;
   parent?: Entry;
@@ -53,6 +53,7 @@ export function VirtualTree({
   defaultExpandedKeys,
   defaultExpandAll,
   onExpand,
+  multiple = false,
   selectedKeys,
   defaultSelectedKeys,
   onSelect,
@@ -87,7 +88,12 @@ export function VirtualTree({
     }
     return { expanded, visible, location };
   }, [tree, expandedKeys, localOpen]);
-  const selected = (selectedKeys ?? local)[0];
+  const selection = selectedKeys ?? local;
+  const selected = selection[0];
+  const activeKeys = React.useMemo(
+    () => new Set(multiple ? selection : selection.slice(0, 1)),
+    [selection, multiple],
+  );
   let key: TreeKey | undefined = cursor ?? selected;
   while (key !== undefined && !location.has(key)) key = tree.byKey.get(key)?.parent?.node.key;
   const ordinal = key === undefined ? 0 : location.get(key)!;
@@ -128,7 +134,12 @@ export function VirtualTree({
   };
   const activate = (e: Entry) => {
     if (locked || e.locked) return;
-    const next = e.node.key === selected ? [] : [e.node.key];
+    const draft = new Set(activeKeys);
+    if (!draft.delete(e.node.key)) {
+      if (!multiple) draft.clear();
+      draft.add(e.node.key);
+    }
+    const next = [...draft];
     if (selectedKeys === undefined) select(next);
     onSelect?.(next, e.node);
   };
@@ -163,7 +174,7 @@ export function VirtualTree({
         break;
       case 'Enter':
       case ' ':
-        activate(active);
+        if (!e.repeat) activate(active);
         break;
       default:
         return;
@@ -177,6 +188,7 @@ export function VirtualTree({
   return (
     <div
       role="tree"
+      aria-multiselectable={multiple || undefined}
       aria-label={label}
       className={cx('ai-vtree', className)}
       style={{ height }}
@@ -204,7 +216,7 @@ export function VirtualTree({
               aria-posinset={entry.position}
               aria-setsize={entry.size}
               aria-level={entry.depth}
-              aria-selected={node.key === selected}
+              aria-selected={activeKeys.has(node.key)}
               data-active={entry === active || undefined}
               style={{
                 top: i * itemHeight,

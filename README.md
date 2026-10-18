@@ -53,7 +53,7 @@ export function SaveOrder({ onSave }: { onSave: () => void }) {
 
 ## 使用边界
 
-当前回归范围为 React 19.3.0，其他版本需单独验证。Select 和 TreeSelect 只支持单选，Slider 是单滑块，虚拟表格使用固定行高。Upload 需业务提供传输逻辑，Markdown 仅处理文本和代码围栏。示例问答没有接入真实模型，静态检索与类型用例也不能代替实际模型评估。对照 Ant Design 的设计和用例时，请以本库声明、示例与测试为准。
+当前回归范围为 React 19.3.0，其他版本需单独验证。Select 和 TreeSelect 支持单选与多选，Slider 是单滑块，虚拟表格使用固定行高。Upload 需业务提供传输逻辑，Markdown 仅处理文本和代码围栏。示例问答没有接入真实模型，静态检索与类型用例也不能代替实际模型评估。对照 Ant Design 的设计和用例时，请以本库声明、示例与测试为准。
 
 ## 复现与编辑
 
@@ -138,3 +138,4 @@ export function SaveOrder({ onSave }: { onSave: () => void }) {
 73. [代码能复制，为什么键盘读不到最后一行？给官网接入无障碍回归检查](column/73-accessibility.md)
 74. [主题切换后，为什么空表单的报错变淡了？从 1.98∶1 追到颜色继承](column/74-theme-audit.md)
 75. [406 条对比度待查项里，为什么只改了一个示例？](column/75-review-contrast.md)
+76. [给订单选多个配送点，如何让标签、键盘和提交值始终一致？](column/76-multiple-select.md)
