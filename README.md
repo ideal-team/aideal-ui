@@ -1,10 +1,10 @@
 # 从零构建生产级、AI 友好的 React 组件库
 
-**AiDeal UI · 第二版**　|　React 19 · TypeScript · 第 125 课
+**AiDeal UI · 第二版**　|　React 19 · TypeScript · 第 126 课
 
 从一张会误提交的订单开始，最后把包交给一个独立的订单工作台。读者应掌握基本的组件、事件、泛型与命令行操作。
 
-[阅读当前课 · 版本升级后出现回归，如何定位和回退？](column/125.md)　·　[从第一课出发](column/001.md)
+[阅读当前课 · 从一台干净机器验收整套组件库](column/126.md)　·　[从第一课出发](column/001.md)
 
 ## 在这一课启动
 
@@ -22,6 +22,8 @@ npm test
 构建后打开 artifacts/preview.html 试用按钮。 可用 artifacts/tokens.html 查看语义变量。
 
 运行 `node tools/export-context.mjs` 生成有版本号的助手资料。 运行 `node tools/mcp.mjs` 启动标准输入输出工具。
+
+[查看 106 个组件的实现索引](COMPONENTS.md)。每行给出课次、源码与复合成员。运行 `node tools/all-components.mjs` 可再生成全量类型索引，`node tools/assistant-demo.mjs` 可生成独立的助手示例页。
 
 运行 `node tools/workbench.mjs` 生成工作台，再打开 artifacts/orders.html。工作台使用本地模拟数据和凭证，不会发送真实退款。
 
@@ -195,3 +197,4 @@ npm test
 - [123　退款表单怎样处理失败与再次提交？](column/123.md)
 - [124　让 AI 加入一个此前没见过的业务需求](column/124.md)
 - [125　版本升级后出现回归，如何定位和回退？](column/125.md)
+- [126　从一台干净机器验收整套组件库](column/126.md)
