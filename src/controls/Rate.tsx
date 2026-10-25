@@ -14,6 +14,8 @@ export type RateProps = Omit<
   value?: number;
   defaultValue?: number;
   allowClear?: boolean;
+  /** Offer 0.5 increments as individually named radio options. */
+  allowHalf?: boolean;
   required?: boolean;
   character?: React.ReactNode;
   tooltips?: readonly string[];
@@ -26,6 +28,7 @@ export function Rate({
   defaultValue = 0,
   count = 5,
   allowClear = true,
+  allowHalf = false,
   required,
   character = '★',
   tooltips,
@@ -49,13 +52,59 @@ export function Rate({
     defaultValue,
     onChange: (next) => onChange?.(next),
   });
-  const score = Number.isInteger(raw) && raw >= 1 && raw <= count ? raw : 0;
+  function valid(value: number) {
+    return value > 0 && value <= count && Number.isInteger(allowHalf ? 2 * value : value);
+  }
+  const score = valid(raw) ? raw : 0;
   const [preview, hover] = React.useState(0);
-  const current = (!blocked && preview <= count && preview) || score;
+  const current = !blocked && valid(preview) ? preview : score;
+  React.useEffect(() => {
+    hover(0);
+  }, [allowHalf, blocked, count]);
   const ref = useFieldRef<HTMLFieldSetElement>(null, () => {
     hover(0);
     reset();
   });
+  function endPreview() {
+    if (preview) {
+      hover(0);
+      onHoverChange?.(0);
+    }
+  }
+  function option(n: number, half?: 'start' | 'end') {
+    const text = zh ? n + ' 星' : n + (n === 1 ? ' star' : ' stars');
+    const tip = tooltips?.[Math.ceil(n) - 1];
+    return (
+      <span
+        key={n}
+        data-half={half}
+        data-score={n}
+        data-active={current >= n || undefined}
+        title={tip}
+        onMouseEnter={() => {
+          if (!blocked) {
+            hover(n);
+            onHoverChange?.(n);
+          }
+        }}
+      >
+        <Radio
+          name={name || id}
+          form={form}
+          required={required}
+          disabled={blocked}
+          value={n}
+          aria-label={tip ? text + ' · ' + tip : text}
+          checked={n === score}
+          onChange={(e) => {
+            if (e.currentTarget.checked) request(n);
+          }}
+        >
+          <span aria-hidden>{character}</span>
+        </Radio>
+      </span>
+    );
+  }
   return (
     <fieldset
       {...props}
@@ -65,46 +114,16 @@ export function Rate({
       form={form}
     >
       {legend != null && <legend>{legend}</legend>}
-      <span
-        className="ai-rate-track"
-        onMouseLeave={() => {
-          if (preview) {
-            hover(0);
-            onHoverChange?.(0);
-          }
-        }}
-      >
+      <span className="ai-rate-track" onMouseLeave={endPreview} onKeyDown={endPreview}>
         {Array.from({ length: count }, (_, i) => {
           const n = i + 1;
-          const text = zh ? n + ' 星' : n + (n === 1 ? ' star' : ' stars');
-          const tip = tooltips?.[i];
-          return (
-            <span
-              key={n}
-              data-active={current >= n || undefined}
-              title={tip}
-              onMouseEnter={() => {
-                if (!blocked) {
-                  hover(n);
-                  onHoverChange?.(n);
-                }
-              }}
-            >
-              <Radio
-                name={name || id}
-                form={form}
-                required={required}
-                disabled={blocked}
-                value={n}
-                aria-label={tip ? text + ' · ' + tip : text}
-                checked={n === score}
-                onChange={(e) => {
-                  if (e.currentTarget.checked) request(n);
-                }}
-              >
-                <span aria-hidden>{character}</span>
-              </Radio>
+          return allowHalf ? (
+            <span key={n} className="ai-rate-pair">
+              {option(n - 0.5, 'start')}
+              {option(n, 'end')}
             </span>
+          ) : (
+            option(n)
           );
         })}
       </span>

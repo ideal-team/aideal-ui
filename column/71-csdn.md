@@ -23,7 +23,7 @@ const source = cmd('git', 'show', chapter.commit + ':' + chapter.path);
 
 ## 一次超时有两种解释
 
-手动发送时，请将 CSDN_MCP_ENTRY 设为已核对过的本地 MCP 服务 JS 入口的绝对路径。脚本用 Node.js 启动该服务。启动服务的客户端使用 stdio，浏览器扩展负责平台登录。客户端调用 check_auth 确认登录，sync_article 提交草稿，get_sync_task 查询进度。只允许 csdn 一个目标，draft 固定为 true。浏览器保持打开，在扩展中启用 MCP，通过本机环境变量 CSDN_PUBLISH_MCP_TOKEN 提供连接凭据。请勿把凭据写进文章或版本库。
+手动发送时，可以将 CSDN_MCP_ENTRY 设为受信任的本地 MCP 服务 JS 入口的绝对路径。从第 77 篇起，未设置该变量时，脚本会用 npx 启动[csdn-article-sync-mcp@1.0.1](https://www.npmjs.com/package/csdn-article-sync-mcp/v/1.0.1)。这个可选服务包于 2026 年 10 月 21 日发布。启动服务的客户端使用 stdio，浏览器扩展负责平台登录。客户端调用 check_auth 确认登录，sync_article 提交草稿，get_sync_task 查询进度。只允许 csdn 一个目标，draft 固定为 true。浏览器保持打开，在扩展中启用 MCP，通过本机环境变量 CSDN_PUBLISH_MCP_TOKEN 提供连接凭据。请勿把凭据写进文章或版本库。
 
 发送后网络中断，可能请求还没到，也可能已经保存成功、只是回执丢了。用随机新键重试会把第二种情况变成两份草稿。这里每个任务键包含仓库标识、章节号和完整提交号，先写入本地记录，再调用同步接口。把下列状态表与 scripts/csdn-sync.mjs 一起读。
 

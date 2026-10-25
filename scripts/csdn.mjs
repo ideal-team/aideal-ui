@@ -56,10 +56,9 @@ async function run(args) {
   const client = new Client({ name: 'aideal-column', version: '1.0.0' });
   const entry = process.env.CSDN_MCP_ENTRY;
   if (entry && !isAbsolute(entry)) throw Error('CSDN_MCP_ENTRY 应为本地 JS 入口的绝对路径。');
-  if (!entry) throw Error('请通过 CSDN_MCP_ENTRY 配置本地 MCP 服务入口。');
   const transport = new StdioClientTransport({
-    command: process.execPath,
-    args: [entry],
+    command: entry ? process.execPath : 'npx',
+    args: entry ? [entry] : ['-y', 'csdn-article-sync-mcp@1.0.1'],
     env: {
       CSDN_PUBLISH_MCP_TOKEN: token,
       ...(process.env.CSDN_PUBLISH_MCP_PORT
@@ -81,7 +80,7 @@ async function run(args) {
     try {
       await client.connect(transport);
     } catch {
-      throw Error('无法启动本机 CSDN MCP，请检查 Node 与本地服务入口。');
+      throw Error('无法启动本机 CSDN MCP，请检查 Node 与 npx。');
     }
     const auth = await call('check_auth', { platform: 'csdn' });
     if (
