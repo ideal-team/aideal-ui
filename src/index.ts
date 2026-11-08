@@ -96,3 +96,4 @@ export type { QRCodeProps } from './extras/QRCode';
 export { Watermark } from './extras/Watermark';
 export type { WatermarkProps } from './extras/Watermark';
 export * from './controls/FormList';
+export { Listy, type ListyProps, type ListyRef, type ListyScrollTarget } from './data/Listy';

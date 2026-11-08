@@ -103,6 +103,24 @@ try {
   assert(await verifyOrder.evaluate((el) => !el.closest('.ai-watermark')));
   await verifyOrder.click();
   assert(await btn('已核对').isDisabled());
+  await page.goto(url + '#/api/Listy');
+  await btn('定位凭证 8501').click();
+  const receipts = page.getByRole('list', { name: '签收凭证' });
+  await receipts.getByText('R-8501', { exact: false }).waitFor();
+  assert((await receipts.getByRole('listitem').count()) < 16);
+  await page.waitForFunction(() => {
+    const h = document.querySelector('.lib-live .ai-listy-title'),
+      item = [...document.querySelectorAll('.lib-live .ai-listy-item')].find((el) =>
+        el.textContent.includes('R-8501'),
+      );
+    return (
+      h?.textContent.includes('东莞') &&
+      item &&
+      Math.abs(h.getBoundingClientRect().bottom - item.getBoundingClientRect().top) < 1
+    );
+  });
+  await btn('返回开头').click();
+  await receipts.getByText('广州 · 5000 笔').waitFor();
   for (const item of api) {
     await page.goto(url + '#/api/' + item.name);
     await page

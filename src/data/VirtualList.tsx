@@ -4,8 +4,13 @@ import type { ReactNode, Ref, UIEventHandler } from 'react';
 import { cx } from '../cx';
 
 export interface VirtualListHandle {
-  scrollToIndex: (index: number, align?: 'start' | 'center' | 'end') => void;
+  scrollToIndex: (
+    index: number,
+    align?: 'start' | 'center' | 'end' | 'auto',
+    adjustment?: number,
+  ) => void;
   focus: () => void;
+  scrollToPosition: (top?: number, left?: number) => void;
 }
 
 export interface VirtualListProps<T> {
@@ -20,6 +25,9 @@ export interface VirtualListProps<T> {
   'aria-label': string;
   children: (item: T, index: number) => ReactNode;
   listRef?: Ref<VirtualListHandle>;
+  scrollWidth?: number;
+  /** Sorted row indexes for pinned group headings. */
+  stickyIndices?: readonly number[];
   onScroll?: UIEventHandler<HTMLDivElement>;
   className?: string;
 }
@@ -63,6 +71,8 @@ export function VirtualList<T>({
   children,
   className,
   listRef,
+  scrollWidth,
+  stickyIndices,
   onScroll,
   'aria-label': label,
 }: VirtualListProps<T>) {
@@ -83,10 +93,29 @@ export function VirtualList<T>({
   const start = virtual ? range.start : 0;
   const end = virtual ? range.end : count;
   const indices = Array.from({ length: end - start }, (_, i) => i + start);
+  const at = (index: number) => offsets?.[index] ?? index * itemHeight;
+  let pinned = -1,
+    nextHeader = count;
+  if (stickyIndices) {
+    let lo = 0,
+      hi = stickyIndices.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >>> 1;
+      if (at(stickyIndices[mid]) <= range.top) lo = mid + 1;
+      else hi = mid;
+    }
+    pinned = stickyIndices[lo - 1] ?? -1;
+    nextHeader = stickyIndices[lo] ?? count;
+  }
   // A focused control must survive a wheel scroll. Pin at most one extra item.
   if (focused !== null && focused < count) {
     if (focused < start) indices.unshift(focused);
     else if (focused >= end) indices.push(focused);
+  }
+
+  if (pinned >= 0 && !indices.includes(pinned)) {
+    indices.push(pinned);
+    indices.sort((a, b) => a - b);
   }
 
   useEffect(() => {
@@ -134,7 +163,7 @@ export function VirtualList<T>({
       alive = false;
       observer.disconnect();
     };
-  }, [offsets, keys, start, end, focused, cache, count, height, itemHeight]);
+  }, [offsets, keys, start, end, pinned, focused, cache, count, height, itemHeight]);
 
   useEffect(() => {
     if (range.top !== scrollTop && container.current) {
@@ -149,26 +178,56 @@ export function VirtualList<T>({
       focus() {
         container.current?.focus();
       },
-      scrollToIndex(index, align = 'start') {
+      scrollToPosition(top, left) {
+        const el = container.current;
+        if (!el) return;
+        if (left !== undefined && Number.isFinite(left)) el.scrollLeft = left;
+        if (top !== undefined && Number.isFinite(top)) {
+          el.scrollTop = Math.max(0, Math.min(range.total - height, top));
+          setTop(el.scrollTop);
+        }
+      },
+      scrollToIndex(index, align = 'start', adjustment = 0) {
         if (!container.current || !count) return;
         if (!Number.isSafeInteger(index)) throw new RangeError('Invalid index');
         const row = Math.max(0, Math.min(count - 1, index));
         const rowHeight = offsets ? offsets[row + 1] - offsets[row] : itemHeight;
+        if (!Number.isFinite(adjustment)) throw new RangeError('Invalid offset');
+        let cover = 0;
+        if (stickyIndices?.length) {
+          let lo = 0,
+            hi = stickyIndices.length;
+          while (lo < hi) {
+            const mid = (lo + hi) >>> 1;
+            if (stickyIndices[mid] <= row) lo = mid + 1;
+            else hi = mid;
+          }
+          const head = stickyIndices[lo - 1];
+          if (head !== undefined && head !== row) cover = at(head + 1) - at(head);
+        }
+        if (align === 'auto') {
+          const top = container.current.scrollTop;
+          if (at(row) >= top + cover && at(row + 1) <= top + height) return;
+          align = at(row) < top + cover ? 'start' : 'end';
+        }
         const offset =
           align === 'center'
             ? (height - rowHeight) / 2
             : align === 'end'
               ? height - rowHeight
-              : 0;
+              : cover;
         const next = Math.max(
           0,
-          Math.min(range.total - height, (offsets?.[row] ?? row * itemHeight) - offset),
+          Math.min(
+            range.total - height,
+            (offsets?.[row] ?? row * itemHeight) - offset + adjustment,
+          ),
         );
         container.current.scrollTop = next;
         setTop(container.current.scrollTop);
       },
     }),
-    [count, height, itemHeight, range.total, offsets],
+    [count, height, itemHeight, range.total, offsets, stickyIndices],
   );
 
   return (
@@ -178,7 +237,12 @@ export function VirtualList<T>({
       tabIndex={0}
       ref={container}
       className={cx('ai-virtual', className)}
-      style={{ height, overflowY: 'auto', overflowX: 'hidden', overflowAnchor: 'none' }}
+      style={{
+        height,
+        overflowY: 'auto',
+        overflowX: scrollWidth ? 'auto' : 'hidden',
+        overflowAnchor: 'none',
+      }}
       onScroll={(event) => {
         setTop(event.currentTarget.scrollTop);
         onScroll?.(event);
@@ -193,7 +257,7 @@ export function VirtualList<T>({
             pending.current = null;
           }
         }}
-        style={{ height: range.total, position: 'relative' }}
+        style={{ height: range.total, position: 'relative', minWidth: scrollWidth }}
       >
         {indices.map((index) => {
           const row = data[index],
@@ -207,7 +271,11 @@ export function VirtualList<T>({
               style={{
                 position: 'absolute',
                 insetInline: 0,
-                top: offsets?.[index] ?? index * itemHeight,
+                top:
+                  index === pinned
+                    ? Math.min(range.top, at(nextHeader) - (at(index + 1) - at(index)))
+                    : at(index),
+                zIndex: index === pinned ? 1 : undefined,
                 height: measure ? undefined : itemHeight,
                 overflow: 'hidden',
                 boxSizing: 'border-box',

@@ -141,3 +141,4 @@ export function SaveOrder({ onSave }: { onSave: () => void }) {
 76. [给订单选多个配送点，如何让标签、键盘和提交值始终一致？](column/76-multiple-select.md)
 77. [两个滑块重合后怎么拖开？从价格区间到半星评分](column/77-slider-range.md)
 78. [Upload 进度到 100% 后，为什么还会收到 503？](column/78-upload-transport.md)
+79. [上传后跳到第 8,501 条凭证，Listy 的分组为什么会让索引错位？](column/79-listy.md)
