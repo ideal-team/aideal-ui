@@ -143,3 +143,4 @@ export function SaveOrder({ onSave }: { onSave: () => void }) {
 78. [Upload 进度到 100% 后，为什么还会收到 503？](column/78-upload-transport.md)
 79. [上传后跳到第 8,501 条凭证，Listy 的分组为什么会让索引错位？](column/79-listy.md)
 80. [图片加载以后卡片挤到了一起，Masonry 怎样重排又保留原来的焦点？](column/80-masonry.md)
+81. [附件卡片换列以后，Tour 如何找准目标并把焦点还给用户？](column/81-tour.md)

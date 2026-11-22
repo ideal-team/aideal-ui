@@ -121,6 +121,37 @@ try {
   });
   await btn('返回开头').click();
   await receipts.getByText('广州 · 5000 笔').waitFor();
+  await page.goto(url + '#/api/Tour');
+  const launchTour = btn('开始引导');
+  const guide = page.locator('dialog.ai-tour[open]');
+  await launchTour.click();
+  await guide.getByRole('heading', { name: '核对附件' }).waitFor();
+  await page.waitForFunction(() => {
+    const card = document.querySelector('.ai-tour-card')?.getBoundingClientRect();
+    const ring = document.querySelector('.ai-tour-ring:not([hidden])')?.getBoundingClientRect();
+    return (
+      card &&
+      ring &&
+      card.left >= 0 &&
+      card.right <= innerWidth &&
+      card.top >= 0 &&
+      card.bottom <= innerHeight &&
+      (card.top >= ring.bottom || card.bottom <= ring.top)
+    );
+  });
+  await page.keyboard.press('ArrowRight');
+  await guide.getByRole('heading', { name: '确认归档' }).waitFor();
+  await btn('上一步').click();
+  await guide.getByRole('heading', { name: '核对附件' }).waitFor();
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => document.activeElement?.textContent === '开始引导');
+  await launchTour.click();
+  await btn('下一步').click();
+  await btn('下一步').click();
+  await guide.locator('.ai-tour-ring[hidden]').waitFor({ state: 'attached' });
+  await btn('完成').click();
+  await page.getByText('引导已完成', { exact: true }).waitFor();
+
   for (const item of api) {
     await page.goto(url + '#/api/' + item.name);
     await page

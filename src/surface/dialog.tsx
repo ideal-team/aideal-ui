@@ -1,4 +1,5 @@
-import React, { useEffect, useId, useRef } from 'react';
+import React, { useId } from 'react';
+import { useModalDialog } from './useModalDialog';
 import { Button } from '../button';
 import { useConfig } from '../theme';
 import { Space } from '../layout';
@@ -35,21 +36,9 @@ function Layer({
   destroyOnClose,
   edge,
 }: ModalProps & { edge?: Edge }) {
-  const ref = useRef<HTMLDialogElement>(null);
+  const ref = useModalDialog(open);
   const id = useId();
   const zh = useConfig().locale === 'zh-CN';
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || !open) return;
-    const previous = document.activeElement;
-    el.showModal();
-    return () => {
-      const restore = el.contains(document.activeElement);
-      el.close();
-      if (restore && previous instanceof HTMLElement && previous.isConnected)
-        previous.focus({ preventScroll: true });
-    };
-  }, [open]);
   if (!open && destroyOnClose) return null;
   return (
     <dialog
