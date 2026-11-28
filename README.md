@@ -144,3 +144,4 @@ export function SaveOrder({ onSave }: { onSave: () => void }) {
 79. [上传后跳到第 8,501 条凭证，Listy 的分组为什么会让索引错位？](column/79-listy.md)
 80. [图片加载以后卡片挤到了一起，Masonry 怎样重排又保留原来的焦点？](column/80-masonry.md)
 81. [附件卡片换列以后，Tour 如何找准目标并把焦点还给用户？](column/81-tour.md)
+82. [BorderBeam 光束沿着圆角移动时，为什么按钮仍然能点，焦点环也留得住？](column/82-border-beam.md)

@@ -39,7 +39,7 @@
     "mcp:test": "node scripts/check-mcp.mjs",
     "eval:api": "node scripts/eval.mjs",
     "lab:build": "dumi build",
-    "e2e": "node scripts/browser.mjs",
+    "e2e": "node scripts/browser.mjs && node scripts/check-beam.mjs",
     "consumer": "node scripts/consumer.mjs",
     "size": "node scripts/size.mjs",
     "csdn": "node scripts/csdn.mjs",
