@@ -13,7 +13,7 @@
 | danger color="primary" | 显式 color 优先 |
 | disabled={false} 且父层禁用 | 本层允许交互，loading 仍能上锁 |
 
-本章只提供 default、primary 和 danger 三个颜色角色。没有对齐所有预设色，也不对中文文本插入空格。纯图标按钮务必给 aria-label，图标容器对辅助技术隐藏，读者听到的是动作名称。
+本章只提供 default、primary 和 danger 三个颜色角色。没有对齐所有预设色，两个汉字的文案可以用 autoInsertSpace 控制视觉间距。纯图标按钮务必给 aria-label，图标容器对辅助技术隐藏，读者听到的是动作名称。
 
 ## 让延迟只影响图标
 

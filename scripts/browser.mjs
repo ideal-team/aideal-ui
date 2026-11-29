@@ -1,3 +1,4 @@
+import { requireContrast } from './contrast.mjs';
 import { chromium } from 'playwright-core';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
@@ -97,6 +98,28 @@ try {
   );
   assert.equal(await page.getByRole('main').count(), 1);
   assert((await page.getByRole('group', { name: '可横向滚动的代码' }).count()) > 0);
+  // Test the frames between the endpoints, with motion enabled.
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto(url + '#/api/Button');
+  await btn('保存订单').waitFor();
+  for (const mode of ['dark', 'light']) {
+    const frames = await page.evaluate(async (mode) => {
+      const toggle = document.querySelector('button[aria-label="切换明暗主题"]');
+      const node = document.querySelector('.lib-live .ai-btn');
+      toggle.click();
+      const pairs = [];
+      const start = performance.now();
+      do {
+        await new Promise((done) => requestAnimationFrame(done));
+        const css = getComputedStyle(node);
+        pairs.push([css.color, css.backgroundColor]);
+      } while (performance.now() - start < 220 && pairs.length < 100);
+      if (!document.querySelector('.lib-site[data-ai-mode="' + mode + '"]'))
+        throw Error('Theme did not change');
+      return pairs;
+    }, mode);
+    for (const [fg, bg] of frames) requireContrast('Button ' + mode + ' transition', fg, bg);
+  }
   await page.goto(url + '#/api/Watermark');
   const verifyOrder = btn('核对订单');
   await verifyOrder.waitFor();

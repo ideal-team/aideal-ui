@@ -20,16 +20,18 @@ export default function Sample() {
         <p>商品 A，数量 3，待复核</p>
       </article>
     </Watermark>
+    <div style={{marginBlock:16}}>
     <Button type="primary" disabled={confirmed} onClick={() => setConfirmed(true)}>
       {confirmed ? '已核对' : '核对订单'}
     </Button>
+    </div>
     <QRCode value={url} label="样例订单入口二维码" size={256} />
     <p><a href={url}>样例地址（请替换为自己的站点）</a></p>
   </section>;
 }
 ```
 
-两个组件是兄弟节点。水印只覆盖凭证。第 75 篇复核了水印下的按钮对比度，当前示例把操作按钮与二维码一起移到水印外。短链和示例地址只是数据，组件不会主动访问或上传内容。真实页面中的文字入口和二维码目的地应保持一致。
+两个组件是兄弟节点。水印只覆盖凭证，操作按钮与二维码位于水印区域外。短链和示例地址只是数据，组件不会主动访问或上传内容。真实页面中的文字入口和二维码目的地应保持一致。
 
 ## 一张网格如何覆盖任意高度
 

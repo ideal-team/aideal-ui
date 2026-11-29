@@ -145,3 +145,4 @@ export function SaveOrder({ onSave }: { onSave: () => void }) {
 80. [图片加载以后卡片挤到了一起，Masonry 怎样重排又保留原来的焦点？](column/80-masonry.md)
 81. [附件卡片换列以后，Tour 如何找准目标并把焦点还给用户？](column/81-tour.md)
 82. [BorderBeam 光束沿着圆角移动时，为什么按钮仍然能点，焦点环也留得住？](column/82-border-beam.md)
+83. [从一键复核到等待回执，Button 的图标与文字如何配合](column/83-button-slots.md)

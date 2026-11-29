@@ -8,15 +8,20 @@ interface Shared {
   color?: 'primary' | 'default' | 'danger';
   size?: Config['size'];
   icon?: React.ReactNode;
+  /** Where to place the icon in logical reading order. */
+  iconPlacement?: 'start' | 'end';
+  /** @deprecated Use iconPlacement. */
   iconPosition?: 'start' | 'end';
   shape?: 'default' | 'round' | 'circle';
-  loading?: boolean | { delay: number };
+  /** Add spacing visually without changing the button's accessible name. */
+  autoInsertSpace?: boolean;
+  loading?: boolean | { delay?: number; icon?: React.ReactNode };
   disabled?: boolean;
   danger?: boolean;
   block?: boolean;
   ghost?: boolean;
-  styles?: Partial<Record<'icon' | 'label', React.CSSProperties>>;
-  classNames?: Partial<Record<'icon' | 'label', string>>;
+  styles?: Partial<Record<'root' | 'icon' | 'label' | 'content', React.CSSProperties>>;
+  classNames?: Partial<Record<'root' | 'icon' | 'label' | 'content', string>>;
 }
 type Native = Shared &
   Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, keyof Shared> & {
@@ -33,7 +38,7 @@ function useSpinner(loading: Shared['loading']) {
   const busy = !!loading;
   const delay =
     typeof loading === 'object' && loading && Number.isFinite(loading.delay)
-      ? Math.max(0, loading.delay)
+      ? Math.max(0, loading.delay ?? 0)
       : 0;
   const [shown, setShown] = useState(false);
   useEffect(() => {
@@ -54,7 +59,10 @@ const ButtonBase = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps
       size,
       shape = 'default',
       icon,
-      iconPosition = 'start',
+      iconPosition,
+      iconPlacement = iconPosition ?? 'start',
+      autoInsertSpace = true,
+      style,
       disabled,
       danger,
       ghost,
@@ -75,9 +83,14 @@ const ButtonBase = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps
       variant ?? (type === 'primary' ? 'solid' : type === 'default' ? 'outlined' : type);
     const tone =
       color ??
-      (danger ? 'danger' : type === 'primary' || type === 'link' ? 'primary' : 'default');
+      (danger
+        ? 'danger'
+        : appearance === 'solid' || type === 'primary' || type === 'link'
+          ? 'primary'
+          : 'default');
     const attrs = {
-      className: cx('ai-btn', className),
+      className: cx('ai-btn', classNames?.root, className),
+      style: styles?.root ? { ...styles.root, ...style } : style,
       'data-variant': appearance,
       'data-color': tone,
       'data-size': size ?? ctx.size,
@@ -89,18 +102,34 @@ const ButtonBase = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps
     const mark =
       spin || icon != null ? (
         <span aria-hidden className={cx('ai-btn-mark', classNames?.icon)} style={styles?.icon}>
-          {spin ? <span className="ai-spin" /> : icon}
+          {spin
+            ? ((typeof loading === 'object' && loading ? loading.icon : undefined) ?? (
+                <span className="ai-spin" />
+              ))
+            : icon}
         </span>
       ) : null;
     const content = (
       <>
-        {iconPosition === 'start' && mark}
+        {iconPlacement === 'start' && mark}
         {children != null && (
-          <span className={classNames?.label} style={styles?.label}>
+          <span
+            className={cx(
+              classNames?.label,
+              classNames?.content,
+              autoInsertSpace &&
+                !mark &&
+                typeof children === 'string' &&
+                /^\p{Script=Han}{2}$/u.test(children) &&
+                !['link', 'text'].includes(appearance) &&
+                'ai-btn-cjk',
+            )}
+            style={styles?.content ? { ...styles?.label, ...styles.content } : styles?.label}
+          >
             {children}
           </span>
         )}
-        {iconPosition === 'end' && mark}
+        {iconPlacement === 'end' && mark}
       </>
     );
     if (typeof href === 'string') {
