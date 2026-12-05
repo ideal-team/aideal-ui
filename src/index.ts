@@ -106,3 +106,4 @@ export type {
   BorderBeamItem,
   BorderBeamProps,
 } from './extras/BorderBeam';
+export type { GetProps, GetProp, GetRef } from './types';
