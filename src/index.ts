@@ -107,3 +107,4 @@ export type {
   BorderBeamProps,
 } from './extras/BorderBeam';
 export type { GetProps, GetProp, GetRef } from './types';
+export type { TableFilterValue, TableFilterOption, TableFilters } from './data/Table';
