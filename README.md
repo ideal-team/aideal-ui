@@ -2,7 +2,7 @@
 
 [![验证状态](https://github.com/ideal-team/aideal-ui/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ideal-team/aideal-ui/actions/workflows/ci.yml)
 
-面向 React 19 的 TypeScript 组件库，附中文工程实战专栏。每章有独立提交，可按当时的源码、锁文件和测试复现实验。代码沿用 [MIT 许可](LICENSE)，当前版本为 0.1.0-alpha.1。
+面向 React 19 的 TypeScript 组件库，附中文工程实战专栏。每章有独立提交，可按当时的源码、锁文件和测试复现实验。代码沿用 [MIT 许可](LICENSE)，当前版本为 0.1.0-alpha.2。
 
 ## 先看官网
 
@@ -29,10 +29,10 @@ macOS 上已安装 Chrome 时可直接运行端到端测试。Linux CI 固定使
 
 ## 在应用中试用
 
-在 React 19.3.0 应用中安装刚生成的本地压缩包。以下命令假设压缩包已放到应用根目录。应用需自行安装相同版本的 react 和 react-dom。
+在 React 19.3.1 应用中安装刚生成的本地压缩包。以下命令假设压缩包已放到应用根目录。应用需自行安装相同版本的 react 和 react-dom。
 
 ```sh
-pnpm add ./aideal-ui-0.1.0-alpha.1.tgz
+pnpm add ./aideal-ui-0.1.0-alpha.2.tgz
 ```
 
 ```tsx
@@ -53,12 +53,12 @@ export function SaveOrder({ onSave }: { onSave: () => void }) {
 
 ## 使用边界
 
-当前回归范围为 React 19.3.0，其他版本需单独验证。Select 和 TreeSelect 支持单选与多选，Slider 支持单值或双滑块，Rate 可按半星选择，虚拟表格使用固定行高。Upload 需显式指定 action 或 customRequest，默认不发送文件，Markdown 仅处理文本和代码围栏。示例问答没有接入真实模型，静态检索与类型用例也不能代替实际模型评估。对照 Ant Design 的设计和用例时，请以本库声明、示例与测试为准。
+组件库要求应用提供匹配的 React 和 React DOM，版本范围为 ^19.2.3。当前完整回归使用 19.3.1，React 18 应用可查阅[原版](https://github.com/ideal-team/aideal-ui/tree/backup/main-before-react19-066de27)。Select 和 TreeSelect 支持单选与多选，Slider 支持单值或双滑块，Rate 可按半星选择，虚拟表格使用固定行高。Upload 需显式指定 action 或 customRequest，默认不发送文件，Markdown 仅处理文本和代码围栏。示例问答没有接入真实模型，静态检索与类型用例也不能代替实际模型评估。对照 Ant Design 的设计和用例时，请以本库声明、示例与测试为准。
 
 ## 复现与编辑
 
 - 从[第一篇](column/01-package.md)开始。运行 node scripts/history.mjs 检查章节与提交，并用 node scripts/history.mjs --replay 03 在临时目录验证指定章节。
-- pnpm csdn 只把已提交的首发版本导出到 .generated/csdn。发送草稿前应在本机配置扩展，审查内容并核对仓库读者权限，详见[第 71 篇](column/71-csdn.md)。
+- pnpm csdn 将每章最近一次已提交的修订版导出到 .generated/csdn，并在清单中保留首发提交号。发送草稿前应在本机配置扩展，审查内容并核对仓库读者权限，详见[第 71 篇](column/71-csdn.md)。
 - 贡献新功能时，请增加能复现问题的测试、可编译示例和检索词。采用本系列的一篇一提交约定时，请先阅读上一篇，按序新增专栏文章，与实现一起提交。
 
 ## 专栏目录
@@ -137,7 +137,7 @@ export function SaveOrder({ onSave }: { onSave: () => void }) {
 72. [搜索框为何查了两次？修复中文输入和下拉框恢复时的焦点问题](column/72-search-lifecycle.md)
 73. [代码能复制，为什么键盘读不到最后一行？给官网接入无障碍回归检查](column/73-accessibility.md)
 74. [主题切换后，为什么空表单的报错变淡了？从 1.98∶1 追到颜色继承](column/74-theme-audit.md)
-75. [406 条对比度待查项里，为什么只改了一个示例？](column/75-review-contrast.md)
+75. [如何在浏览器里复核文字、渐变和水印的对比度？](column/75-review-contrast.md)
 76. [给订单选多个配送点，如何让标签、键盘和提交值始终一致？](column/76-multiple-select.md)
 77. [两个滑块重合后怎么拖开？从价格区间到半星评分](column/77-slider-range.md)
 78. [Upload 进度到 100% 后，为什么还会收到 503？](column/78-upload-transport.md)
@@ -148,3 +148,4 @@ export function SaveOrder({ onSave }: { onSave: () => void }) {
 83. [从一键复核到等待回执，Button 的图标与文字如何配合](column/83-button-slots.md)
 84. [用 GetProps、GetProp 和 GetRef 写一个有类型提示的复核工具](column/84-type-helpers.md)
 85. [用 Table 列筛选复核配送订单，让排序、分页和跨页勾选一起工作](column/85-table-filter.md)
+86. [把组件包交给另一个 React 项目，怎样验收一次真实安装？](column/86-install-consumer.md)

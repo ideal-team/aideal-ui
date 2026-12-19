@@ -32,7 +32,13 @@ try {
   assert.ok(
     check.variants[0].missing.includes('open') && check.variants[0].unlisted.includes('visible'),
   );
-  assert.equal(JSON.parse(await call('get_migration_guide')).react, '19.3.0');
+  assert.equal(JSON.parse(await call('get_migration_guide')).react, '19.3.1');
+  const examples = JSON.parse(await call('get_component_examples', { name: 'Notification' }));
+  assert.match(examples.example, /<Notification /);
+  assert.match(examples.article, /^38-/);
+  const select = JSON.parse(await call('get_component_examples', { name: 'Select' }));
+  assert.ok(select.related.some((file) => file.startsWith('76-')));
+
   const invalid = await client.callTool({
     name: 'get_component_source',
     arguments: { name: 'MissingComponent' },

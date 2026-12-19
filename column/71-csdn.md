@@ -13,13 +13,14 @@ node scripts/check-csdn.mjs
 
 打开 .generated/csdn/70-size.md，检查数据表、代码围栏和末尾的源码链接。manifest.json 按章节顺序保存文件名、文章标题、原始文章链接、提交和任务键。私有仓库的链接需要读者具备访问权限。正式对外发布前要使用读者身份检查这些链接，可先在草稿中完成文字审校。
 
-scripts/csdn.mjs 调用历史检查器取得文章第一次加入仓库时的提交。下面是导出器读取正文时最重要的一行。
+scripts/csdn.mjs 调用历史检查器取得文章首次提交。从第 86 篇起，导出器还会在当前历史中找到这篇文章的最后一次修订。
 
 ```js
-const source = cmd('git', 'show', chapter.commit + ':' + chapter.path);
+const revision = cmd('git', 'log', '-1', '--format=%H', history.head, '--', c.path).trim();
+const source = cmd('git', 'show', revision + ':' + c.path);
 ```
 
-这个选择有代价。后来修改了错字，重新导出仍会得到首发版本。这样能保存复现实验的上下文，但修订稿需要单独维护。脚本只读取已经提交的对象，正在编写的章要提交后才能导出。Markdown 文件保留一级标题，交给 MCP 时把第一行拆到 title 字段，避免平台把标题显示两遍。较长的日期章节另取短标题，正文中的 API 名称不变。
+清单中的 originalCommit 对应首发版本，commit 对应导出的修订版本。修改正文并提交以后，任务键也会变化。重发前请检查草稿箱中是否已有旧稿，避免重复创建。脚本只读取已经提交的对象，正在编写的章要提交后才能导出。Markdown 文件保留一级标题，交给 MCP 时把第一行拆到 title 字段，避免平台把标题显示两遍。较长的日期章节另取短标题，正文中的 API 名称不变。
 
 ## 一次超时有两种解释
 

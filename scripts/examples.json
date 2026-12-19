@@ -11,5 +11,7 @@
   "ResizeObserver": "<ResizeObserver onResize={rect => console.log(rect.width)}>调整窗口</ResizeObserver>",
   "Spin": "<Spin tip=\"读取中\" />",
   "Trigger": "<Trigger content=\"面板内容\">显示面板</Trigger>",
-  "XScroll": "<XScroll label=\"日志\" axis=\"x\"><pre>日志内容</pre></XScroll>"
+  "XScroll": "<XScroll label=\"日志\" axis=\"x\"><pre>日志内容</pre></XScroll>",
+  "Notification": "import { useState } from 'react';\nimport { Button, Notification } from 'aideal-ui';\nexport default function NoticeExample() {\n  const [open, setOpen] = useState(true);\n  return open ? (\n    <Notification notice={{message:'回执已归档', description:'可在订单详情中查看', duration:0, type:'success'}} onClose={() => setOpen(false)} />\n  ) : <Button onClick={() => setOpen(true)}>再次提醒</Button>;\n}",
+  "Result": "<Result status=\"success\" title=\"凭证已归档\" subTitle=\"可以继续处理下一笔订单\" />"
 }

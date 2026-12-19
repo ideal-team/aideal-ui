@@ -49,7 +49,11 @@ add(
 add('get_component_api', '获取具体属性重载与复合成员', named, ({ name }) => get(name));
 add('get_component_examples', '获取示例与文章文件名', named, ({ name }) => {
   const item = get(name);
-  return { example: item.example ?? null, article: item.article ?? null };
+  return {
+    example: item.example ?? null,
+    article: item.article ?? null,
+    related: item.related ?? [],
+  };
 });
 add('get_component_source', '只读当前项目中登记的组件源文件', named, ({ name }) => {
   const target = realpathSync(resolve(base, get(name).file));
@@ -90,7 +94,7 @@ add(
 );
 add('get_migration_guide', '当前测试范围与升级步骤', {}, () => ({
   version: catalog.version,
-  react: '19.3.0',
+  react: '19.3.1',
   steps: [
     '比较目标版本 components.json',
     '检查主题与样式入口',

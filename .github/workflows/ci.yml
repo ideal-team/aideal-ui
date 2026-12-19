@@ -37,7 +37,14 @@ jobs:
       - run: pnpm consumer
       - run: pnpm docs:build
       - run: test -s docs-dist/index.html
-      - run: pnpm exec playwright-core install --with-deps chromium
+      - name: Select browser for integration tests
+        run: |
+          if command -v google-chrome >/dev/null; then
+            google-chrome --version
+            echo "CHROME_CHANNEL=chrome" >> "$GITHUB_ENV"
+          else
+            pnpm exec playwright-core install --with-deps --only-shell chromium
+          fi
       - run: pnpm e2e
       - run: pnpm a11y
       - name: Preserve verified site for review
@@ -49,6 +56,6 @@ jobs:
           retention-days: 14
       - name: Package the same site for Pages
         if: inputs.package_pages && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: docs-dist/

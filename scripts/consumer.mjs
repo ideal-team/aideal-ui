@@ -136,7 +136,7 @@ try {
       const text=readFileSync(require.resolve('aideal-ui/'+file),'utf8');
       assert.ok(text.includes('AiDeal UI '+catalog.version) && text.includes('Button'));
     }
-    assert.equal(version, '19.3.0');
+    assert.equal(version, '19.3.1');
     assert.match(import.meta.resolve('aideal-ui'),/\\/dist\\/esm\\/index[.]js$/);
     assert.ok(require.resolve('aideal-ui').replaceAll('\\\\','/').endsWith('/dist/cjs/index.js'));
     assert.deepEqual(Object.keys(esm).sort(),Object.keys(cjs).filter(k=>k!=='__esModule').sort());

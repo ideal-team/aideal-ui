@@ -183,6 +183,16 @@ try {
       .or(page.locator('.lib-article>h1').filter({ hasText: new RegExp('^' + item.name + '$') }))
       .first()
       .waitFor();
+    if (item.name === 'Notification') {
+      await page.getByText('回执已归档', { exact: true }).waitFor();
+      await page.locator('.lib-live button').first().click();
+      await btn('再次提醒').click();
+      await page.getByText('回执已归档', { exact: true }).waitFor();
+    }
+    if (item.name === 'Select') {
+      const advanced = page.getByRole('navigation', { name: '进阶示例' });
+      assert.equal(await advanced.locator('a[href="#/read/76"]').count(), 1);
+    }
     await widthOk(item.name);
     assert.equal(await page.locator('.lib-live').count(), 1, item.name);
     assert.equal(await btn('重新加载示例').count(), 0, item.name);

@@ -24,6 +24,51 @@ const articles = fs
   });
 const descriptions = json('scripts/terms.json');
 const extra = json('scripts/examples.json');
+
+const primary = {
+  Notification: 38,
+  Result: 38,
+  ResizeObserver: 40,
+  Trigger: 37,
+  Message: 38,
+  Spin: 38,
+  Popover: 37,
+  CheckboxGroup: 6,
+  RadioGroup: 7,
+  Flex: 4,
+  Grid: 4,
+  Link: 39,
+  CodeBlock: 43,
+  Alert: 38,
+  XScroll: 40,
+};
+const related = {
+  Button: [83],
+  Select: [76, 72],
+  TreeSelect: [76, 72],
+  AutoComplete: [72],
+  Slider: [77],
+  Rate: [77],
+  Form: [10, 69],
+  Upload: [78],
+  Table: [22, 49, 85],
+  VirtualList: [24, 79],
+  Watermark: [75],
+  QRCode: [75],
+  ConfigProvider: [74],
+  Layout: [73],
+  Switch: [73],
+  Modal: [65],
+  List: [79],
+  Input: [11],
+  Listy: [23, 24],
+};
+const chapterByNumber = (number) => {
+  const file = articles.find((a) => parseInt(a.file) === number)?.file;
+  assert.ok(file, 'Missing linked chapter ' + number);
+  return file;
+};
+
 const exports = [];
 function describe(signature) {
   const element = signature.getParameters()[0];
@@ -104,16 +149,21 @@ for (const item of symbols) {
     RadioGroup: 'Radio.Group',
   };
   const example =
+    (primary[name]
+      ? articles.find((a) => a.file === chapterByNumber(primary[name]))
+      : undefined) ??
     articles.find((a) => aliases[name] && a.demo?.includes(aliases[name])) ??
     articles.find((a) => a.demo && pattern.test(a.demo)) ??
     articles.find((a) => pattern.test(a.title)) ??
     articles.find((a) => pattern.test(a.text));
   const snippet = extra[name]
-    ? 'import { ' +
-      name +
-      " } from 'aideal-ui';\nexport default function Demo(){return " +
-      extra[name] +
-      '}'
+    ? extra[name].includes('export default')
+      ? extra[name]
+      : 'import { ' +
+        name +
+        " } from 'aideal-ui';\nexport default function Demo(){return " +
+        extra[name] +
+        '}'
     : example?.demo && (pattern.test(example.demo) || aliases[name])
       ? example.demo
       : undefined;
@@ -131,6 +181,8 @@ for (const item of symbols) {
     members,
     props,
     article: example?.file,
+    related: (related[name] ?? []).map(chapterByNumber),
+
     example: snippet,
   });
 }
@@ -164,6 +216,11 @@ for (const [name, discriminant] of [
     name + ' array value',
   );
 }
+for (const key of [...Object.keys(related)])
+  assert(
+    exports.some((e) => e.name === key),
+    'Unknown component ' + key,
+  );
 const str = JSON.stringify(catalog, null, 2);
 assert.ok(!str.includes(root), 'local path leaked into metadata');
 fs.mkdirSync('dist', { recursive: true });
@@ -171,7 +228,7 @@ fs.writeFileSync('dist/components.json', str + '\n');
 const summary = [
   '# AiDeal UI ' + pkg.version,
   '',
-  '> React 19.3.0 · import "aideal-ui/style.css"',
+  '> React 19.3.1 · import "aideal-ui/style.css"',
   '',
   ...exports.map((e) => '- ' + e.name + ' (' + e.kind + ') ' + e.description + ' — ' + e.file),
 ];

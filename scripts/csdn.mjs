@@ -23,15 +23,26 @@ async function run(args) {
   const history = JSON.parse(cmd(process.execPath, 'scripts/history.mjs'));
   mkdirSync(output, { recursive: true });
   const articles = history.chapters.map((c) => {
-    const input = draft(c, cmd('git', 'show', c.commit + ':' + c.path));
+    const revision = cmd('git', 'log', '-1', '--format=%H', history.head, '--', c.path).trim();
+    const source = cmd('git', 'show', revision + ':' + c.path);
+    const title = source.split(/\r?\n/, 1)[0].replace(/^# \d+ · /, '');
+    const current = {
+      ...c,
+      title,
+      commit: revision,
+      sourceUrl: c.sourceUrl.replace(c.commit, revision),
+      articleUrl: c.articleUrl.replace(c.commit, revision),
+    };
+    const input = draft(current, source);
     const file = basename(c.path);
     writeFileSync(join(output, file), '# ' + input.title + '\n\n' + input.markdown);
     return {
       id: c.id,
       file,
-      commit: c.commit,
-      sourceUrl: c.sourceUrl,
-      articleUrl: c.articleUrl,
+      commit: current.commit,
+      originalCommit: c.commit,
+      sourceUrl: current.sourceUrl,
+      articleUrl: current.articleUrl,
       tests: c.tests,
       input,
     };
