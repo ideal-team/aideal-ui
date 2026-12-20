@@ -200,6 +200,7 @@
 }
 .lib-actions {
   gap: 12px;
+  flex-wrap: wrap;
 }
 .lib-actions a {
   background: var(--ai-surface);
@@ -566,6 +567,12 @@
   color: var(--ai-muted);
 }
 @media (max-width: 950px) {
+  .lib-actions {
+    gap: 8px;
+  }
+  .lib-actions a {
+    padding-inline: 13px;
+  }
   .lib-header > .lib-wrap {
     gap: 30px;
   }
@@ -605,6 +612,10 @@
   }
 }
 @media (max-width: 740px) {
+  /* Let the theme controls scroll past the header on small screens. */
+  .lib-header[data-home] {
+    position: static;
+  }
   .lib-manual {
     display: block;
   }
@@ -630,14 +641,14 @@
   }
   .lib-header > .lib-wrap {
     height: 58px;
-    gap: 22px;
+    gap: 14px;
   }
   .lib-header nav {
-    gap: 15px;
+    gap: 12px;
     font-size: 14px;
   }
   .lib-utils {
-    gap: 14px;
+    gap: 10px;
   }
   .lib-utils .lib-find {
     border: 0;
@@ -657,7 +668,7 @@
     margin-top: 12px;
   }
   .lib-actions a {
-    padding: 10px 20px;
+    padding: 10px 13px;
   }
   .lib-poster {
     width: min(100%, 400px);
@@ -709,6 +720,32 @@
   .lib-footer {
     gap: 12px;
     margin-top: 30px;
+  }
+}
+
+@media (max-width: 400px) {
+  .lib-header > .lib-wrap {
+    width: 94%;
+    gap: 10px;
+  }
+  .lib-header nav,
+  .lib-utils {
+    gap: 9px;
+  }
+  .lib-word {
+    font-size: 15px;
+  }
+  .lib-actions a {
+    font-size: 14px;
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 354px) {
+  .lib-word svg {
+    display: none;
+  }
+  .lib-actions a {
+    padding-inline: 8px;
   }
 }
 

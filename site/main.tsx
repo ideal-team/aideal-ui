@@ -7,6 +7,8 @@ import { demos } from '../.generated/demos';
 import { components as liveComponents } from '../.generated/demos/components';
 import Showcase from './Showcase';
 import './site.css';
+import AiGuide, { CopyForAI } from './AiGuide';
+import { Code } from './Copy';
 const github = 'https://github.com/ideal-team/aideal-ui';
 const components = catalog.exports.filter((x) => x.kind === 'component');
 const groups: Record<string, string> = {
@@ -22,6 +24,7 @@ const group = (c: (typeof components)[number]) => groups[c.file.split('/')[1]] ?
 const href = (file: string) => '#/read/' + file.split('-')[0];
 const apiLink = (name: string) => '#/api/' + name;
 const allResults = [
+  { href: '#/ai', label: 'AI 接入', detail: '按需求找组件、复制提示词、MCP 与命令行查询' },
   ...components.map((c) => ({ href: apiLink(c.name), label: c.name, detail: c.description })),
   ...chapters.map((c) => ({ href: href(c.file), label: c.title, detail: '专栏' })),
 ];
@@ -68,30 +71,6 @@ function Find({ close }: { close: () => void }) {
     </Modal>
   );
 }
-function Code({ text }: { text: string }) {
-  const [copied, set] = useState(false);
-  const pre = useRef<HTMLPreElement>(null);
-  return (
-    <div className="lib-code">
-      <button
-        onClick={async () => {
-          try {
-            await navigator.clipboard.writeText(text);
-            set(true);
-            setTimeout(() => set(false), 1300);
-          } catch {
-            if (pre.current) window.getSelection()?.selectAllChildren(pre.current);
-          }
-        }}
-      >
-        {copied ? '已复制' : '复制代码'}
-      </button>
-      <pre ref={pre} tabIndex={0} role="region" aria-label="示例代码">
-        {text}
-      </pre>
-    </div>
-  );
-}
 function Home() {
   const colors = ['#2457df', '#087552', '#7a40ca', '#bf4323'];
   const [tone, set] = useState(0),
@@ -117,6 +96,7 @@ function Home() {
                 浏览组件　→
               </a>
               <a href="#/read/01">阅读专栏</a>
+              <a href="#/ai">AI 接入</a>
             </div>
           </div>
           <div className="lib-poster" style={{ '--ink': colors[tone] } as React.CSSProperties}>
@@ -330,6 +310,7 @@ function Docs({ view, id }: { view: string; id: string }) {
             <div className="lib-page-links">
               {item.article && <a href={href(item.article)}>阅读配套专栏 →</a>}
               <a href={github + '/blob/main/' + item.file}>查看源码 ↗</a>
+              <CopyForAI key={item.name} item={item} />
             </div>
             {item.related && item.related.length > 0 && (
               <nav aria-label="进阶示例" className="lib-related">
@@ -440,7 +421,7 @@ function Website() {
   }, []);
   return (
     <ConfigProvider mode={night ? 'dark' : 'light'} className="lib-site">
-      <header className="lib-header">
+      <header className="lib-header" data-home={!view || undefined}>
         <div className="lib-wrap">
           <a className="lib-word" href="#/">
             <Mark />
@@ -455,6 +436,9 @@ function Website() {
             </a>
             <a aria-current={view === 'read' ? 'page' : undefined} href="#/read/01">
               专栏
+            </a>
+            <a aria-current={view === 'ai' ? 'page' : undefined} href="#/ai">
+              AI 接入
             </a>
           </nav>
           <div className="lib-utils">
@@ -500,12 +484,19 @@ function Website() {
         </div>
       </header>
       <main>
-        {view === 'api' || view === 'read' ? <Docs key={view} view={view} id={id} /> : <Home />}
+        {view === 'ai' ? (
+          <AiGuide items={components} />
+        ) : view === 'api' || view === 'read' ? (
+          <Docs key={view} view={view} id={id} />
+        ) : (
+          <Home />
+        )}
       </main>
       <footer className="lib-footer lib-wrap">
         <span>AiDeal UI　·　MIT</span>
         <a href="#/api/Button">{components.length} 个组件入口</a>
         <a href="#/read/01">{chapters.length} 篇专栏</a>
+        <a href="#/ai">AI 接入</a>
         <a href={github}>GitHub ↗</a>
       </footer>
       {find && <Find close={() => search(false)} />}

@@ -4,6 +4,7 @@ import { resolve, sep } from 'node:path';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
+import { searchComponents } from './component-search.mjs';
 const base = fileURLToPath(new URL('../', import.meta.url));
 const catalog = JSON.parse(readFileSync(resolve(base, 'dist/components.json'), 'utf8'));
 const server = new McpServer({ name: catalog.name, version: catalog.version });
@@ -41,10 +42,7 @@ add(
   'search_components',
   '用名称或中文用途搜索组件',
   { query: z.string().trim().min(1).max(100) },
-  ({ query }) =>
-    list.filter((i) =>
-      (i.name + ' ' + i.description).toLowerCase().includes(query.toLowerCase()),
-    ),
+  ({ query }) => searchComponents(list, query),
 );
 add('get_component_api', '获取具体属性重载与复合成员', named, ({ name }) => get(name));
 add('get_component_examples', '获取示例与文章文件名', named, ({ name }) => {

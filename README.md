@@ -10,6 +10,12 @@
 
 在 [Actions](https://github.com/ideal-team/aideal-ui/actions/workflows/ci.yml) 的成功运行页下载 aideal-site 产物，解压后打开 index.html。也可以完成下面的本机构建，直接打开 docs-dist/index.html。首页有可操作的订单示例和本地模拟问答，可在组件页面试用交互、查属性、复制代码，或进入专栏阅读对应章节。部署配置见[第 67 篇](column/67-pages.md)。
 
+## AI 接入
+
+在官网打开 [AI 接入](site/AiGuide.tsx)（路由 `#/ai`），用一句需求查找组件，预览并复制当前版本的参数、示例和验收要求。组件详情页也有“复制给 AI”。本地检索无需模型或密钥。分享提示词前请检查输入中是否包含敏感信息。
+
+从源码仓库执行 `pnpm build` 后，可用 `node scripts/cli.mjs search 部门` 查找组件，或用 `node scripts/cli.mjs info Select value` 核对重载。命令行和 MCP 脚本随仓库提供。详见[第 88 篇](column/88-ai-integration.md)。
+
 ## 本地验证
 
 使用 Node 22.21.1、pnpm 10.23.0 和完整 Git 历史。
@@ -150,3 +156,4 @@ export function SaveOrder({ onSave }: { onSave: () => void }) {
 85. [用 Table 列筛选复核配送订单，让排序、分页和跨页勾选一起工作](column/85-table-filter.md)
 86. [把组件包交给另一个 React 项目，怎样验收一次真实安装？](column/86-install-consumer.md)
 87. [浏览器里的虚拟列表，如何验证变高行的定位与可读性？](column/87-virtual-layout.md)
+88. [让编程助手先选对组件，再写出能编译的代码](column/88-ai-integration.md)
