@@ -149,3 +149,4 @@ export function SaveOrder({ onSave }: { onSave: () => void }) {
 84. [用 GetProps、GetProp 和 GetRef 写一个有类型提示的复核工具](column/84-type-helpers.md)
 85. [用 Table 列筛选复核配送订单，让排序、分页和跨页勾选一起工作](column/85-table-filter.md)
 86. [把组件包交给另一个 React 项目，怎样验收一次真实安装？](column/86-install-consumer.md)
+87. [浏览器里的虚拟列表，如何验证变高行的定位与可读性？](column/87-virtual-layout.md)
