@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { catalog } from '../.generated/data';
 import { searchComponents } from '../scripts/component-search.mjs';
+import { promptFor } from '../scripts/ai-prompt.mjs';
+import { ModelPreview, modelName, requestModel } from './ModelPreview';
 import { Code, Copy } from './Copy';
 import './ai-guide.css';
 
@@ -27,53 +29,10 @@ const cli = [
   'node scripts/cli.mjs example Select',
 ].join('\n');
 
-const acceptance: Record<string, string> = {
-  Select: '确认只能提交候选值，编号 0 可被选中。区分单选与多选，验证清空后的值。',
-  AutoComplete: '确认输入不在候选项中的文本后仍能保留原值，并验证键盘选择和清空。',
-  Table: '用稳定的业务行键，验证排序、筛选和翻页之后仍然选中正确的记录。',
-  Button: '区分链接和提交按钮。验证键盘激活，以及禁用或加载时不会重复提交。',
-  Modal: '验证打开时的焦点、Escape 关闭和关闭后焦点回到触发器。',
-};
-
-function promptFor(item: Item, task?: string) {
-  const groups = item.props.flatMap((fields, index) =>
-    fields.length
-      ? [
-          item.props.length > 1 ? '重载 ' + (index + 1) : '组件属性',
-          ...fields.map(
-            (p) =>
-              p.name +
-              (p.required ? '' : '?') +
-              ': ' +
-              p.type +
-              (p.description ? '  // ' + p.description : ''),
-          ),
-        ]
-      : [],
-  );
-  return [
-    '用 aideal-ui@' + catalog.version + ' 和 React 19 写一个 TypeScript 组件。',
-    task ? '需求：' + task : '任务：使用 ' + item.name + ' 实现以下交互。',
-    item.name + ' · ' + item.description,
-    '应用入口引入一次 import "aideal-ui/style.css"。',
-    item.members.length
-      ? '关联成员：' + item.members.map((name) => item.name + '.' + name).join('、')
-      : '',
-    groups.length ? '\n可用属性（? 表示可选，原生属性已节选）' : '',
-    item.props.length > 1 ? '同一次调用只能选用一个重载。' : '',
-    ...groups,
-    item.example ? '\n参考示例\n' + item.example.trim() : '',
-    '\n验收要求',
-    acceptance[item.name] ?? '对照需求验证主要交互与边界状态，并为关键行为补充测试。',
-    '只用当前版本声明支持的属性。运行消费项目的 TypeScript 类型检查和相关测试，说明未验证的部分。',
-    '源码：' + item.file,
-  ]
-    .filter(Boolean)
-    .join('\n');
-}
-
 export function CopyForAI({ item }: { item: Item }) {
-  return <Copy label="复制给 AI" text={promptFor(item)} className="lib-ai-copy" />;
+  return (
+    <Copy label="复制给 AI" text={promptFor(catalog.version, item)} className="lib-ai-copy" />
+  );
 }
 
 function Diagram() {
@@ -126,20 +85,65 @@ function Diagram() {
   );
 }
 
+type Pick = { name: string; reason: string };
+
 function Picker({ items }: { items: Item[] }) {
   const [query, setQuery] = useState(scenarios[0]);
   const [selected, select] = useState('');
-  const hits = searchComponents(items, query).slice(0, 4);
-  const item = hits.find((x) => x.name === selected) ?? hits[0];
-  const text = item ? promptFor(item, query.trim()) : '';
+  const [picks, setPicks] = useState<Pick[]>([]);
+  const [finding, setFinding] = useState(false);
+  const [notice, setNotice] = useState('');
+  const active = useRef<AbortController | null>(null);
+  useEffect(() => () => active.current?.abort(), []);
+  const hits = picks.length
+    ? picks.flatMap((pick) => items.filter((x) => x.name === pick.name))
+    : searchComponents(items, query).slice(0, 4);
+  const item = items.find((x) => x.name === selected) ?? hits[0];
+  const reason = picks.find((p) => p.name === item?.name)?.reason;
+  const text = item ? promptFor(catalog.version, item, query.trim()) : '';
+  function stop() {
+    active.current?.abort();
+    setFinding(false);
+  }
   function change(value: string) {
+    stop();
+    setPicks([]);
+    setNotice('');
     setQuery(value);
     select('');
+  }
+  async function recommend() {
+    const controller = new AbortController();
+    active.current = controller;
+    setFinding(true);
+    setNotice('');
+    try {
+      const res = await requestModel('/api/recommend', { task: query.trim() }, controller.signal);
+      const { picks } = (await res.json()) as { picks: Pick[] };
+      if (controller.signal.aborted) return;
+      const matches = picks.filter((p) => items.some((x) => x.name === p.name));
+      if (matches.length) {
+        select('');
+        setPicks(matches);
+      } else setNotice('模型没有找到合适的组件，保留当前结果。');
+    } catch (error) {
+      if (!controller.signal.aborted)
+        setNotice(
+          error instanceof Error && error.name === 'Error'
+            ? error.message
+            : '推荐中断，保留当前结果。',
+        );
+    } finally {
+      if (!controller.signal.aborted) setFinding(false);
+    }
   }
   return (
     <section className="lib-ai-result" aria-label="组件选型">
       <div className="lib-ai-picker">
-        <h2>用一句需求找组件</h2>
+        <div className="lib-ai-picker-heading">
+          <h2>用一句需求找组件</h2>
+          {modelName && <span className="lib-ai-model">{modelName}</span>}
+        </div>
         <label className="lib-ai-search">
           <svg
             viewBox="0 0 24 24"
@@ -157,6 +161,7 @@ function Picker({ items }: { items: Item[] }) {
           <input
             type="search"
             aria-label="描述需求"
+            maxLength={1000}
             value={query}
             placeholder="例如，给订单表格加上筛选"
             onChange={(e) => change(e.target.value)}
@@ -169,6 +174,35 @@ function Picker({ items }: { items: Item[] }) {
             </button>
           ))}
         </div>
+        {modelName && (
+          <div className="lib-ai-recommend">
+            <button
+              className="lib-ai-ask"
+              disabled={!query.trim()}
+              onClick={finding ? stop : recommend}
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                width="17"
+                height="17"
+                aria-hidden="true"
+              >
+                <path d="M10 3c1.1 6.4 2.5 7.9 9 9-6.5 1.1-7.9 2.6-9 9-1.1-6.4-2.5-7.9-9-9 6.5-1.1 7.9-2.6 9-9ZM19 0l1.2 3.8L24 5l-3.8 1.2L19 10l-1.2-3.8L14 5l3.8-1.2Z" />
+              </svg>
+              {finding ? '停止推荐' : '让模型选组件'}
+            </button>
+            {picks.length ? <button onClick={() => change(query)}>恢复本地匹配</button> : null}
+            <span role="status">
+              {finding ? '正在比较组件…' : picks.length ? '模型推荐' : '本地匹配'}
+            </span>
+          </div>
+        )}
+        {notice && (
+          <p className="lib-ai-warning" role="alert">
+            {notice}
+          </p>
+        )}
         <div className="lib-ai-match" aria-live="polite" aria-atomic="true">
           {item ? (
             <>
@@ -177,6 +211,7 @@ function Picker({ items }: { items: Item[] }) {
                 <span>查看 API →</span>
               </a>
               <p>{item.description}</p>
+              {reason && <p className="lib-ai-reason">{reason}</p>}
             </>
           ) : (
             <p>
@@ -190,26 +225,48 @@ function Picker({ items }: { items: Item[] }) {
           <div className="lib-ai-alternatives">
             <span>切换组件</span>
             {hits.map((c) => (
-              <button key={c.name} aria-pressed={c === item} onClick={() => select(c.name)}>
+              <button
+                key={c.name}
+                aria-pressed={c === item}
+                onClick={() => {
+                  stop();
+                  select(c.name);
+                }}
+              >
                 {c.name}
               </button>
             ))}
           </div>
         )}
-      </div>
-      <div className="lib-ai-preview">
-        <div>
-          <h2>给 AI 的提示词</h2>
-          {item && <Copy key={text} text={text} label="复制给 AI" className="lib-ai-copy" />}
-        </div>
-        {item ? (
-          <pre key={text} tabIndex={0} role="region" aria-label="提示词预览">
-            {text}
-          </pre>
-        ) : (
-          <p>选定组件后，这里会显示属性、示例和验收要求。</p>
+        {modelName && query.trim() && !hits.length && (
+          <label className="lib-ai-manual">
+            手动指定组件
+            <select
+              value={selected}
+              onChange={(e) => {
+                stop();
+                select(e.target.value);
+              }}
+            >
+              <option value="">选择组件</option>
+              {items.map(({ name }) => (
+                <option key={name}>{name}</option>
+              ))}
+            </select>
+          </label>
+        )}
+        {modelName && (
+          <p className="lib-ai-notice">
+            仅点击推荐或生成时向硅基流动发送需求和组件资料，可能产生费用。请勿输入敏感信息。
+          </p>
         )}
       </div>
+      <ModelPreview
+        key={item?.name + ':' + query.trim()}
+        component={item?.name}
+        task={query.trim()}
+        prompt={text}
+      />
     </section>
   );
 }
@@ -222,13 +279,26 @@ export default function AiGuide({ items }: { items: Item[] }) {
           <div className="lib-eyebrow">开发指南　/　v{catalog.version}</div>
           <h1>AI 接入</h1>
           <p>
-            先选组件，再把真实的属性和示例交给编程助手。{items.length}{' '}
-            个组件条目均在本地检索，输入不会上传。
+            在本地检索 {items.length} 个组件条目。
+            {modelName
+              ? '也可以让模型推荐组件、生成 TSX 并检查类型。'
+              : '可复制提示词，或启动本地服务接入模型。'}
           </p>
         </div>
         <Diagram />
       </header>
       <Picker items={items} />
+      {!modelName && (
+        <details className="lib-ai-setup">
+          <summary>如何接入模型，在这里生成代码？</summary>
+          <p>
+            当前为离线模式。把源码仓库的 <code>.env.example</code> 复制为 <code>.env.local</code>
+            ，在本机配置模型密钥。安装依赖后执行以下命令，从终端输出的地址进入。
+          </p>
+          <Code title="终端" text={'pnpm docs:build\npnpm ai:serve'} />
+          <a href="#/read/89">阅读第 89 篇 · 接入模型并检查类型 →</a>
+        </details>
+      )}
       <section className="lib-ai-files">
         <h2>下载组件文档</h2>
         <p>把文件添加到助手的项目上下文，或直接复制组件详情页里的提示词。</p>
@@ -276,6 +346,7 @@ export default function AiGuide({ items }: { items: Item[] }) {
           <a href="#/read/62">第 62 篇 · 探索全部 9 个 MCP 工具 →</a>
           <a href="#/read/63">第 63 篇 · 检验助手拿到的组件说明 →</a>
           <a href="#/read/88">第 88 篇 · 从一句需求到能编译的代码 →</a>
+          <a href="#/read/89">第 89 篇 · 接入模型并检查类型 →</a>
         </nav>
       </section>
     </article>
