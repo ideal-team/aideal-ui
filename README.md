@@ -12,7 +12,11 @@
 
 ## AI 接入
 
-在官网打开 [AI 接入](site/AiGuide.tsx)（路由 `#/ai`），用一句需求查找组件，预览并复制当前版本的参数、示例和验收要求。组件详情页也有“复制给 AI”。本地检索无需模型或密钥。分享提示词前请检查输入中是否包含敏感信息。
+在官网打开 [AI 接入](site/AiGuide.tsx)（路由 `#/ai`），用一句需求查找组件，预览并复制当前版本的参数、示例和验收要求。组件详情页也有“复制给 AI”。本地检索无需模型或密钥。
+
+要让模型比较组件并生成 TSX，请在安装依赖后参考 [.env.example](.env.example) 配置仅存于本机的 `.env.local`。已有硅基流动配置文件时，可只填写 `AIDEAL_MODEL_ENV=/absolute/path/to/.env`。运行 `pnpm docs:build` 和 `pnpm ai:serve`，打开终端给出的本机地址。静态文件和 GitHub Pages 仅提供离线功能。
+
+点击“让模型选组件”时，服务发送需求和精简目录。点击“生成代码”时，服务发送需求与所选组件资料。请先脱敏，调用会使用模型额度。生成结果在本机做 TypeScript 检查，不会自动执行。详见[第 89 篇](column/89-model-api.md)。
 
 从源码仓库执行 `pnpm build` 后，可用 `node scripts/cli.mjs search 部门` 查找组件，或用 `node scripts/cli.mjs info Select value` 核对重载。命令行和 MCP 脚本随仓库提供。详见[第 88 篇](column/88-ai-integration.md)。
 
@@ -157,3 +161,4 @@ export function SaveOrder({ onSave }: { onSave: () => void }) {
 86. [把组件包交给另一个 React 项目，怎样验收一次真实安装？](column/86-install-consumer.md)
 87. [浏览器里的虚拟列表，如何验证变高行的定位与可读性？](column/87-virtual-layout.md)
 88. [让编程助手先选对组件，再写出能编译的代码](column/88-ai-integration.md)
+89. [本地查不到合适的组件时，怎样让模型选型、写 TSX 并检查类型？](column/89-model-api.md)
