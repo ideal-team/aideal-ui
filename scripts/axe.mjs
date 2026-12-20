@@ -118,6 +118,14 @@ async function audit(width, theme) {
         await inspect();
       }
     }
+    current = 'AI 接入';
+    await page.goto(url + '#/ai');
+    await page.getByRole('heading', { name: 'AI 接入', level: 1 }).waitFor();
+    await inspect();
+    current = 'AI 接入 · 无匹配';
+    await page.getByLabel('描述需求').fill('zzqxvunknown804z');
+    await page.getByText('没有找到匹配项。', { exact: false }).waitFor();
+    await inspect();
     for (const { name } of components) {
       current = name;
       await page.goto(url + '#/api/' + name);

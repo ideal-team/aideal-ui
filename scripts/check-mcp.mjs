@@ -21,6 +21,8 @@ try {
       (x) => x.name === 'Pagination',
     ),
   );
+  const matches = JSON.parse(await call('search_components', { query: '允许自由输入新邮箱' }));
+  assert.equal(matches[0].name, 'AutoComplete');
   assert.equal(JSON.parse(await call('get_component_api', { name: 'Button' })).props.length, 2);
   assert.match(await call('get_component_examples', { name: 'Button' }), /Checkout/);
   assert.match(await call('get_component_source', { name: 'Button' }), /useSpinner/);
