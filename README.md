@@ -30,3 +30,4 @@ pnpm pack
 14. [Slider 的拖动预览和完成回调，怎样避免松手后多查一次](column/14-slider.md)
 15. [五星评价里的三种状态，为什么鼠标移过第三颗星不该改写订单](column/15-rate.md)
 16. [NativeSelect 如何同时处理数字 1 和字符串 "1"](column/16-native-select.md)
+17. [AutoComplete 如何在不夺走输入焦点的情况下选中候选项](column/17-auto-complete.md)
