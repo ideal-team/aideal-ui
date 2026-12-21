@@ -40,3 +40,7 @@ export { Avatar } from './data/Avatar';
 export type { AvatarProps } from './data/Avatar';
 export { Badge } from './data/Badge';
 export type { BadgeProps } from './data/Badge';
+export { Statistic } from './data/Statistic';
+export type { StatisticProps } from './data/Statistic';
+export { Progress } from './data/Progress';
+export type { ProgressProps } from './data/Progress';

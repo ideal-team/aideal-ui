@@ -1,0 +1,63 @@
+.ai-statistic,
+.ai-progress {
+  color: var(--ai-text);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.ai-statistic-title {
+  color: var(--ai-muted);
+}
+.ai-statistic-number {
+  font-size: 1.6em;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.ai-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+}
+.ai-progress-track {
+  block-size: 0.6em;
+  flex: 1;
+  min-inline-size: 2em;
+  background: color-mix(in srgb, var(--ai-border) 28%, transparent);
+  border-radius: 1em;
+  overflow: hidden;
+}
+.ai-progress-fill {
+  display: block;
+  background: var(--ai-primary);
+  block-size: 100%;
+  border-radius: inherit;
+}
+.ai-progress[data-status='exception'] .ai-progress-fill {
+  background: var(--ai-danger);
+}
+.ai-progress[data-status='exception'] {
+  color: var(--ai-danger);
+}
+.ai-progress-fill[data-unknown='true'] {
+  animation: ai-progress-moving 1s linear infinite alternate;
+}
+@keyframes ai-progress-moving {
+  to {
+    margin-inline-start: 67%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-progress-fill[data-unknown='true'] {
+    animation: none;
+    background: repeating-linear-gradient(45deg, var(--ai-primary) 0 4px, transparent 4px 7px);
+    inline-size: 100% !important;
+  }
+}
+@media (forced-colors: active) {
+  .ai-progress-fill {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+  .ai-progress-track {
+    outline: 1px solid CanvasText;
+  }
+}
