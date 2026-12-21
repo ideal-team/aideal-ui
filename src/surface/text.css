@@ -1,0 +1,35 @@
+.ai-link {
+  color: var(--ai-primary);
+  text-underline-offset: 0.18em;
+}
+.ai-link[aria-disabled] {
+  color: var(--ai-muted);
+  cursor: not-allowed;
+}
+.ai-tag {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  font-size: 0.875em;
+  color: var(--ai-text);
+  line-height: 1.65;
+  padding: 0 7px;
+  background: color-mix(in srgb, currentColor 7%, var(--ai-surface));
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: var(--ai-radius);
+}
+.ai-tag[data-color='primary'] {
+  color: var(--ai-primary);
+}
+.ai-tag[data-color='danger'] {
+  color: var(--ai-danger);
+}
+.ai-tag > button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  min-width: 24px;
+  min-height: 24px;
+}
