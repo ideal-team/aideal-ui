@@ -1,0 +1,43 @@
+.ai-list,
+.ai-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  color: var(--ai-text);
+  overflow-wrap: anywhere;
+}
+.ai-list > li {
+  padding-block: 0.75rem;
+}
+.ai-list[data-split='true'] > li + li {
+  border-block-start: 1px solid var(--ai-border);
+}
+.ai-timeline > li {
+  position: relative;
+  padding-inline-start: 2rem;
+  min-block-size: 1.5rem;
+}
+.ai-timeline > li:not(:last-child) {
+  padding-block-end: 1rem;
+}
+.ai-timeline > li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0.75rem;
+  inset-block-start: 1.5rem;
+  inset-block-end: 0;
+  border-inline-start: 1px solid var(--ai-border);
+}
+.ai-timeline-dot {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0;
+  display: grid;
+  place-items: center;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  color: var(--ai-primary);
+}
+.ai-timeline-label {
+  color: var(--ai-muted);
+}

@@ -32,3 +32,7 @@ export { Card } from './data/Card';
 export type { CardProps } from './data/Card';
 export { Descriptions } from './data/Descriptions';
 export type { DescriptionsProps, DescriptionItem } from './data/Descriptions';
+export { List } from './data/List';
+export type { ListProps } from './data/List';
+export { Timeline } from './data/Timeline';
+export type { TimelineProps, TimelineItem } from './data/Timeline';
