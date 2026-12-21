@@ -1,0 +1,55 @@
+.ai-sender {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--ai-border);
+  border-radius: var(--ai-radius);
+  color: var(--ai-text);
+  background: var(--ai-surface);
+}
+.ai-sender > textarea {
+  resize: vertical;
+  min-height: 2lh;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  padding: 0.375rem;
+  font: inherit;
+}
+.ai-sender-actions,
+.ai-attachments li,
+.ai-attachments label {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  overflow-wrap: anywhere;
+}
+.ai-attachments li + li {
+  margin-block-start: 0.25rem;
+}
+.ai-attachments input {
+  max-inline-size: 100%;
+}
+.ai-sender-actions > button,
+.ai-attachments button {
+  font: inherit;
+  border: 1px solid var(--ai-border);
+  border-radius: var(--ai-radius);
+  background: var(--ai-surface);
+  color: var(--ai-primary);
+  padding: 0.375rem 0.875rem;
+  cursor: pointer;
+}
+.ai-sender-actions > button:disabled,
+.ai-attachments button:disabled {
+  color: var(--ai-muted);
+  cursor: not-allowed;
+}
+.ai-sender :focus-visible,
+.ai-attachments :focus-visible {
+  outline: 2px solid var(--ai-primary);
+  outline-offset: 2px;
+}
