@@ -1,0 +1,19 @@
+.ai-native-select {
+  min-block-size: 2.25rem;
+  max-inline-size: 100%;
+  padding-inline: 0.7em;
+  border-radius: var(--ai-radius);
+  border: 1px solid var(--ai-border);
+  background-color: var(--ai-surface);
+  color: var(--ai-text);
+  font: inherit;
+  cursor: pointer;
+}
+.ai-native-select:focus-visible {
+  outline: 2px solid var(--ai-primary);
+  outline-offset: 2px;
+}
+.ai-native-select:disabled {
+  color: var(--ai-muted);
+  cursor: not-allowed;
+}
