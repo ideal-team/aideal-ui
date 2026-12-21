@@ -81,3 +81,4 @@ pnpm pack
 65. [一次 Escape 关掉两层弹窗，浏览器怎样补上单测的盲区](column/65-browser.md)
 66. [官网能下单，为什么业务项目还编译不过？把压缩包装进一个干净的 React 项目](column/66-consumer.md)
 67. [给官网发布画一条权限边界，验证过的站点怎样送上 GitHub Pages](column/67-pages.md)
+68. [主分支全绿，能证明读者检出的第 3 章能跑吗？](column/68-history-check.md)
