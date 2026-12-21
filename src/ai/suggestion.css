@@ -1,0 +1,64 @@
+.ai-prompts,
+.ai-suggestion > [role='listbox'] {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0;
+  color: var(--ai-text);
+  overflow-wrap: anywhere;
+}
+.ai-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.ai-prompts[data-vertical='true'] {
+  flex-direction: column;
+}
+.ai-prompts li {
+  min-width: 0;
+}
+.ai-prompts button,
+.ai-suggestion > [role='listbox'] {
+  background: var(--ai-surface);
+  border: 1px solid var(--ai-border);
+  border-radius: var(--ai-radius);
+}
+.ai-prompts button,
+.ai-suggestion [role='option'] {
+  font: inherit;
+  color: inherit;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.ai-prompts button {
+  width: 100%;
+}
+.ai-prompts small {
+  display: block;
+  color: var(--ai-muted);
+}
+.ai-prompts button:disabled,
+.ai-suggestion [aria-disabled='true'] {
+  color: var(--ai-muted);
+  cursor: not-allowed;
+}
+.ai-prompts button:focus-visible {
+  outline: 2px solid var(--ai-primary);
+  outline-offset: 2px;
+}
+.ai-prompts button:enabled:hover,
+.ai-suggestion [role='option']:not([aria-disabled='true']):hover {
+  text-decoration: underline;
+}
+.ai-suggestion > [role='listbox'] {
+  max-height: 14rem;
+  overflow: auto;
+}
+.ai-suggestion [role='option'][aria-selected='true'] {
+  color: var(--ai-on-primary);
+  background: var(--ai-primary);
+  outline: 1px solid transparent;
+  outline-offset: -2px;
+}
