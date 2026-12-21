@@ -11,3 +11,4 @@ export * from './controls/Input';
 export * from './controls/formStore';
 export * from './controls/Form';
 export * from './controls/InputNumber';
+export * from './controls/InputOTP';

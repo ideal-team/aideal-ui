@@ -1,0 +1,26 @@
+.ai-otp {
+  display: inline-block;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  min-block-size: 2.5rem;
+  padding: 0.5rem 0.75rem;
+  font:
+    600 1.125rem/1.5 ui-monospace,
+    monospace;
+  letter-spacing: 0.35em;
+  color: var(--ai-text);
+  background: var(--ai-surface);
+  border: 1px solid var(--ai-border);
+  border-radius: var(--ai-radius);
+}
+.ai-otp:focus-visible {
+  outline: 2px solid var(--ai-primary);
+  outline-offset: 0.125rem;
+}
+.ai-otp[aria-invalid='true'] {
+  border-color: var(--ai-danger);
+}
+.ai-otp:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
