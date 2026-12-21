@@ -1,0 +1,51 @@
+.ai-rate {
+  align-items: center;
+}
+.ai-rate-track {
+  display: inline-flex;
+}
+.ai-rate-track .ai-choice {
+  position: relative;
+  min-inline-size: 1.8rem;
+  justify-content: center;
+  font-size: 1.55rem;
+  color: var(--ai-muted);
+}
+.ai-rate-track .ai-choice > input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+.ai-rate-track [data-active] .ai-choice {
+  color: var(--ai-primary);
+}
+.ai-rate-track .ai-choice:has(input:checked) {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.ai-rate-track .ai-choice:focus-within {
+  outline: 2px solid var(--ai-primary);
+  border-radius: var(--ai-radius);
+}
+.ai-rate button {
+  border: 0;
+  background: none;
+  color: var(--ai-primary);
+  cursor: pointer;
+}
+.ai-rate button:disabled,
+.ai-rate:disabled .ai-rate-track {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+@media (forced-colors: active) {
+  .ai-rate-track .ai-choice > input {
+    position: static;
+    opacity: 1;
+    width: 1em;
+    height: 1em;
+  }
+}

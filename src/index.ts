@@ -13,3 +13,4 @@ export * from './controls/Form';
 export * from './controls/InputNumber';
 export * from './controls/InputOTP';
 export * from './controls/Slider';
+export * from './controls/Rate';
