@@ -1,0 +1,64 @@
+.ai-avatar {
+  display: inline-grid;
+  place-items: center;
+  overflow: hidden;
+  vertical-align: middle;
+  flex: none;
+  border-radius: var(--ai-radius);
+  color: var(--ai-on-primary);
+  background: var(--ai-primary);
+  line-height: 1;
+}
+.ai-avatar[data-shape='circle'] {
+  border-radius: 50%;
+}
+.ai-avatar > img {
+  inline-size: 100%;
+  block-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 0;
+  object-fit: cover;
+}
+.ai-avatar > span {
+  overflow: hidden;
+  white-space: nowrap;
+  max-inline-size: 100%;
+}
+.ai-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+.ai-badge-mark {
+  display: inline-grid;
+  place-items: center;
+  background: var(--ai-danger);
+  color: var(--ai-surface);
+  border-radius: 100vmax;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+  min-inline-size: 1.25rem;
+  min-block-size: 1.25rem;
+  padding-inline: 0.25rem;
+  box-sizing: border-box;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.ai-badge-mark[data-dot='true'] {
+  min-inline-size: 0.5rem;
+  min-block-size: 0.5rem;
+  padding: 0;
+}
+.ai-badge-mark[data-floating='true'] {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  transform: translate(50%, -50%);
+  box-shadow: 0 0 0 2px var(--ai-surface);
+}
+.ai-badge-mark[data-floating='true']:dir(rtl) {
+  transform: translate(-50%, -50%);
+}
