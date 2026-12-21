@@ -1,0 +1,101 @@
+.ai-switch {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  gap: 0.5em;
+  min-block-size: 2rem;
+  font-size: 1rem;
+  color: var(--ai-text);
+  cursor: pointer;
+}
+.ai-switch[data-size='small'] {
+  font-size: 0.8125rem;
+  min-block-size: 1.5rem;
+}
+.ai-switch[data-size='large'] {
+  font-size: 1.1875rem;
+  min-block-size: 2.5rem;
+}
+.ai-switch[data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+.ai-switch > input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.ai-switch-track {
+  box-sizing: border-box;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 2.75em;
+  min-block-size: 1.5em;
+  padding: 0.125em 0.5em 0.125em 0.5em;
+  padding-inline-start: 1.5em;
+  border-radius: 100em;
+  background: var(--ai-muted);
+  color: var(--ai-surface);
+  transition: background-color 0.15s;
+}
+.ai-switch > input:focus-visible + .ai-switch-track {
+  outline: 2px solid var(--ai-primary);
+  outline-offset: 0.2em;
+}
+.ai-switch > input:checked + .ai-switch-track {
+  color: var(--ai-on-primary);
+  background: var(--ai-primary);
+  padding-inline: 0.5em 1.5em;
+}
+.ai-switch-text {
+  font-size: 0.75em;
+  white-space: nowrap;
+}
+.ai-switch-knob {
+  position: absolute;
+  inset-inline-start: 0.1875em;
+  background: currentColor;
+  inline-size: 1.125em;
+  block-size: 1.125em;
+  border-radius: 50%;
+  transition: inset-inline-start 0.15s ease-out;
+}
+.ai-switch > input:checked + .ai-switch-track .ai-switch-knob {
+  inset-inline-start: calc(100% - 1.3125em);
+}
+.ai-switch[data-loading] .ai-switch-knob {
+  box-sizing: border-box;
+  background: transparent;
+  border: 0.1875em solid currentColor;
+  border-block-start-color: transparent;
+  animation: ai-switch-loading 0.9s linear infinite;
+}
+@keyframes ai-switch-loading {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-switch[data-loading] .ai-switch-knob,
+  .ai-switch .ai-switch-knob,
+  .ai-switch .ai-switch-track {
+    animation: none;
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .ai-switch-track {
+    outline: 1px solid ButtonText;
+  }
+  .ai-switch .ai-switch-knob {
+    forced-color-adjust: none;
+    background: ButtonText;
+  }
+}
