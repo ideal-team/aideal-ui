@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { CSSProperties, ReactNode, Ref } from 'react';
 import { useConfig } from '../theme';
+import { useRowSelection, type TableRowSelection } from './useRowSelection';
 import { cx } from '../cx';
 import { Pagination, pageRange } from './Pagination';
 import type { PaginationProps } from './Pagination';
@@ -28,6 +29,7 @@ export interface TableProps<T extends object> {
     | {
         [K in keyof T]-?: T[K] extends TableKey ? K : never;
       }[keyof T];
+  rowSelection?: TableRowSelection<T>;
   sort?: TableSort | null;
   defaultSort?: TableSort;
   onSortChange?: (sort: TableSort | null) => void;
@@ -69,6 +71,7 @@ export function Table<T extends object>({
   className,
   style,
   tableRef,
+  rowSelection,
   pagination,
   sort,
   defaultSort,
@@ -100,10 +103,11 @@ export function Table<T extends object>({
     return copy;
   }, [dataSource, rowKey, sorter, order]);
 
+  const visible = pager ? rows.slice(range.start, range.end) : rows;
+  const selection = useRowSelection(rowSelection, rows, visible, disabled, en);
+
   if (columns.length === 0 || new Set(columns.map((c) => c.key)).size !== columns.length)
     throw new Error('Table requires at least one column and unique column keys');
-
-  const visible = pager ? rows.slice(range.start, range.end) : rows;
 
   function changePage(next: number, pageSize: number) {
     if (pager?.current === undefined) setPage(next);
@@ -129,6 +133,11 @@ export function Table<T extends object>({
           <caption>{caption}</caption>
           <thead>
             <tr>
+              {selection && (
+                <th scope="col" className="ai-table-selection">
+                  {selection.header}
+                </th>
+              )}
               {columns.map((c) => {
                 const current =
                   c.sorter && active?.columnKey === c.key ? active.order : undefined;
@@ -156,7 +165,8 @@ export function Table<T extends object>({
           </thead>
           <tbody>
             {visible.map(({ record, key }, index) => (
-              <tr key={`${typeof key}:${key}`}>
+              <tr key={`${typeof key}:${key}`} data-selected={selection?.has(key) || undefined}>
+                {selection && <td className="ai-table-selection">{selection.cell(key)}</td>}
                 {columns.map((c) => (
                   <td key={c.key} style={{ textAlign: c.align ?? 'start' }}>
                     {c.render ? c.render(record, index) : display(record[c.dataIndex!])}
@@ -166,7 +176,7 @@ export function Table<T extends object>({
             ))}
             {!visible.length && !loading && (
               <tr>
-                <td colSpan={columns.length} className="ai-table-empty">
+                <td colSpan={columns.length + (selection ? 1 : 0)} className="ai-table-empty">
                   {emptyText ?? (en ? 'No data' : '暂无数据')}
                 </td>
               </tr>
