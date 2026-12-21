@@ -1,0 +1,39 @@
+.ai-upload {
+  color: var(--ai-text);
+}
+.ai-upload label,
+.ai-upload li {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.ai-upload input {
+  max-width: 100%;
+}
+.ai-upload progress {
+  accent-color: var(--ai-primary);
+  max-width: 100%;
+}
+.ai-upload ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.ai-upload li {
+  padding-block: 0.45rem;
+  border-block-end: 1px solid var(--ai-border);
+}
+.ai-upload li span:first-child {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.ai-upload button,
+.ai-upload ::file-selector-button {
+  border: 1px solid var(--ai-border);
+  background: var(--ai-surface);
+  color: var(--ai-primary);
+  border-radius: var(--ai-radius);
+  padding: 0.4em 0.7em;
+  cursor: pointer;
+}

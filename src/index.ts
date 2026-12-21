@@ -17,3 +17,4 @@ export * from './controls/Rate';
 export * from './controls/NativeSelect';
 export * from './controls/AutoComplete';
 export * from './controls/Transfer';
+export * from './controls/Upload';
