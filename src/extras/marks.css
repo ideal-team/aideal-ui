@@ -1,0 +1,42 @@
+.ai-watermark {
+  position: relative;
+  isolation: isolate;
+}
+.ai-watermark-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  color: var(--ai-text);
+  z-index: 1;
+}
+.ai-qrcode {
+  display: inline-flex;
+  vertical-align: middle;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  max-inline-size: 100%;
+  aspect-ratio: 1;
+  box-sizing: border-box;
+  gap: 6px;
+  color: var(--ai-text);
+  background: var(--ai-surface);
+}
+.ai-qrcode[data-bordered='true'] {
+  outline: 1px solid var(--ai-border);
+}
+.ai-qrcode svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  forced-color-adjust: none;
+}
+.ai-qrcode button {
+  font: inherit;
+  color: var(--ai-primary);
+  cursor: pointer;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+}

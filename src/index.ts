@@ -91,3 +91,7 @@ export { Image } from './extras/Image';
 export type { ImageProps } from './extras/Image';
 export { Splitter } from './extras/Splitter';
 export type { SplitterProps } from './extras/Splitter';
+export { QRCode } from './extras/QRCode';
+export type { QRCodeProps } from './extras/QRCode';
+export { Watermark } from './extras/Watermark';
+export type { WatermarkProps } from './extras/Watermark';
