@@ -26,3 +26,5 @@ export type { TableRowSelection } from './data/useRowSelection';
 export { VirtualList, virtualRange } from './data/VirtualList';
 export type { VirtualListProps, VirtualListHandle } from './data/VirtualList';
 export { rowOffsets } from './data/rowOffsets';
+export { Tree } from './data/Tree';
+export type { TreeKey, TreeNode, TreeProps } from './data/Tree';
