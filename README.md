@@ -75,3 +75,4 @@ pnpm pack
 59. [水印可以盖在凭证上，二维码为什么要留白？两个 SVG 图层的不同职责](column/59-marks.md)
 60. [让 AI 查到真实的组件参数，用 TypeScript 生成组件目录](column/60-catalog.md)
 61. [读者复制示例就报错？用声明文件编译整套专栏](column/61-demo-contract.md)
+62. [把组件库做成只读 MCP，让助手先查参数再写代码](column/62-mcp.md)
