@@ -1,0 +1,9 @@
+.ai-virtual {
+  color: var(--ai-text);
+  background: var(--ai-surface);
+  border-radius: var(--ai-radius);
+}
+.ai-virtual:focus-visible {
+  outline: 2px solid var(--ai-primary);
+  outline-offset: 2px;
+}

@@ -36,3 +36,4 @@ pnpm pack
 20. [Pagination 实战，删掉最后一条订单以后应该显示哪一页？](column/20-pagination.md)
 21. [Table 实战，为什么第一页永远看不到最大的一笔订单？](column/21-table.md)
 22. [表格勾选不能只保存行号，跨页全选、半选和禁用行的实现](column/22-table-selection.md)
+23. [VirtualList 从一万条订单日志推导渲染窗口](column/23-virtual-list.md)

@@ -23,3 +23,5 @@ export type { PaginationProps, PaginationLabels } from './data/Pagination';
 export { Table } from './data/Table';
 export type { TableColumn, TableKey, TableSort, TableProps } from './data/Table';
 export type { TableRowSelection } from './data/useRowSelection';
+export { VirtualList, virtualRange } from './data/VirtualList';
+export type { VirtualListProps, VirtualListHandle } from './data/VirtualList';
