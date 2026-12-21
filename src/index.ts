@@ -57,3 +57,4 @@ export * from './surface/dialog';
 export * from './surface/popup';
 export * from './surface/feedback';
 export * from './surface/text';
+export * from './surface/scroll';
