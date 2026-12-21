@@ -83,3 +83,4 @@ pnpm pack
 67. [给官网发布画一条权限边界，验证过的站点怎样送上 GitHub Pages](column/67-pages.md)
 68. [主分支全绿，能证明读者检出的第 3 章能跑吗？](column/68-history-check.md)
 69. [给订单加一组可移动的地址，FormList 如何把焦点留给正确的人](column/69-form-list.md)
+70. [新增 FormList 后，只用 Button 的页面多下载了多少代码？](column/70-size.md)
