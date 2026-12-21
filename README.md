@@ -70,3 +70,4 @@ pnpm pack
 54. [键盘翻到下个月，需要发请求吗？给 Calendar 分开焦点、选中与月份](column/54-calendar.md)
 55. [ColorPicker 如何让用户输入半个色号，同时保证原生表单只有一个值](column/55-color.md)
 56. [Mentions 的替换范围，从 @ 符号到光标，右侧文字怎么办](column/56-mentions.md)
+57. [Image 的备用图也坏了怎么办？让 Carousel 给用户留出阅读时间](column/57-media.md)

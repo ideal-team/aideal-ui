@@ -85,3 +85,7 @@ export { ColorPicker } from './extras/ColorPicker';
 export type { ColorPickerProps } from './extras/ColorPicker';
 export { Mentions, findMention } from './extras/Mentions';
 export type { MentionsProps, MentionOption } from './extras/Mentions';
+export { Carousel } from './extras/Carousel';
+export type { CarouselProps, CarouselRef } from './extras/Carousel';
+export { Image } from './extras/Image';
+export type { ImageProps } from './extras/Image';

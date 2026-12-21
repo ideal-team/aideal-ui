@@ -1,0 +1,56 @@
+.ai-image,
+.ai-image-preview {
+  max-inline-size: 100%;
+  vertical-align: middle;
+}
+.ai-image-error {
+  color: var(--ai-muted);
+}
+.ai-image-preview {
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  padding: 0;
+}
+.ai-image-large {
+  display: block;
+  margin-inline: auto;
+  max-inline-size: 100%;
+  max-block-size: 72dvh;
+}
+.ai-carousel {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ai-carousel > div {
+  max-inline-size: 100%;
+}
+.ai-carousel-nav {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.ai-carousel > button,
+.ai-carousel-nav > button {
+  padding: 4px 8px;
+  min-height: 32px;
+  min-width: 32px;
+  border: 1px solid var(--ai-border);
+  font: inherit;
+  background: var(--ai-surface);
+  color: var(--ai-text);
+  border-radius: var(--ai-radius);
+  cursor: pointer;
+}
+.ai-carousel-nav > button[aria-current] {
+  color: var(--ai-on-primary);
+  background: var(--ai-primary);
+}
+.ai-image-preview:focus-visible,
+.ai-carousel button:focus-visible {
+  outline: 2px solid var(--ai-primary);
+  outline-offset: 2px;
+}
