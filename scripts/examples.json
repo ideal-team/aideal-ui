@@ -1,0 +1,15 @@
+{
+  "Alert": "<Alert type=\"warning\" message=\"请先填写收货地址\" />",
+  "CheckboxGroup": "<CheckboxGroup legend=\"渠道\" options={['邮件','短信']} />",
+  "CodeBlock": "<CodeBlock lang=\"ts\">{'const n = 1'}</CodeBlock>",
+  "Flex": "<Flex gap=\"small\" wrap><span>北京</span><span>上海</span></Flex>",
+  "Grid": "<Grid><Grid.Col span={12}>左侧</Grid.Col><Grid.Col span={12}>右侧</Grid.Col></Grid>",
+  "Link": "<Link href=\"https://github.com/ideal-team/aideal-ui\">仓库</Link>",
+  "Message": "<Message type=\"success\">已保存</Message>",
+  "Popover": "<Popover title=\"说明\" content=\"只显示近三个月的记录\">统计范围</Popover>",
+  "RadioGroup": "<RadioGroup legend=\"班次\" options={['上午','下午']} />",
+  "ResizeObserver": "<ResizeObserver onResize={rect => console.log(rect.width)}>调整窗口</ResizeObserver>",
+  "Spin": "<Spin tip=\"读取中\" />",
+  "Trigger": "<Trigger content=\"面板内容\">显示面板</Trigger>",
+  "XScroll": "<XScroll label=\"日志\" axis=\"x\"><pre>日志内容</pre></XScroll>"
+}

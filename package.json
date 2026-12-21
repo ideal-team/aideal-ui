@@ -15,7 +15,10 @@
       "import": "./dist/esm/index.js",
       "require": "./dist/cjs/index.js"
     },
-    "./style.css": "./dist/esm/style.css"
+    "./style.css": "./dist/esm/style.css",
+    "./components.json": "./dist/components.json",
+    "./llms.txt": "./dist/llms.txt",
+    "./llms-full.txt": "./dist/llms-full.txt"
   },
   "files": [
     "dist"
@@ -28,7 +31,7 @@
     "docs:build": "dumi build",
     "typecheck": "tsc --noEmit -p tsconfig.check.json",
     "test": "vitest run",
-    "build": "father build && node scripts/finish.mjs",
+    "build": "father build && node scripts/finish.mjs && node scripts/catalog.mjs",
     "check": "pnpm typecheck && pnpm test && pnpm build && node scripts/smoke.mjs",
     "prepack": "pnpm build"
   },
