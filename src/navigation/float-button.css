@@ -1,0 +1,42 @@
+.ai-float-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex-direction: column;
+  text-align: center;
+  box-sizing: border-box;
+  position: fixed;
+  z-index: 10;
+  inset-inline-end: 20px;
+  inset-block-end: calc(20px + env(safe-area-inset-bottom, 0px));
+  background: var(--ai-surface);
+  color: var(--ai-text);
+  border: 1px solid var(--ai-border);
+  box-shadow: 0 4px 20px #0b275622;
+  font: inherit;
+  cursor: pointer;
+  min-height: 46px;
+  min-width: 46px;
+  padding: 6px;
+  border-radius: var(--ai-radius);
+}
+.ai-float-button[data-shape='circle'] {
+  border-radius: 999px;
+}
+.ai-float-button[data-type='primary'] {
+  color: var(--ai-on-primary);
+  background: var(--ai-primary);
+  border-color: var(--ai-primary);
+}
+.ai-float-button:focus-visible {
+  outline: 2px solid var(--ai-primary);
+  outline-offset: 3px;
+}
+.ai-float-button:enabled:hover {
+  box-shadow: 0 6px 20px #152b5a42;
+}
+.ai-float-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
