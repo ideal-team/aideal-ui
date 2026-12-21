@@ -65,3 +65,4 @@ pnpm pack
 49. [一万条检索记录只挂载几行？给 VirtualTable 保留真实的表格结构](column/49-advanced-table.md)
 50. [VirtualTree 只有四行可见，如何让键盘跳到第两千个节点](column/50-advanced-tree.md)
 51. [从“东站”到“乙区 / 东站”，Select 和 TreeSelect 应该提交什么](column/51-advanced-select.md)
+52. [Cascader 切换上级之后，为什么要丢掉仍然合法的门店编号](column/52-advanced-cascader.md)
