@@ -1,0 +1,18 @@
+:root {
+  --ai-primary: #1556c0;
+  --ai-on-primary: #ffffff;
+  --ai-text: #172234;
+  --ai-muted: #526174;
+  --ai-surface: #ffffff;
+  --ai-border: #8694a8;
+  --ai-danger: #b42332;
+  --ai-radius: 7px;
+}
+[data-ai-mode] {
+  color: var(--ai-text);
+  background: var(--ai-surface);
+  color-scheme: light;
+}
+[data-ai-mode='dark'] {
+  color-scheme: dark;
+}
