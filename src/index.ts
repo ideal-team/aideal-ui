@@ -68,3 +68,4 @@ export * from './ai/StreamingText';
 export * from './ai/sse';
 export * from './ai/ThoughtChain';
 export * from './ai/useTextStream';
+export * from './advanced/VirtualTable';
