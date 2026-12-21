@@ -1,0 +1,53 @@
+.ai-table {
+  color: var(--ai-text);
+  max-inline-size: 100%;
+}
+.ai-table-scroll {
+  overflow: auto;
+  border: 1px solid var(--ai-border);
+  border-radius: var(--ai-radius);
+}
+.ai-table-scroll > table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  background: var(--ai-surface);
+}
+.ai-table-scroll > table > caption {
+  text-align: start;
+  font-weight: 600;
+  padding: 0.75rem;
+}
+.ai-table-scroll > table > :is(thead, tbody) > tr > :is(th, td) {
+  border-block-start: 1px solid var(--ai-border);
+  padding: 0.625rem 0.75rem;
+}
+.ai-table-scroll > table > thead > tr {
+  background: color-mix(in srgb, var(--ai-muted) 7%, var(--ai-surface));
+}
+.ai-table-scroll > table > thead > tr > th > button {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  padding: 0;
+  min-block-size: 1.75rem;
+  cursor: pointer;
+  text-align: inherit;
+}
+.ai-table-scroll :is(th[aria-sort], th > button:hover) {
+  color: var(--ai-primary);
+}
+.ai-table-scroll:focus-visible {
+  outline: 2px solid var(--ai-primary);
+  outline-offset: 2px;
+}
+.ai-table-scroll th > button:focus-visible {
+  outline: 2px solid var(--ai-primary);
+}
+.ai-table-empty {
+  text-align: center;
+  color: var(--ai-muted);
+}
+.ai-table > .ai-pagination {
+  margin-block-start: 0.75rem;
+}

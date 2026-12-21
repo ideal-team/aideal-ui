@@ -34,3 +34,4 @@ pnpm pack
 18. [搜索后只移动看得见的门店，Transfer 的三个集合如何协作](column/18-transfer.md)
 19. [Upload 上传队列怎么限流，移除以后又怎么挡住迟到的成功回调](column/19-upload.md)
 20. [Pagination 实战，删掉最后一条订单以后应该显示哪一页？](column/20-pagination.md)
+21. [Table 实战，为什么第一页永远看不到最大的一笔订单？](column/21-table.md)
