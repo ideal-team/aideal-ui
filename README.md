@@ -61,3 +61,4 @@ pnpm pack
 45. [一次回车只做一件事，给 Sender 接上 Prompts 和 Suggestion](column/45-ai-suggestion.md)
 46. [一次重排就串了会话，Conversations 与 Sources 的身份设计](column/46-ai-conversations.md)
 47. [一次请求能切出多少种边界？用字节切分测试 SSE 和 StreamingText](column/47-ai-streaming.md)
+48. [停止以后为什么还能收到旧答案？把任务进度和取消写成可测试的协议](column/48-ai-thought-chain.md)

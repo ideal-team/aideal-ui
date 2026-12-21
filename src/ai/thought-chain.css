@@ -1,0 +1,40 @@
+.ai-thought-chain {
+  color: var(--ai-text);
+  padding-inline-start: 1.5rem;
+  overflow-wrap: anywhere;
+}
+.ai-thought-chain li {
+  border-inline-start: 2px solid var(--ai-border);
+  padding: 0.375rem 0.75rem;
+}
+.ai-thought-chain [data-status='running'] {
+  border-color: var(--ai-primary);
+}
+.ai-thought-chain [data-status='error'] {
+  border-color: var(--ai-danger);
+}
+.ai-thought-chain small {
+  color: var(--ai-muted);
+  margin-inline-start: 0.75rem;
+}
+.ai-thought-chain [data-status='error'] small {
+  color: var(--ai-danger);
+}
+.ai-thought-chain button {
+  font: inherit;
+  border: 0;
+  background: none;
+  color: var(--ai-primary);
+  text-align: start;
+  padding: 0.25rem 0;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.ai-thought-chain button:disabled {
+  color: var(--ai-muted);
+  cursor: not-allowed;
+}
+.ai-thought-chain button:focus-visible {
+  outline: 2px solid var(--ai-primary);
+  outline-offset: 2px;
+}
