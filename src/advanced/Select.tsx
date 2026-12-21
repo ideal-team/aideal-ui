@@ -67,11 +67,15 @@ function Picker({
   const hierarchical = !!branch && !query.trim();
   const active = matches.findIndex((o) => o.value === point && !o.disabled);
   const actId = active >= 0 ? id + '-' + active : undefined;
-  const close = () => {
+  const close = React.useCallback(() => {
     setOpen(false);
     setPoint(null);
     setQuery('');
-  };
+  }, []);
+  React.useEffect(() => {
+    // A new permission to edit must not restore an obsolete search or steal focus.
+    if (locked) close();
+  }, [locked, close]);
   const ref = useFieldRef<HTMLFieldSetElement>(null, () => {
     reset();
     close();
@@ -85,7 +89,7 @@ function Picker({
     };
     document.addEventListener('pointerdown', dismiss);
     return () => document.removeEventListener('pointerdown', dismiss);
-  }, [visible, showSearch, ref]);
+  }, [visible, showSearch, ref, close]);
   React.useEffect(() => {
     if (actId && visible && !hierarchical)
       document.getElementById(actId)?.scrollIntoView?.({ block: 'nearest' });
@@ -147,12 +151,14 @@ function Picker({
         aria-expanded={visible}
         aria-controls={visible ? id : undefined}
         onKeyDown={(e) => {
-          if (!visible && e.key === 'ArrowDown') {
+          if (!locked && !visible && e.key === 'ArrowDown') {
             e.preventDefault();
             setOpen(true);
           }
         }}
-        onClick={() => (visible ? close() : setOpen(true))}
+        onClick={() => {
+          if (!locked) visible ? close() : setOpen(true);
+        }}
       >
         {selected?.label ?? placeholder ?? (zh ? '请选择' : 'Choose')} <span aria-hidden>▾</span>
       </button>
