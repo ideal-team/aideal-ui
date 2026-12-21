@@ -59,3 +59,4 @@ pnpm pack
 43. [让代码留在气泡里，给模型回复划一条渲染边界](column/43-ai-bubble.md)
 44. [回车究竟归谁，Sender 的输入法、发送与附件队列](column/44-ai-sender.md)
 45. [一次回车只做一件事，给 Sender 接上 Prompts 和 Suggestion](column/45-ai-suggestion.md)
+46. [一次重排就串了会话，Conversations 与 Sources 的身份设计](column/46-ai-conversations.md)
