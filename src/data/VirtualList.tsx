@@ -1,4 +1,5 @@
-import { useEffect, useImperativeHandle, useRef, useState } from 'react';
+import { rowOffsets, measuredRange } from './rowOffsets';
+import { useMemo, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import type { ReactNode, Ref, UIEventHandler } from 'react';
 import { cx } from '../cx';
 
@@ -14,6 +15,8 @@ export interface VirtualListProps<T> {
   height: number;
   overscan?: number;
   virtual?: boolean;
+  /** Observe rendered rows. itemHeight is the estimate until a row is measured. */
+  measure?: boolean;
   'aria-label': string;
   children: (item: T, index: number) => ReactNode;
   listRef?: Ref<VirtualListHandle>;
@@ -56,6 +59,7 @@ export function VirtualList<T>({
   height,
   overscan = 2,
   virtual = true,
+  measure = false,
   children,
   className,
   listRef,
@@ -66,7 +70,16 @@ export function VirtualList<T>({
   const [scrollTop, setTop] = useState(0);
   const [focused, setFocused] = useState<number | null>(null);
   const count = data.length;
-  const range = virtualRange(count, itemHeight, height, scrollTop, overscan);
+  const fixed = virtualRange(count, itemHeight, height, scrollTop, overscan);
+  const [cache, setCache] = useState(() => new Map<string | number, number>());
+  const keys = useMemo(() => (measure ? data.map(itemKey) : null), [measure, data, itemKey]);
+  const offsets = useMemo(
+    () => keys && rowOffsets(keys.map((key) => cache.get(key) ?? itemHeight)),
+    [keys, cache, itemHeight],
+  );
+  const range = offsets ? measuredRange(offsets, height, scrollTop, overscan) : fixed;
+  const pending = useRef<number | null>(null);
+
   const start = virtual ? range.start : 0;
   const end = virtual ? range.end : count;
   const indices = Array.from({ length: end - start }, (_, i) => i + start);
@@ -75,6 +88,53 @@ export function VirtualList<T>({
     if (focused < start) indices.unshift(focused);
     else if (focused >= end) indices.push(focused);
   }
+
+  useEffect(() => {
+    const root = container.current;
+    if (!root || !offsets || !keys || typeof ResizeObserver === 'undefined') return;
+    let alive = true;
+    const observer = new ResizeObserver((entries) => {
+      if (!alive) return;
+      const changes = new Map<string | number, number>();
+      for (const entry of entries) {
+        const index = Number(entry.target.getAttribute('aria-posinset')) - 1;
+        const key = keys[index];
+        const h = entry.contentRect.height;
+        if (
+          key !== undefined &&
+          h > 0 &&
+          Number.isFinite(h) &&
+          h !== (cache.get(key) ?? itemHeight)
+        )
+          changes.set(key, h);
+      }
+      if (!changes.size) return;
+      const next = new Map<string | number, number>();
+      for (const key of keys) {
+        const h = changes.get(key) ?? cache.get(key);
+        if (h !== undefined) next.set(key, h);
+      }
+      const nextOffsets = rowOffsets(keys.map((k) => next.get(k) ?? itemHeight));
+      const { top, anchor } = measuredRange(offsets, height, root.scrollTop, 0);
+      const within = Math.min(
+        top - offsets[anchor],
+        Math.max(0, nextOffsets[anchor + 1] - nextOffsets[anchor] - 1),
+      );
+      const target = Math.max(
+        0,
+        Math.min(nextOffsets[count] - height, nextOffsets[anchor] + within),
+      );
+      pending.current = target;
+      setTop(target);
+      setCache(next);
+    });
+    const holder = root.firstElementChild;
+    if (holder) for (const child of holder.children) observer.observe(child);
+    return () => {
+      alive = false;
+      observer.disconnect();
+    };
+  }, [offsets, keys, start, end, focused, cache, count, height, itemHeight]);
 
   useEffect(() => {
     if (range.top !== scrollTop && container.current) {
@@ -93,18 +153,22 @@ export function VirtualList<T>({
         if (!container.current || !count) return;
         if (!Number.isSafeInteger(index)) throw new RangeError('Invalid index');
         const row = Math.max(0, Math.min(count - 1, index));
+        const rowHeight = offsets ? offsets[row + 1] - offsets[row] : itemHeight;
         const offset =
           align === 'center'
-            ? (height - itemHeight) / 2
+            ? (height - rowHeight) / 2
             : align === 'end'
-              ? height - itemHeight
+              ? height - rowHeight
               : 0;
-        const next = Math.max(0, Math.min(range.total - height, row * itemHeight - offset));
+        const next = Math.max(
+          0,
+          Math.min(range.total - height, (offsets?.[row] ?? row * itemHeight) - offset),
+        );
         container.current.scrollTop = next;
         setTop(container.current.scrollTop);
       },
     }),
-    [count, height, itemHeight, range.total],
+    [count, height, itemHeight, range.total, offsets],
   );
 
   return (
@@ -120,7 +184,17 @@ export function VirtualList<T>({
         onScroll?.(event);
       }}
     >
-      <div role="presentation" style={{ height: range.total, position: 'relative' }}>
+      <div
+        role="presentation"
+        ref={(node) => {
+          // Apply the anchor only after React has committed the spacer's new height.
+          if (node && pending.current !== null && container.current) {
+            container.current.scrollTop = pending.current;
+            pending.current = null;
+          }
+        }}
+        style={{ height: range.total, position: 'relative' }}
+      >
         {indices.map((index) => {
           const row = data[index],
             key = itemKey(row);
@@ -133,8 +207,8 @@ export function VirtualList<T>({
               style={{
                 position: 'absolute',
                 insetInline: 0,
-                top: index * itemHeight,
-                height: itemHeight,
+                top: offsets?.[index] ?? index * itemHeight,
+                height: measure ? undefined : itemHeight,
                 overflow: 'hidden',
                 boxSizing: 'border-box',
               }}

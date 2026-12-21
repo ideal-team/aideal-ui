@@ -37,3 +37,4 @@ pnpm pack
 21. [Table 实战，为什么第一页永远看不到最大的一笔订单？](column/21-table.md)
 22. [表格勾选不能只保存行号，跨页全选、半选和禁用行的实现](column/22-table-selection.md)
 23. [VirtualList 从一万条订单日志推导渲染窗口](column/23-virtual-list.md)
+24. [虚拟列表里的长文本，怎样测量高度并保住阅读位置？](column/24-measured-list.md)
