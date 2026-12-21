@@ -1,0 +1,56 @@
+.ai-calendar {
+  color: var(--ai-text);
+  background: var(--ai-surface);
+  padding: 0.5em;
+}
+.ai-calendar header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ai-calendar table {
+  table-layout: fixed;
+  width: 100%;
+  text-align: center;
+}
+.ai-calendar th {
+  color: var(--ai-muted);
+  font-weight: 500;
+}
+.ai-calendar button {
+  font: inherit;
+  min-height: 2.25em;
+  box-sizing: border-box;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: var(--ai-radius);
+  color: inherit;
+}
+.ai-calendar td button {
+  width: 100%;
+  padding: 2px;
+  overflow-wrap: anywhere;
+}
+.ai-calendar button[aria-current='date'] {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ai-calendar td[aria-selected='true'] button {
+  background: var(--ai-primary);
+  color: var(--ai-on-primary);
+}
+.ai-calendar button:focus-visible {
+  outline: 2px solid var(--ai-primary);
+  outline-offset: 1px;
+}
+.ai-calendar button:is(:disabled, [aria-disabled='true']) {
+  cursor: not-allowed;
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+.ai-calendar button:enabled:not([aria-disabled='true']):hover {
+  box-shadow: 0 0 0 1px var(--ai-primary) inset;
+}
