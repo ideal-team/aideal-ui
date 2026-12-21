@@ -53,3 +53,18 @@ test('drawer respects mask and unmount policy', () => {
   );
   expect(screen.queryByText('data')).toBeNull();
 });
+test('only the targeted layer owns a cancel request', () => {
+  const outer = vi.fn(),
+    inner = vi.fn();
+  render(
+    <Drawer open title="订单" onClose={outer}>
+      <Modal open title="确认" onCancel={inner}>
+        退款
+      </Modal>
+    </Drawer>,
+  );
+  const dlg = screen.getByRole('dialog', { name: '确认' });
+  fireEvent(dlg, new Event('cancel', { cancelable: true }));
+  expect(inner).toHaveBeenCalledOnce();
+  expect(outer).not.toHaveBeenCalled();
+});
