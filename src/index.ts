@@ -83,3 +83,5 @@ export { Calendar } from './extras/Calendar';
 export type { CalendarProps } from './extras/Calendar';
 export { ColorPicker } from './extras/ColorPicker';
 export type { ColorPickerProps } from './extras/ColorPicker';
+export { Mentions, findMention } from './extras/Mentions';
+export type { MentionsProps, MentionOption } from './extras/Mentions';

@@ -1,0 +1,49 @@
+.ai-mentions {
+  position: relative;
+}
+.ai-mention-field {
+  display: block;
+  width: 100%;
+  min-height: 72px;
+  resize: vertical;
+  font: inherit;
+  box-sizing: border-box;
+  background: var(--ai-surface);
+  color: var(--ai-text);
+  padding: 8px 12px;
+  border: 1px solid var(--ai-border);
+  border-radius: var(--ai-radius);
+}
+.ai-mention-field:focus-visible {
+  outline: 2px solid var(--ai-primary);
+  outline-offset: 1px;
+}
+.ai-mention-options {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: 0;
+  width: 100%;
+  list-style: none;
+  max-height: 12rem;
+  overflow: auto;
+  background: var(--ai-surface);
+  color: var(--ai-text);
+  border: 1px solid var(--ai-border);
+  padding: 4px;
+  box-sizing: border-box;
+  margin-block: 4px;
+  z-index: 2;
+  border-radius: var(--ai-radius);
+}
+.ai-mention-options li {
+  padding: 6px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.ai-mention-options li:hover {
+  text-decoration: underline;
+}
+.ai-mention-options [aria-selected='true'] {
+  background: var(--ai-primary);
+  color: var(--ai-on-primary);
+}
