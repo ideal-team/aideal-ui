@@ -84,3 +84,15 @@ describe('Switch', () => {
     expect(change).toHaveBeenCalledTimes(1);
   });
 });
+
+test('the inner label follows the input id without replacing the focused switch', async () => {
+  const user = userEvent.setup();
+  const page = render(<Switch id="news" aria-label="订阅" />);
+  const input = screen.getByRole('switch');
+  await user.tab();
+  page.rerender(<Switch id="news">订阅</Switch>);
+  expect(screen.getByLabelText('订阅')).toBe(input);
+  expect(input).toHaveFocus();
+  await user.click(screen.getByText('订阅'));
+  expect(input).toBeChecked();
+});

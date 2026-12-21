@@ -80,6 +80,23 @@ try {
   assert.ok(await btn('保存订单').isDisabled());
   await page.getByText('订单已保存', { exact: true }).waitFor();
   await page.setViewportSize({ width: 390, height: 800 });
+  const example = page.getByRole('region', { name: '示例代码' });
+  await btn('复制代码').focus();
+  await page.keyboard.press('Tab');
+  assert(
+    await example.evaluate(
+      (el) => document.activeElement === el && el.scrollWidth > el.clientWidth,
+    ),
+  );
+  await page.keyboard.press('ArrowRight');
+  await page.waitForFunction(() => document.querySelector('.lib-code pre').scrollLeft > 0);
+  await page.goto(url + '#/read/04');
+  await page.waitForFunction(
+    () =>
+      document.activeElement?.matches('.lib-article > h1') && document.title.startsWith('04 ·'),
+  );
+  assert.equal(await page.getByRole('main').count(), 1);
+  assert((await page.getByRole('group', { name: '可横向滚动的代码' }).count()) > 0);
   for (const item of api) {
     await page.goto(url + '#/api/' + item.name);
     await page

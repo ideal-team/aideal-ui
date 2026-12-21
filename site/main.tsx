@@ -86,7 +86,9 @@ function Code({ text }: { text: string }) {
       >
         {copied ? '已复制' : '复制代码'}
       </button>
-      <pre ref={pre}>{text}</pre>
+      <pre ref={pre} tabIndex={0} role="region" aria-label="示例代码">
+        {text}
+      </pre>
     </div>
   );
 }
@@ -246,6 +248,32 @@ function Docs({ view, id }: { view: string; id: string }) {
         },
       ];
   const aside = useRef<HTMLElement>(null);
+  const prose = useRef<HTMLDivElement>(null);
+  React.useLayoutEffect(() => {
+    const root = prose.current;
+    if (!root) return;
+    const blocks = root.querySelectorAll<HTMLElement>('pre, .lib-table-scroll');
+    const refresh = () => {
+      for (const block of blocks) {
+        if (block.scrollWidth > block.clientWidth) {
+          block.tabIndex = 0;
+          block.setAttribute('role', 'group');
+          block.setAttribute(
+            'aria-label',
+            block.tagName === 'PRE' ? '可横向滚动的代码' : '可横向滚动的表格',
+          );
+        } else {
+          block.removeAttribute('tabindex');
+          block.removeAttribute('role');
+          block.removeAttribute('aria-label');
+        }
+      }
+    };
+    refresh();
+    const observer = new ResizeObserver(refresh);
+    blocks.forEach((block) => observer.observe(block));
+    return () => observer.disconnect();
+  }, [chapter]);
   useEffect(() => {
     const a = aside.current?.querySelector<HTMLElement>('[aria-current]');
     if (a && aside.current) aside.current.scrollTop = a.offsetTop - 160;
@@ -345,7 +373,11 @@ function Docs({ view, id }: { view: string; id: string }) {
             <div className="lib-eyebrow">AIDEAL UI / 开发专栏</div>
             <h1>{chapter.title}</h1>
             <Live file={chapter.file} />
-            <div className="lib-prose" dangerouslySetInnerHTML={{ __html: chapter.html }} />
+            <div
+              ref={prose}
+              className="lib-prose"
+              dangerouslySetInnerHTML={{ __html: chapter.html }}
+            />
             <div className="lib-page-links">
               {index > 0 && <a href={href(chapters[index - 1].file)}>← 上一篇</a>}
               {index + 1 < chapters.length && (
@@ -365,6 +397,17 @@ function Website() {
     [find, search] = useState(false),
     [night, dark] = useState(false);
   const [, view, id] = path.split('/');
+  const previous = useRef(path);
+  useEffect(() => {
+    const target = document.querySelector<HTMLElement>('main h1');
+    document.title =
+      view && target ? target.textContent + ' · AiDeal UI' : 'AiDeal UI · React 组件库';
+    if (previous.current !== path && target) {
+      target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+    }
+    previous.current = path;
+  }, [path, view]);
   useEffect(() => {
     function change() {
       go(location.hash);
@@ -419,8 +462,27 @@ function Website() {
               <span>搜索</span>
               <kbd>⌘ K</kbd>
             </button>
-            <button aria-label="切换明暗主题" onClick={() => dark(!night)}>
-              {night ? '☀' : '☾'}
+            <button aria-label="切换明暗主题" aria-pressed={night} onClick={() => dark(!night)}>
+              <svg
+                width="20"
+                height="20"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.9"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                {night ? (
+                  <>
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+                  </>
+                ) : (
+                  <path fill="currentColor" d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z" />
+                )}
+              </svg>
             </button>
             <a href={github}>GitHub ↗</a>
           </div>

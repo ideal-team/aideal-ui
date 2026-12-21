@@ -18,7 +18,7 @@ export default function Compare() {
       onResize={setPercent} onResizeEnd={n => console.log('请求保存偏好', n)}
       style={{height: 180, maxWidth: 720}}>
       <article>订单 001，收货时核对包装</article>
-      <aside>凭证 001</aside>
+      <div>凭证 001</div>
     </Splitter>
     <button onClick={() => setPercent(50)}>恢复均分</button>
   </>;

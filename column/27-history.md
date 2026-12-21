@@ -31,7 +31,7 @@ export default function History() {
   return <List id="history" aria-label="订单历史" dataSource={orders}
     rowKey={order => order.id} pagination={{ defaultPageSize: 1 }}
     renderItem={(order, index) => <>
-      <h3>第 {index + 1} 笔 · {order.id}</h3>
+      <h2>第 {index + 1} 笔 · {order.id}</h2>
       <Timeline items={order.events} aria-label={'订单 ' + order.id + ' 的事件'}
         pending={order.id === 'A' ? '等待发货' : '等待支付'} reverse />
     </>} />;

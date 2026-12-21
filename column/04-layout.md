@@ -11,7 +11,7 @@ export default function Order() {
   return <Container width={960}>
     <Layout>
       <Layout.Header>核对收货信息</Layout.Header>
-      <Layout.Content>
+      <Layout.Content as="div">
         <Row gutter={[8,16]}>
           <Col span={24} md={16}>收货地址</Col>
           <Col span={24} md={8}>总计 260 元</Col>
@@ -37,6 +37,6 @@ export default function Order() {
 
 ## 检验语义和顺序
 
-参考 [Layout](https://ant.design/components/layout/) 和 [Divider](https://ant.design/components/divider/)，Content 映射到 main，页面只应有一个可见主区。纵向分隔使用逻辑边框，独立 Divider 暴露 separator 和方向。跑 pnpm test tests/layout.test.tsx 可以捕获 0 丢失、空节点分隔和跨度继承。再用浏览器把视口从 767 调到 768，确认 DOM 顺序没变，键盘仍按书写顺序访问按钮。jsdom 不做真实排版，不能根据快照推断换行效果。
+参考 [Layout](https://ant.design/components/layout/) 和 [Divider](https://ant.design/components/divider/)，Content 默认映射到 main，页面只应有一个可见主区。当前官网在第 73 篇增加了 as 属性，嵌入已有主区时使用 div。检出本章最初的提交时请省略 as，单独渲染这个页面。纵向分隔使用逻辑边框，独立 Divider 暴露 separator 和方向。跑 pnpm test tests/layout.test.tsx 可以捕获 0 丢失、空节点分隔和跨度继承。再用浏览器把视口从 767 调到 768，确认 DOM 顺序没变，键盘仍按书写顺序访问按钮。jsdom 不做真实排版，不能根据快照推断换行效果。
 
 接下来在 Flex 中加入一个需要服务端审批的选项。此时布局已经确定，交互后谁能改变勾选状态才是新的问题。

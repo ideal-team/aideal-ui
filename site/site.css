@@ -275,6 +275,7 @@
 }
 .lib-p-row input {
   accent-color: var(--ink);
+  min-height: 28px;
   width: 47%;
   margin-left: auto;
 }
@@ -391,6 +392,7 @@
   gap: 5%;
 }
 .lib-nav {
+  background: var(--ai-surface);
   box-sizing: border-box;
   padding: 28px 20px 40px 0;
   border-right: 1px solid var(--rule);
@@ -477,6 +479,11 @@
   max-width: 100%;
   overflow: auto;
 }
+.lib-code pre:focus-visible,
+.lib-prose :is(pre, table, [tabindex]):focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
 .lib-code {
   position: relative;
 }
@@ -490,7 +497,7 @@
   font-size: 13px;
 }
 .lib-over,
-.lib-prose table {
+.lib-table-scroll {
   display: block;
   overflow: auto;
 }
