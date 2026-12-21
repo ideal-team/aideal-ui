@@ -64,3 +64,5 @@ export * from './ai/Bubble';
 export * from './ai/Sender';
 export * from './ai/Suggestion';
 export * from './ai/Conversations';
+export * from './ai/StreamingText';
+export * from './ai/sse';
