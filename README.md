@@ -71,3 +71,4 @@ pnpm pack
 55. [ColorPicker 如何让用户输入半个色号，同时保证原生表单只有一个值](column/55-color.md)
 56. [Mentions 的替换范围，从 @ 符号到光标，右侧文字怎么办](column/56-mentions.md)
 57. [Image 的备用图也坏了怎么办？让 Carousel 给用户留出阅读时间](column/57-media.md)
+58. [Splitter 拖动了 40 像素，为什么两栏没有变成 70 比 30](column/58-splitter.md)

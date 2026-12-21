@@ -89,3 +89,5 @@ export { Carousel } from './extras/Carousel';
 export type { CarouselProps, CarouselRef } from './extras/Carousel';
 export { Image } from './extras/Image';
 export type { ImageProps } from './extras/Image';
+export { Splitter } from './extras/Splitter';
+export type { SplitterProps } from './extras/Splitter';
