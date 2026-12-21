@@ -28,3 +28,7 @@ export type { VirtualListProps, VirtualListHandle } from './data/VirtualList';
 export { rowOffsets } from './data/rowOffsets';
 export { Tree } from './data/Tree';
 export type { TreeKey, TreeNode, TreeProps } from './data/Tree';
+export { Card } from './data/Card';
+export type { CardProps } from './data/Card';
+export { Descriptions } from './data/Descriptions';
+export type { DescriptionsProps, DescriptionItem } from './data/Descriptions';

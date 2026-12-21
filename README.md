@@ -39,3 +39,4 @@ pnpm pack
 23. [VirtualList 从一万条订单日志推导渲染窗口](column/23-virtual-list.md)
 24. [虚拟列表里的长文本，怎样测量高度并保住阅读位置？](column/24-measured-list.md)
 25. [Tree 组件的两条遍历路径，键盘只走可见节点，勾选还要进入折叠分支](column/25-tree.md)
+26. [Card 和 Descriptions，给订单详情设计一套不会丢掉零值的布局](column/26-detail.md)
