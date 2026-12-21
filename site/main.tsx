@@ -192,7 +192,9 @@ function Home() {
         <div className="lib-eyebrow">PLAYGROUND</div>
         <h2>订单工作台</h2>
         <p>切换场景，体验不同组件的协作方式。数据仅保留在本次预览中。</p>
-        <Showcase />
+        <ConfigProvider mode="light">
+          <Showcase />
+        </ConfigProvider>
       </section>
       <div className="lib-wrap lib-learn">
         <div className="lib-eyebrow">UNDER THE HOOD</div>
