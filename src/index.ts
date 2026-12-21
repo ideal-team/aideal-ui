@@ -95,3 +95,4 @@ export { QRCode } from './extras/QRCode';
 export type { QRCodeProps } from './extras/QRCode';
 export { Watermark } from './extras/Watermark';
 export type { WatermarkProps } from './extras/Watermark';
+export * from './controls/FormList';

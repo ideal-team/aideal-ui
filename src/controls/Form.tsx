@@ -1,3 +1,4 @@
+import { FormList } from './FormList';
 import * as React from 'react';
 import { cx } from '../cx';
 import { useConfig } from '../theme';
@@ -172,4 +173,4 @@ export function FormItem<T extends object, K extends Extract<keyof T, string>>({
     </div>
   );
 }
-export const Form = Object.assign(FormRoot, { Item: FormItem, useForm });
+export const Form = Object.assign(FormRoot, { Item: FormItem, List: FormList, useForm });
