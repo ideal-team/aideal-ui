@@ -18,3 +18,4 @@ pnpm pack
 2. [同一页面两套主题，ConfigProvider 怎样继承颜色与交互配置](column/02-theme.md)
 3. [Button 的两个时钟，怎样延迟动画又防止重复提交](column/03-button.md)
 4. [从两个按钮扩展到响应式结算页，间距到底归谁管](column/04-layout.md)
+5. [谁说了算？给交互组件设计一份可验证的状态契约](column/05-controllable-state.md)
