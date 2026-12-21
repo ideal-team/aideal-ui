@@ -1,0 +1,17 @@
+.ai-slider {
+  accent-color: var(--ai-primary);
+  inline-size: min(18rem, 100%);
+  block-size: 1.75rem;
+  cursor: pointer;
+  vertical-align: middle;
+}
+.ai-slider[aria-orientation='vertical'] {
+  inline-size: 12rem;
+}
+.ai-slider:disabled {
+  cursor: not-allowed;
+}
+.ai-slider:focus-visible {
+  outline: 2px solid var(--ai-primary);
+  outline-offset: 3px;
+}
