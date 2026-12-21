@@ -32,11 +32,12 @@
     "typecheck": "tsc --noEmit -p tsconfig.check.json",
     "test": "vitest run",
     "build": "father build && node scripts/finish.mjs && node scripts/catalog.mjs",
-    "check": "pnpm typecheck && pnpm test && pnpm build && node scripts/smoke.mjs && pnpm demos && pnpm mcp:test",
+    "check": "pnpm typecheck && pnpm test && pnpm build && node scripts/smoke.mjs && pnpm demos && pnpm mcp:test && pnpm eval:api",
     "prepack": "pnpm build",
     "demos": "node scripts/demos.mjs",
     "mcp": "node scripts/mcp.mjs",
-    "mcp:test": "node scripts/check-mcp.mjs"
+    "mcp:test": "node scripts/check-mcp.mjs",
+    "eval:api": "node scripts/eval.mjs"
   },
   "peerDependencies": {
     "react": "^18.3.1",
