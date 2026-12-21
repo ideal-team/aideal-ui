@@ -1,0 +1,92 @@
+.ai-text-field {
+  display: inline-flex;
+  gap: 0.5em;
+  align-items: center;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: 0.375em 0.625em;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ai-text);
+  background: var(--ai-surface);
+  border: 1px solid var(--ai-border);
+  border-radius: var(--ai-radius);
+}
+.ai-text-field[data-size='small'] {
+  font-size: 0.875rem;
+  padding: 0.25em 0.5em;
+}
+.ai-text-field[data-size='large'] {
+  font-size: 1.125rem;
+  padding: 0.5em 0.75em;
+}
+.ai-text-field[data-variant='filled'] {
+  background: color-mix(in srgb, var(--ai-text) 6%, var(--ai-surface));
+  border-color: transparent;
+}
+.ai-text-field[data-variant='borderless'] {
+  background: transparent;
+  border-color: transparent;
+}
+.ai-text-field[data-variant='underlined'] {
+  border-color: transparent;
+  border-block-end-color: var(--ai-border);
+  border-radius: 0;
+}
+.ai-text-field[data-disabled] {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+.ai-text-field:focus-within {
+  outline: 2px solid var(--ai-primary);
+  outline-offset: 1px;
+}
+.ai-text-field[data-status='error'],
+.ai-text-field:has(> [aria-invalid='true']) {
+  border-color: var(--ai-danger);
+}
+.ai-text-field[data-status='warning'] {
+  border-color: #ad670d;
+}
+.ai-text-field > :is(input, textarea) {
+  flex: 1 1 auto;
+  font: inherit;
+  color: inherit;
+  line-height: 1.5;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  outline: none;
+  min-inline-size: 0;
+  inline-size: 100%;
+  box-sizing: border-box;
+}
+.ai-text-field > textarea {
+  resize: vertical;
+}
+.ai-text-field > input::-webkit-search-cancel-button {
+  appearance: none;
+}
+.ai-text-field > :is(input, textarea):disabled {
+  cursor: not-allowed;
+}
+.ai-text-field > :is(input, textarea)::placeholder {
+  color: var(--ai-muted);
+}
+.ai-text-clear {
+  background: none;
+  color: var(--ai-muted);
+  border: 0;
+  cursor: pointer;
+  min-inline-size: 1.5rem;
+  min-block-size: 1.5rem;
+  font: inherit;
+}
+.ai-text-count {
+  font-size: 0.8em;
+  color: var(--ai-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}

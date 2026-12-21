@@ -7,3 +7,4 @@ export type { ChoiceOption, ChoiceValue, ChoiceGroupProps } from './controls/cho
 export * from './controls/Checkbox';
 export * from './controls/Radio';
 export * from './controls/Switch';
+export * from './controls/Input';
