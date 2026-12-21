@@ -162,7 +162,9 @@ const InputControl = React.forwardRef<HTMLInputElement, InputProps>(function Inp
   return wrap(<input {...attrs} size={htmlSize} />);
 });
 
-export const TextArea = React.forwardRef<HTMLTextAreaElement, TextAreaProps>(function TextArea(
+export const TextArea: React.ForwardRefExoticComponent<
+  TextAreaProps & React.RefAttributes<HTMLTextAreaElement>
+> = React.forwardRef<HTMLTextAreaElement, TextAreaProps>(function TextArea(
   { autoSize, ...props },
   forwarded,
 ) {
@@ -204,4 +206,6 @@ export const TextArea = React.forwardRef<HTMLTextAreaElement, TextAreaProps>(fun
   }, [ref, enabled, min, max, text, props.size, props.placeholder]);
   return wrap(<textarea {...attrs} />);
 });
-export const Input = Object.assign(InputControl, { TextArea });
+export const Input: React.ForwardRefExoticComponent<
+  InputProps & React.RefAttributes<HTMLInputElement>
+> & { TextArea: typeof TextArea } = Object.assign(InputControl, { TextArea });

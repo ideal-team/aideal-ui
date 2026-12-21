@@ -79,3 +79,4 @@ pnpm pack
 63. [用五个反例检验 AI 编程助手拿到的组件说明](column/63-skill.md)
 64. [一份专栏如何长出两个入口，dumi 开发实验室和离线组件官网](column/64-site.md)
 65. [一次 Escape 关掉两层弹窗，浏览器怎样补上单测的盲区](column/65-browser.md)
+66. [官网能下单，为什么业务项目还编译不过？把压缩包装进一个干净的 React 项目](column/66-consumer.md)
