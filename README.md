@@ -68,3 +68,4 @@ pnpm pack
 52. [Cascader 切换上级之后，为什么要丢掉仍然合法的门店编号](column/52-advanced-cascader.md)
 53. [DatePicker、TimePicker 和 RangePicker，为什么“6 月 1 日”不应该变成一个时间戳](column/53-dates.md)
 54. [键盘翻到下个月，需要发请求吗？给 Calendar 分开焦点、选中与月份](column/54-calendar.md)
+55. [ColorPicker 如何让用户输入半个色号，同时保证原生表单只有一个值](column/55-color.md)
