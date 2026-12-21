@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": { "aideal-ui": ["dist/esm/index.d.ts"], "aideal-ui/*": ["dist/esm/*"] }
+  },
+  "include": ["site/**/*.tsx", "docs/**/*.tsx"]
+}

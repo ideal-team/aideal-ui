@@ -28,7 +28,7 @@
   ],
   "scripts": {
     "dev": "dumi dev",
-    "docs:build": "dumi build",
+    "docs:build": "pnpm build && pnpm demos && node scripts/site.mjs && tsc -p tsconfig.site.json",
     "typecheck": "tsc --noEmit -p tsconfig.check.json",
     "test": "vitest run",
     "build": "father build && node scripts/finish.mjs && node scripts/catalog.mjs",
@@ -37,7 +37,8 @@
     "demos": "node scripts/demos.mjs",
     "mcp": "node scripts/mcp.mjs",
     "mcp:test": "node scripts/check-mcp.mjs",
-    "eval:api": "node scripts/eval.mjs"
+    "eval:api": "node scripts/eval.mjs",
+    "lab:build": "dumi build"
   },
   "peerDependencies": {
     "react": "^18.3.1",
@@ -55,6 +56,7 @@
     "dumi": "2.4.21",
     "father": "4.5.6",
     "jsdom": "26.1.0",
+    "markdown-it": "14.1.1",
     "playwright-core": "1.56.1",
     "prettier": "3.6.2",
     "react": "18.3.1",
