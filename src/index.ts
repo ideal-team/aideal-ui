@@ -10,3 +10,4 @@ export * from './controls/Switch';
 export * from './controls/Input';
 export * from './controls/formStore';
 export * from './controls/Form';
+export * from './controls/InputNumber';
