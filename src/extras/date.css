@@ -1,0 +1,34 @@
+.ai-picker {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  padding: 6px 10px;
+  font: inherit;
+  border: 1px solid var(--ai-border);
+  border-radius: var(--ai-radius);
+  background: var(--ai-surface);
+  color: var(--ai-text);
+}
+.ai-picker:focus-visible {
+  outline: 2px solid var(--ai-primary);
+  outline-offset: 2px;
+}
+.ai-picker:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+.ai-date-range {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  min-inline-size: 0;
+  border: 0;
+  margin: 0;
+  color: var(--ai-text);
+}
+.ai-date-range legend {
+  padding: 0;
+  margin-block-end: 6px;
+}
