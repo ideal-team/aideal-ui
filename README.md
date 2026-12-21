@@ -55,3 +55,4 @@ pnpm pack
 39. [一串相同的“关闭”，让图标和标签说清自己会移除什么](column/39-text.md)
 40. [XScroll 实战，滚动到底触发了三次请求怎么办](column/40-scroll.md)
 41. [点在弹层里面却被关掉，沿着两棵树排查 Portal](column/41-portal.md)
+42. [先淡出还是先销毁？把动画中断和渲染故障圈在一张卡片内](column/42-boundary.md)

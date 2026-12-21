@@ -59,3 +59,4 @@ export * from './surface/feedback';
 export * from './surface/text';
 export * from './surface/scroll';
 export * from './surface/portal';
+export * from './surface/boundary';
