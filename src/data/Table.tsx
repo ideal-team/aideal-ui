@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { CSSProperties, ReactNode, Ref } from 'react';
+import { TableFilter, useTableFilters } from './tableFilter';
 import { useConfig } from '../theme';
 import { useRowSelection, type TableRowSelection } from './useRowSelection';
 import { cx } from '../cx';
@@ -8,11 +9,26 @@ import type { PaginationProps } from './Pagination';
 
 export type TableKey = string | number;
 export type TableSort = { columnKey: string; order: 'ascend' | 'descend' };
+export type TableFilterValue = TableKey | boolean;
+export interface TableFilterOption {
+  text: ReactNode;
+  value: TableFilterValue;
+  disabled?: boolean;
+}
+export type TableFilters = Record<string, TableFilterValue[] | null>;
 export type TableColumn<T> = {
   key: string;
   title: ReactNode;
   align?: 'start' | 'center' | 'end';
   width?: CSSProperties['width'];
+  filters?: readonly TableFilterOption[];
+  /** Multiple by default. Set false for a single radio choice. */
+  filterMultiple?: boolean;
+  /** A null value means a controlled column with no active filter. */
+  filteredValue?: readonly TableFilterValue[] | null;
+  defaultFilteredValue?: readonly TableFilterValue[] | null;
+  /** Omit for remote filtering. Within a column, matching any selected value is enough. */
+  onFilter?: (value: TableFilterValue, record: T) => boolean;
   /** true requests external sorting, a comparator enables local sorting. */
   sorter?: true | ((a: T, b: T) => number);
 } & (
@@ -22,6 +38,9 @@ export type TableColumn<T> = {
 
 export interface TableProps<T extends object> {
   caption: string;
+  /** filters supplies { text, value } options. filterMultiple defaults to true.
+   * Use onFilter for local matching and filteredValue or defaultFilteredValue to set choices.
+   */
   columns: readonly TableColumn<T>[];
   dataSource: readonly T[];
   rowKey:
@@ -33,6 +52,8 @@ export interface TableProps<T extends object> {
   sort?: TableSort | null;
   defaultSort?: TableSort;
   onSortChange?: (sort: TableSort | null) => void;
+  /** Proposed column values, with null for cleared columns. */
+  onFilterChange?: (filters: TableFilters, columnKey: string) => void;
   /** Applies to complete local data only. For server paging, mount Pagination separately. */
   pagination?: false | Omit<PaginationProps, 'total'>;
   emptyText?: ReactNode;
@@ -76,6 +97,7 @@ export function Table<T extends object>({
   sort,
   defaultSort,
   onSortChange,
+  onFilterChange,
   emptyText,
   loading,
   loadingText,
@@ -87,21 +109,27 @@ export function Table<T extends object>({
   const [innerSort, setSort] = useState<TableSort | null>(defaultSort ?? null);
   const active = sort === undefined ? innerSort : sort;
   const pager = pagination || undefined;
-  const [localPage, setPage] = useState(pager?.defaultCurrent ?? 1);
+  const { values, predicates, signature, commit } = useTableFilters(columns, onFilterChange);
+  const [localPage, setPage] = useState({ page: pager?.defaultCurrent ?? 1, signature });
+  // Only an accepted change to the effective filters resets an uncontrolled page.
+  if (localPage.signature !== signature) setPage({ page: 1, signature });
   const [localSize, setSize] = useState(pager?.defaultPageSize ?? 10);
   const size = pager?.pageSize ?? localSize;
-  const range = pageRange(dataSource.length, pager?.current ?? localPage, size);
   const sorter = columns.find((c) => c.key === active?.columnKey)?.sorter;
   const order = active?.order;
   const rows = useMemo(() => {
     // Decorate first. Sorting the new array never mutates the caller's order.
-    const copy = toRows(dataSource, rowKey);
+    const all = toRows(dataSource, rowKey);
+    const copy = predicates.length
+      ? all.filter(({ record }) => predicates.every((match) => match(record)))
+      : all;
     if (typeof sorter === 'function') {
       const sign = order === 'descend' ? -1 : 1;
       copy.sort((a, b) => sign * sorter(a.record, b.record));
     }
     return copy;
-  }, [dataSource, rowKey, sorter, order]);
+  }, [dataSource, rowKey, sorter, order, predicates]);
+  const range = pageRange(rows.length, pager?.current ?? localPage.page, size);
 
   const visible = pager ? rows.slice(range.start, range.end) : rows;
   const selection = useRowSelection(rowSelection, rows, visible, disabled, en);
@@ -110,7 +138,7 @@ export function Table<T extends object>({
     throw new Error('Table requires at least one column and unique column keys');
 
   function changePage(next: number, pageSize: number) {
-    if (pager?.current === undefined) setPage(next);
+    if (pager?.current === undefined) setPage({ page: next, signature });
     if (pager?.pageSize === undefined) setSize(pageSize);
     pager?.onChange?.(next, pageSize);
   }
@@ -126,7 +154,11 @@ export function Table<T extends object>({
   }
 
   return (
-    <div className={cx('ai-table', className)} style={style}>
+    <div
+      className={cx('ai-table', className)}
+      style={style}
+      data-filters={columns.some((c) => c.filters?.length) || undefined}
+    >
       {loading && <div role="status">{loadingText ?? (en ? 'Loading' : '加载中')}</div>}
       <div className="ai-table-scroll" role="region" aria-label={caption} tabIndex={0}>
         <table ref={tableRef} aria-busy={!!loading}>
@@ -157,6 +189,17 @@ export function Table<T extends object>({
                       </button>
                     ) : (
                       c.title
+                    )}
+                    {!!c.filters?.length && (
+                      <TableFilter
+                        name={typeof c.title === 'string' ? c.title : c.key}
+                        options={c.filters}
+                        multiple={c.filterMultiple !== false}
+                        disabled={disabled}
+                        en={en}
+                        selected={values.get(c.key)!}
+                        apply={(next) => commit(c, next)}
+                      />
                     )}
                   </th>
                 );
