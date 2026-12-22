@@ -3,6 +3,18 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const catalog = JSON.parse(fs.readFileSync('dist/components.json', 'utf8'));
 const cases = [
+  [
+    '多选标签',
+    'Select',
+    'aria-label="门店" options={[]} mode="multiple" value={[0]} onChange={keys=>keys.map(String)}',
+    'aria-label="门店" options={[]} mode="multiple" value={0}',
+  ],
+  [
+    '树形多选',
+    'TreeSelect',
+    'aria-label="区域" treeData={[]} multiple defaultValue={[0]} onChange={keys=>keys.map(String)}',
+    'aria-label="区域" treeData={[]} multiple value={null}',
+  ],
   ['提交表单', 'Button', 'htmlType="submit"', 'htmlType="primary"'],
   [
     '二维码',

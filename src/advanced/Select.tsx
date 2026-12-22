@@ -11,46 +11,87 @@ export interface SelectOption {
   label: string;
   disabled?: boolean;
 }
+
 interface Shared {
   'aria-label': string;
-  value?: TreeKey | null;
-  defaultValue?: TreeKey | null;
-  onChange?: (value: TreeKey | null) => void;
+  'aria-describedby'?: string;
+  'aria-invalid'?: boolean;
+  id?: string;
+  /** One entry per selected key in FormData. Omit to opt out of native submission. */
+  name?: string;
+  /** ID of the form owner if this control is rendered outside the form. */
+  form?: string;
+  /** Defaults to true for multiple selection. */
   showSearch?: boolean;
+  /** Clear all removable keys. Disabled tags are retained. */
   allowClear?: boolean;
   disabled?: boolean;
   placeholder?: string;
   onSearch?: (text: string) => void;
+  onClear?: () => void;
 }
-export interface SelectProps extends Shared {
-  options: readonly SelectOption[];
+interface Single {
+  value?: TreeKey | null;
+  defaultValue?: TreeKey | null;
+  onChange?: (value: TreeKey | null) => void;
 }
-export interface TreeSelectProps extends Shared {
+interface Many {
+  /** Ordered keys, independent of the current search results. */
+  value?: readonly TreeKey[];
+  defaultValue?: readonly TreeKey[];
+  /** A new array in selection order. An empty selection is []. */
+  onChange?: (value: TreeKey[]) => void;
+}
+interface TreeSource {
   treeData: readonly TreeNode[];
   listHeight?: number;
   defaultExpandAll?: boolean;
 }
+type Selection = (Single & { multiple?: false }) | (Many & { multiple: true });
+export type SelectProps = Shared & { options: readonly SelectOption[] } & (
+    | (Single & { mode?: undefined })
+    | (Many & { mode: 'multiple' })
+  );
+export type TreeSelectProps = Shared & TreeSource & Selection;
 
-function Picker({
-  options,
-  value,
-  defaultValue = null,
-  onChange,
-  allowClear,
-  showSearch,
-  disabled,
-  placeholder,
-  onSearch,
-  'aria-label': label,
-  branch,
-}: SelectProps & { branch?: TreeSelectProps }) {
+const keyOf = (key: TreeKey) => typeof key + ':' + key;
+const one = (key?: TreeKey | null) => (key == null ? [] : [key]);
+
+function Picker(
+  props: Shared &
+    Selection & {
+      options: readonly SelectOption[];
+      branch?: TreeSource;
+    },
+) {
+  const {
+    options,
+    multiple = false,
+    allowClear,
+    showSearch = multiple,
+    disabled,
+    placeholder,
+    onSearch,
+    onClear,
+    name,
+    form,
+    'aria-label': label,
+    branch,
+  } = props;
   const config = useConfig(),
     locked = disabled ?? config.disabled,
     zh = config.locale === 'zh-CN';
-  const [current, choose, reset] = useControllableState<TreeKey | null>({
-    value,
-    defaultValue,
-    onChange: (v) => onChange?.(v),
+  const [current, choose, reset] = useControllableState<readonly TreeKey[]>({
+    value: props.multiple
+      ? props.value
+      : props.value === undefined
+        ? undefined
+        : one(props.value),
+    defaultValue: props.multiple ? (props.defaultValue ?? []) : one(props.defaultValue),
+    onChange: (keys) => {
+      if (props.multiple) props.onChange?.([...keys]);
+      else props.onChange?.(keys[0] ?? null);
+    },
   });
   const button = React.useRef<HTMLButtonElement>(null),
     panel = React.useRef<HTMLDivElement>(null);
@@ -60,11 +101,15 @@ function Picker({
   const id = React.useId();
   const box = React.useRef<HTMLInputElement>(null);
   const visible = open && !locked;
-  const selected = options.find((o) => o.value === current);
-  const matches = options.filter((o) =>
-    o.label.toLowerCase().includes(query.trim().toLowerCase()),
-  );
-  const hierarchical = !!branch && !query.trim();
+  const byKey = React.useMemo(() => new Map(options.map((o) => [o.value, o])), [options]);
+  const selected = new Set(current);
+  const keys = Array.from(selected);
+  const fixed = (key: TreeKey) => multiple && !!byKey.get(key)?.disabled;
+  const removable = keys.filter((key) => !fixed(key));
+  const title = byKey.get(keys[0])?.label;
+  const term = query.trim().toLowerCase();
+  const matches = term ? options.filter((o) => o.label.toLowerCase().includes(term)) : options;
+  const hierarchical = !!branch && !term;
   const active = matches.findIndex((o) => o.value === point && !o.disabled);
   const actId = active >= 0 ? id + '-' + active : undefined;
   const close = React.useCallback(() => {
@@ -94,37 +139,70 @@ function Picker({
     if (actId && visible && !hierarchical)
       document.getElementById(actId)?.scrollIntoView?.({ block: 'nearest' });
   }, [actId, visible, hierarchical]);
-  function submit(v: TreeKey | null) {
-    if (locked) return;
-    choose(v);
+
+  function finish() {
     close();
     button.current?.focus();
+  }
+  function remove(key: TreeKey) {
+    if (locked || fixed(key) || !selected.has(key)) return;
+    choose(keys.filter((k) => k !== key));
+  }
+  function pick(key: TreeKey) {
+    if (locked || byKey.get(key)?.disabled) return;
+    if (!multiple) {
+      if (!selected.has(key)) choose([key]);
+      finish();
+      return;
+    }
+    if (selected.has(key)) remove(key);
+    else choose([...keys, key]);
+    setQuery('');
+    setPoint(key);
+  }
+  function clear() {
+    if (locked || !removable.length) return;
+    choose(keys.filter(fixed));
+    onClear?.();
+    finish();
   }
   function move(e: React.KeyboardEvent) {
     if (e.defaultPrevented || e.nativeEvent.isComposing || e.keyCode === 229 || locked) return;
     if (e.key === 'Escape' && visible) {
       e.preventDefault();
-      close();
-      button.current?.focus();
+      finish();
       return;
     }
-    if (!visible) return;
+    // Native clear and tag buttons own their Enter and Space keys.
+    const trigger = e.target === button.current;
+    if (!trigger && !panel.current?.contains(e.target as Node)) return;
+    if (multiple && e.key === 'Backspace' && !query && removable.length) {
+      e.preventDefault();
+      if (!e.repeat) remove(removable[removable.length - 1]);
+      return;
+    }
+    if (!visible || trigger) return;
     if (hierarchical) {
-      if (e.key === 'ArrowDown' && e.target === box.current) {
-        e.preventDefault();
-        panel.current?.querySelector<HTMLElement>('[role=tree]')?.focus();
+      if (e.target === box.current) {
+        if (e.key === 'Enter') e.preventDefault();
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          panel.current?.querySelector<HTMLElement>('[role=tree]')?.focus();
+        }
       }
       return;
     }
-    if (e.key === 'Enter') {
+    const typing = e.target === box.current;
+    if (e.key === 'Enter' || (!typing && e.key === ' ')) {
       e.preventDefault();
-      if (active >= 0) submit(matches[active].value);
+      if (!e.repeat && active >= 0) pick(matches[active].value);
       return;
     }
-    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    const edge = !typing && (e.key === 'Home' || e.key === 'End');
+    if (!edge && e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
     e.preventDefault();
-    const direction = e.key === 'ArrowDown' ? 1 : -1;
-    let idx = active < 0 ? (direction === 1 ? -1 : 0) : active;
+    const direction = e.key === 'ArrowDown' || e.key === 'Home' ? 1 : -1;
+    let idx = edge || active < 0 ? (direction === 1 ? -1 : 0) : active;
     for (let n = 0; n < matches.length; n++) {
       idx = (idx + direction + matches.length) % matches.length;
       if (!matches[idx].disabled) {
@@ -134,10 +212,15 @@ function Picker({
     }
   }
   const listId = id + '-list';
+  const prompt = placeholder ?? (zh ? '请选择' : 'Choose');
+  const summary = zh ? '已选 ' + keys.length + ' 项' : keys.length + ' selected';
   return (
     <fieldset
       className="ai-picker"
+      data-multiple={multiple || undefined}
+      aria-label={multiple ? (zh ? label + '多选' : label + ' choices') : undefined}
       ref={ref}
+      form={form}
       disabled={locked}
       onKeyDown={move}
       onBlur={(e) => {
@@ -147,7 +230,14 @@ function Picker({
       <button
         type="button"
         ref={button}
-        aria-label={label + (selected ? ' · ' + selected.label : '')}
+        id={props.id}
+        aria-invalid={props['aria-invalid']}
+        aria-label={label + (!multiple && title ? ' · ' + title : '')}
+        aria-haspopup={hierarchical ? 'tree' : 'listbox'}
+        aria-describedby={
+          [props['aria-describedby'], multiple && id + '-summary'].filter(Boolean).join(' ') ||
+          undefined
+        }
         aria-expanded={visible}
         aria-controls={visible ? id : undefined}
         onKeyDown={(e) => {
@@ -160,13 +250,49 @@ function Picker({
           if (!locked) visible ? close() : setOpen(true);
         }}
       >
-        {selected?.label ?? placeholder ?? (zh ? '请选择' : 'Choose')} <span aria-hidden>▾</span>
+        {multiple ? (keys.length ? summary : prompt) : (title ?? prompt)}{' '}
+        <span aria-hidden>▾</span>
       </button>
-      {allowClear && current !== null && (
-        <button type="button" onClick={() => submit(null)} aria-label={zh ? '清除' : 'Clear'}>
+      {allowClear && !!removable.length && (
+        <button type="button" onClick={clear} aria-label={zh ? '清除' : 'Clear'}>
           ×
         </button>
       )}
+      {multiple && (
+        <>
+          <span className="ai-picker-summary" role="status" id={id + '-summary'}>
+            {summary}
+          </span>
+          {!!keys.length && (
+            <ul className="ai-picker-tags" aria-label={zh ? '已选' + label : 'Selected ' + label}>
+              {keys.map((key) => {
+                const text = byKey.get(key)?.label ?? String(key);
+                return (
+                  <li key={keyOf(key)} aria-disabled={fixed(key) || undefined}>
+                    {text}
+                    {!fixed(key) && (
+                      <button
+                        type="button"
+                        aria-label={(zh ? '移除 ' : 'Remove ') + text}
+                        onClick={() => {
+                          remove(key);
+                          finish();
+                        }}
+                      >
+                        ×
+                      </button>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </>
+      )}
+      {name &&
+        keys.map((key) => (
+          <input type="hidden" key={keyOf(key)} name={name} value={String(key)} form={form} />
+        ))}
       {visible && (
         <div
           className="ai-picker-panel"
@@ -201,34 +327,36 @@ function Picker({
               height={branch.listHeight ?? 200}
               treeData={branch.treeData}
               defaultExpandAll={branch.defaultExpandAll}
-              selectedKeys={current === null ? [] : [current]}
-              onSelect={(_, node) => submit(node.key)}
+              multiple={multiple}
+              selectedKeys={keys}
+              onSelect={(_, node) => pick(node.key)}
             />
           ) : (
-            <div
-              id={listId}
-              role="listbox"
-              aria-label={label}
-              tabIndex={showSearch ? -1 : 0}
-              aria-activedescendant={actId}
-            >
-              {matches.map((o, i) => (
-                <div
-                  key={typeof o.value + ':' + o.value}
-                  role="option"
-                  id={id + '-' + i}
-                  aria-selected={current === o.value}
-                  aria-disabled={o.disabled}
-                  data-active={active === i || undefined}
-                  onClick={() => {
-                    if (!o.disabled) submit(o.value);
-                  }}
-                >
-                  {o.label}
-                </div>
-              ))}
+            <>
+              <div
+                id={listId}
+                role="listbox"
+                aria-label={label}
+                aria-multiselectable={multiple || undefined}
+                tabIndex={showSearch ? -1 : 0}
+                aria-activedescendant={actId}
+              >
+                {matches.map((o, i) => (
+                  <div
+                    key={keyOf(o.value)}
+                    role="option"
+                    id={id + '-' + i}
+                    aria-selected={selected.has(o.value)}
+                    aria-disabled={o.disabled}
+                    data-active={active === i || undefined}
+                    onClick={() => pick(o.value)}
+                  >
+                    {o.label}
+                  </div>
+                ))}
+              </div>
               {!matches.length && <div role="status">{zh ? '暂无数据' : 'No results'}</div>}
-            </div>
+            </>
           )}
         </div>
       )}
@@ -236,7 +364,11 @@ function Picker({
   );
 }
 export function Select(props: SelectProps) {
-  return <Picker {...props} />;
+  return props.mode === 'multiple' ? (
+    <Picker key="many" {...props} multiple />
+  ) : (
+    <Picker {...props} />
+  );
 }
 export function TreeSelect(props: TreeSelectProps) {
   const options = React.useMemo(
@@ -252,5 +384,12 @@ export function TreeSelect(props: TreeSelectProps) {
       }),
     [props.treeData],
   );
-  return <Picker {...props} options={options} branch={props} />;
+  return (
+    <Picker
+      key={props.multiple ? 'many' : 'single'}
+      {...props}
+      options={options}
+      branch={props}
+    />
+  );
 }

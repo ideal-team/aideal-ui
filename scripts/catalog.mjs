@@ -27,8 +27,12 @@ const extra = json('scripts/examples.json');
 const exports = [];
 function describe(signature) {
   const element = signature.getParameters()[0];
-  if (!element) return [];
+  if (!element) return [[]];
   const props = checker.getTypeOfSymbolAtLocation(element, entry);
+  // One signature can describe multiple mutually exclusive sets of props.
+  return (props.isUnion() ? props.types : [props]).map(describeProps);
+}
+function describeProps(props) {
   const fields = checker.getPropertiesOfType(props);
   return fields
     .filter((field) => {
@@ -114,7 +118,7 @@ for (const item of symbols) {
       ? example.demo
       : undefined;
   const file = path.relative(root, source.getSourceFile().fileName);
-  const props = kind === 'component' ? signatures.map(describe) : [];
+  const props = kind === 'component' ? signatures.flatMap(describe) : [];
   const members = type
     .getProperties()
     .filter((p) => /^[A-Z]|^use[A-Z]/.test(p.name))
@@ -146,6 +150,20 @@ const btn = exports.find((x) => x.name === 'Button');
 assert.equal(btn.props.length, 2);
 assert.ok(btn.props.some((list) => list.some((p) => p.name === 'href' && p.required)));
 assert.ok(exports.find((x) => x.name === 'Form').members.includes('Item'));
+for (const [name, discriminant] of [
+  ['Select', 'mode'],
+  ['TreeSelect', 'multiple'],
+]) {
+  const entry = exports.find((item) => item.name === name);
+  assert.equal(entry.props.length, 2, name + ' single and multiple');
+  const multi = entry.props.find((fields) =>
+    fields.some((f) => f.name === discriminant && f.required),
+  );
+  assert(
+    multi?.some((f) => f.name === 'value' && f.type.includes('[]')),
+    name + ' array value',
+  );
+}
 const str = JSON.stringify(catalog, null, 2);
 assert.ok(!str.includes(root), 'local path leaked into metadata');
 fs.mkdirSync('dist', { recursive: true });
