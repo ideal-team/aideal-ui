@@ -18,10 +18,12 @@
   line-height: 1.5;
   text-decoration: none;
   cursor: pointer;
-  transition:
-    background 0.15s,
-    color 0.15s,
-    border-color 0.15s;
+  /* Interpolating foreground and background together can erase contrast mid-frame. */
+  transition: box-shadow 0.15s;
+}
+.ai-btn-cjk {
+  letter-spacing: 0.32em;
+  margin-inline-end: -0.32em;
 }
 .ai-btn[data-size='small'] {
   --btn-h: 26px;
