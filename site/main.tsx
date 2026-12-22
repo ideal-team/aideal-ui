@@ -331,6 +331,15 @@ function Docs({ view, id }: { view: string; id: string }) {
               {item.article && <a href={href(item.article)}>阅读配套专栏 →</a>}
               <a href={github + '/blob/main/' + item.file}>查看源码 ↗</a>
             </div>
+            {item.related && item.related.length > 0 && (
+              <nav aria-label="进阶示例" className="lib-related">
+                {item.related.map((file) => (
+                  <a key={file} href={href(file)}>
+                    {chapters.find((ch) => ch.file === file)?.title}
+                  </a>
+                ))}
+              </nav>
+            )}
             <Live file={item.article} name={item.name} />
             <h2>使用示例</h2>
             <p>

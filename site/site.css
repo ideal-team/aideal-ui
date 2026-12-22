@@ -711,3 +711,16 @@
     margin-top: 30px;
   }
 }
+
+.lib-related {
+  display: grid;
+  gap: 4px;
+  margin: 12px 0 20px;
+}
+.lib-related a {
+  color: var(--blue);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 4px 0;
+}

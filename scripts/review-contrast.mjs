@@ -18,7 +18,9 @@ export function inspectSamples(nodes) {
   function read(node) {
     const target = node.target;
     if (target.length !== 1) throw Error('Nested document');
-    const matches = document.querySelectorAll(target[0]);
+    const matches = node.element ? [node.element] : document.querySelectorAll(target[0]);
+    if (node.element && (!node.element.isConnected || node.element.ownerDocument !== document))
+      throw Error('Detached element');
     if (matches.length !== 1) throw Error('Selector matched ' + matches.length);
     const element = matches[0],
       css = getComputedStyle(element);
@@ -98,15 +100,16 @@ export function inspectSamples(nodes) {
   });
 }
 
-export async function reviewContrast(page, groups) {
+export async function reviewContrast(page, groups, references) {
   const nodes = groups
     .filter((group) => group.id === 'color-contrast')
     .flatMap((group) => group.nodes);
   if (!nodes.length) return;
   const samples = await page.evaluate(
     inspectSamples,
-    nodes.map(({ target }) => ({ target })),
+    references ?? nodes.map(({ target }) => ({ target })),
   );
+  if (samples.length !== nodes.length) throw Error('Audit node count changed during review');
   for (const [index, info] of samples.entries()) {
     if (info.error) {
       nodes[index].review = info;

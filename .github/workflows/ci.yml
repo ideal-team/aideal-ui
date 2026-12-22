@@ -37,7 +37,14 @@ jobs:
       - run: pnpm consumer
       - run: pnpm docs:build
       - run: test -s docs-dist/index.html
-      - run: pnpm exec playwright-core install --with-deps chromium
+      - name: Select browser for integration tests
+        run: |
+          if command -v google-chrome >/dev/null; then
+            google-chrome --version
+            echo "CHROME_CHANNEL=chrome" >> "$GITHUB_ENV"
+          else
+            pnpm exec playwright-core install --with-deps --only-shell chromium
+          fi
       - run: pnpm e2e
       - run: pnpm a11y
       - name: Preserve verified site for review

@@ -24,7 +24,7 @@ fs.writeFileSync(
     ';\nexport const catalog=' +
     JSON.stringify(catalog) +
     ' as unknown as Catalog;\n' +
-    'type Catalog={version:string;exports:{name:string;kind:string;description:string;file:string;props:{name:string;type:string;required:boolean;description:string}[][];members:string[];article?:string;example?:string}[]}',
+    'type Catalog={version:string;exports:{name:string;kind:string;description:string;file:string;props:{name:string;type:string;required:boolean;description:string}[][];members:string[];article?:string;example?:string;related?:string[]}[]}',
 );
 const result = await build({
   configFile: false,
@@ -51,7 +51,7 @@ const html = template
   .replace('/*JS*/', () => code.replace(/<\/script/gi, '<\\/script'));
 fs.mkdirSync('docs-dist', { recursive: true });
 fs.writeFileSync('docs-dist/index.html', html);
-for (const f of ['components.json', 'llms.txt', 'llms-full.txt'])
+for (const f of ['components.json', 'llms.txt', 'llms-full.txt', 'coverage.json'])
   fs.copyFileSync('dist/' + f, 'docs-dist/' + f);
 fs.writeFileSync('docs-dist/.nojekyll', '');
 console.log('Site size:', Buffer.byteLength(html), 'bytes');

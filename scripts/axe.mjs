@@ -39,8 +39,9 @@ async function audit(width, theme) {
   const heading = page.locator('.lib-article > h1');
   let current = '首页';
   async function inspect() {
-    const result = await page.evaluate(async () => {
+    const scanHandle = await page.evaluateHandle(async () => {
       const scan = await window.axe.run(document, {
+        elementRef: true,
         runOnly: {
           type: 'tag',
           values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'],
@@ -58,13 +59,26 @@ async function audit(width, theme) {
         })),
       });
       return {
-        axeVersion: scan.testEngine.version,
-        violations: scan.violations.map(summarize),
-        incomplete: scan.incomplete.map(summarize),
-        overflow: document.documentElement.scrollWidth - innerWidth,
+        nodes: scan.incomplete
+          .filter((group) => group.id === 'color-contrast')
+          .flatMap((group) => group.nodes.map(({ element, target }) => ({ element, target }))),
+        report: {
+          axeVersion: scan.testEngine.version,
+          violations: scan.violations.map(summarize),
+          incomplete: scan.incomplete.map(summarize),
+          overflow: document.documentElement.scrollWidth - innerWidth,
+        },
       };
     });
-    await reviewContrast(page, result.incomplete);
+    let result;
+    const nodes = await scanHandle.getProperty('nodes');
+    try {
+      result = await scanHandle.evaluate(({ report }) => report);
+      await reviewContrast(page, result.incomplete, nodes);
+    } finally {
+      await nodes.dispose();
+      await scanHandle.dispose();
+    }
     results.push({
       width,
       theme,
