@@ -97,6 +97,12 @@ try {
   );
   assert.equal(await page.getByRole('main').count(), 1);
   assert((await page.getByRole('group', { name: '可横向滚动的代码' }).count()) > 0);
+  await page.goto(url + '#/api/Watermark');
+  const verifyOrder = btn('核对订单');
+  await verifyOrder.waitFor();
+  assert(await verifyOrder.evaluate((el) => !el.closest('.ai-watermark')));
+  await verifyOrder.click();
+  assert(await btn('已核对').isDisabled());
   for (const item of api) {
     await page.goto(url + '#/api/' + item.name);
     await page

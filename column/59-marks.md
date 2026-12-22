@@ -5,10 +5,12 @@
 ## 先调整结构，再讨论颜色
 
 ```tsx
-import { Watermark, QRCode } from 'aideal-ui';
+import { useState } from 'react';
+import { Watermark, QRCode, Button } from 'aideal-ui';
 import 'aideal-ui/style.css';
 
 export default function Sample() {
+  const [confirmed, setConfirmed] = useState(false);
   const url = 'https://example.org/orders/42';
   return <section>
     <h2>演示数据 · 订单 42</h2>
@@ -16,16 +18,18 @@ export default function Sample() {
       <article style={{padding:32, minHeight:120}}>
         <h3>仓储核对单</h3>
         <p>商品 A，数量 3，待复核</p>
-        <button onClick={() => console.log('模拟核对')}>演示按钮</button>
       </article>
     </Watermark>
+    <Button type="primary" disabled={confirmed} onClick={() => setConfirmed(true)}>
+      {confirmed ? '已核对' : '核对订单'}
+    </Button>
     <QRCode value={url} label="样例订单入口二维码" size={256} />
     <p><a href={url}>样例地址（请替换为自己的站点）</a></p>
   </section>;
 }
 ```
 
-两个组件是兄弟节点。水印只覆盖凭证，二维码与文字入口都在它外面。短链和示例地址只是数据，组件不会主动访问或上传内容。真实页面中的文字入口和二维码目的地应保持一致。
+两个组件是兄弟节点。水印只覆盖凭证。第 75 篇复核了水印下的按钮对比度，当前示例把操作按钮与二维码一起移到水印外。短链和示例地址只是数据，组件不会主动访问或上传内容。真实页面中的文字入口和二维码目的地应保持一致。
 
 ## 一张网格如何覆盖任意高度
 

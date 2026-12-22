@@ -1,3 +1,4 @@
+import { reviewContrast } from './review-contrast.mjs';
 import { requireContrast } from './contrast.mjs';
 import { chromium } from 'playwright-core';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -63,6 +64,7 @@ async function audit(width, theme) {
         overflow: document.documentElement.scrollWidth - innerWidth,
       };
     });
+    await reviewContrast(page, result.incomplete);
     results.push({
       width,
       theme,
@@ -141,7 +143,13 @@ try {
 results.sort((a, b) => b.width - a.width || a.label.localeCompare(b.label, 'zh-CN'));
 const failed = results.filter((r) => r.violations.length || r.errors.length || r.overflow > 1);
 const count = (key) => results.reduce((total, r) => total + r[key].length, 0);
+const flagged = results.flatMap((r) => r.incomplete.flatMap((i) => i.nodes));
+const unreviewed = flagged.filter((n) => n.review?.passed === undefined);
+const contrastFailures = flagged.filter((n) => n.review?.passed === false);
 const summary = {
+  reviewed: flagged.length - unreviewed.length,
+  unreviewed: unreviewed.length,
+  contrastFailures: contrastFailures.length,
   widths,
   themes,
   toneChecks: checks.length,
@@ -163,4 +171,6 @@ for (const r of failed) {
   console.error(r.theme, r.width, r.label, ...messages, ...r.errors);
 }
 console.log('Accessibility audit (.generated/axe.json)', summary);
-if (failed.length) process.exitCode = 1;
+for (const node of [...contrastFailures, ...unreviewed].slice(0, 10))
+  console.error(node.target, node.review);
+if (failed.length || unreviewed.length || contrastFailures.length) process.exitCode = 1;
