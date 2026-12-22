@@ -49,3 +49,52 @@
     height: 1em;
   }
 }
+
+.ai-rate-track {
+  flex-wrap: wrap;
+}
+.ai-rate-pair {
+  display: inline-flex;
+}
+/* Each option owns half of the same glyph and an independent touch target. */
+.ai-rate-pair .ai-choice {
+  display: block;
+  overflow: hidden;
+  min-inline-size: 0;
+  inline-size: max(1.5rem, 24px);
+  font-size: 2.5rem;
+  line-height: 1.25;
+}
+.ai-rate-pair .ai-choice > span {
+  display: block;
+  text-align: center;
+  inline-size: 200%;
+}
+.ai-rate-pair [data-half='end'] .ai-choice > span {
+  margin-inline-start: -100%;
+}
+.ai-rate-pair .ai-choice > input {
+  z-index: 1;
+}
+.ai-rate-pair .ai-choice:has(input:checked) {
+  text-decoration: none;
+  box-shadow: inset 0 -3px currentColor;
+}
+.ai-rate-pair .ai-choice:focus-within {
+  outline-offset: -2px;
+}
+@media (forced-colors: active) {
+  .ai-rate-pair .ai-choice {
+    display: inline-flex;
+    inline-size: auto;
+    overflow: visible;
+    font-size: 1rem;
+  }
+  .ai-rate-pair .ai-choice > span {
+    display: none;
+  }
+  .ai-rate-pair [data-half]::after {
+    content: attr(data-score);
+    padding-inline: 0.25rem;
+  }
+}

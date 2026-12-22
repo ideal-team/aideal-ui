@@ -32,7 +32,7 @@
     "typecheck": "tsc --noEmit -p tsconfig.check.json",
     "test": "vitest run",
     "build": "father build && node scripts/finish.mjs && node scripts/catalog.mjs",
-    "check": "pnpm typecheck && pnpm test && pnpm build && node scripts/smoke.mjs && pnpm demos && pnpm mcp:test && pnpm eval:api && pnpm size && node scripts/check-csdn.mjs && node scripts/check-contrast.mjs",
+    "check": "pnpm typecheck && pnpm test && pnpm build && node scripts/smoke.mjs && pnpm demos && pnpm mcp:test && pnpm eval:api && pnpm size && node scripts/check-csdn.mjs && node scripts/check-contrast.mjs && node scripts/check-range.mjs",
     "prepack": "pnpm build",
     "demos": "node scripts/demos.mjs",
     "mcp": "node scripts/mcp.mjs",
