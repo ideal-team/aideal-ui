@@ -1,3 +1,4 @@
+import { waitForVirtualLayout } from './virtual-layout.mjs';
 import { reviewContrast } from './review-contrast.mjs';
 import { requireContrast } from './contrast.mjs';
 import { chromium } from 'playwright-core';
@@ -39,6 +40,7 @@ async function audit(width, theme) {
   const heading = page.locator('.lib-article > h1');
   let current = '首页';
   async function inspect() {
+    await waitForVirtualLayout(page);
     const scanHandle = await page.evaluateHandle(async () => {
       const scan = await window.axe.run(document, {
         elementRef: true,

@@ -1,3 +1,4 @@
+import { checkMeasuredRows } from './check-virtual-layout.mjs';
 import { requireContrast } from './contrast.mjs';
 import { chromium } from 'playwright-core';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
@@ -175,6 +176,7 @@ try {
   await btn('完成').click();
   await page.getByText('引导已完成', { exact: true }).waitFor();
 
+  await checkMeasuredRows(page, url);
   for (const item of api) {
     await page.goto(url + '#/api/' + item.name);
     await page
