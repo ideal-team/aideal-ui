@@ -104,7 +104,7 @@
   "TreeSelect": "从分层目录中选择节点，支持树形多选",
   "Trigger": "控制浮层的定位与显隐",
   "Typography": "标题、正文、行内标记和链接",
-  "Upload": "管理文件选择与上传任务",
+  "Upload": "上传文件，支持 action、表单字段、传输进度、取消、重试和自定义请求",
   "useClickOutside": "识别多个容器外部的指针事件",
   "useConfig": "读取当前作用域的配置",
   "useControllableState": "统一受控与非受控值的更新语义",

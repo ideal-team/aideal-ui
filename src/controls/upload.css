@@ -37,3 +37,20 @@
   padding: 0.4em 0.7em;
   cursor: pointer;
 }
+.ai-upload-notice {
+  color: var(--ai-muted);
+  overflow-wrap: anywhere;
+}
+.ai-upload-notice[data-rejected],
+.ai-upload li[data-status='error'] > span:nth-child(2) {
+  color: var(--ai-danger);
+}
+.ai-upload :is(button, input):focus-visible {
+  outline: 2px solid var(--ai-primary);
+  outline-offset: 3px;
+}
+.ai-upload button:disabled,
+.ai-upload input:disabled::file-selector-button {
+  cursor: not-allowed;
+  color: var(--ai-muted);
+}
