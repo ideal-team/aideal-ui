@@ -1,0 +1,63 @@
+:where(.ai-border-beam-host) {
+  position: relative;
+}
+
+.ai-border-beam {
+  position: absolute;
+  display: block;
+  border-radius: inherit;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: var(--ai-beam-width);
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes ai-beam-loop {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+
+@supports (offset-path: border-box) and
+  ((mask-composite: exclude) or (-webkit-mask-composite: xor)) {
+  .ai-border-beam {
+    -webkit-mask:
+      linear-gradient(white 0 0) content-box,
+      linear-gradient(white 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(white 0 0) content-box,
+      linear-gradient(white 0 0);
+    mask-composite: exclude;
+  }
+  .ai-border-beam::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: var(--ai-beam-size);
+    aspect-ratio: 1;
+    background-image: var(
+      --ai-beam-gradient,
+      linear-gradient(to left, var(--ai-primary) 0% 70%, transparent 100%)
+    );
+    offset-path: border-box;
+    offset-rotate: auto;
+    animation: ai-beam-loop var(--ai-beam-duration) linear var(--ai-beam-delay) infinite;
+  }
+  .ai-border-beam[data-paused]::before {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .ai-border-beam {
+    display: none !important;
+  }
+  .ai-border-beam::before {
+    animation: none;
+  }
+}
