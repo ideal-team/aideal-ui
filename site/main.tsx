@@ -2,14 +2,15 @@ import React, { useEffect, useState, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ConfigProvider, Button, Switch, Modal, ErrorBoundary } from 'aideal-ui';
 import 'aideal-ui/style.css';
-import { chapters, catalog } from '../.generated/data';
-import { demos } from '../.generated/demos';
+import { chapters, catalog, mapping } from '../.generated/data';
+import Course, { lesson } from './Course';
 import { components as liveComponents } from '../.generated/demos/components';
 import Showcase from './Showcase';
 import './site.css';
 import AiGuide, { CopyForAI } from './AiGuide';
 import { Code } from './Copy';
-const github = 'https://github.com/ideal-team/aideal-ui';
+import './handbook.css';
+
 const components = catalog.exports.filter((x) => x.kind === 'component');
 const groups: Record<string, string> = {
   controls: '数据录入',
@@ -21,12 +22,18 @@ const groups: Record<string, string> = {
   advanced: '高级交互',
 };
 const group = (c: (typeof components)[number]) => groups[c.file.split('/')[1]] ?? '基础与布局';
-const href = (file: string) => '#/read/' + file.split('-')[0];
+
 const apiLink = (name: string) => '#/api/' + name;
 const allResults = [
-  { href: '#/ai', label: 'AI 接入', detail: '按需求找组件、复制提示词、MCP 与命令行查询' },
+  { href: '#/ai', label: 'AI 接入', detail: '按需求找组件、复制提示词、查询属性和示例' },
   ...components.map((c) => ({ href: apiLink(c.name), label: c.name, detail: c.description })),
-  ...chapters.map((c) => ({ href: href(c.file), label: c.title, detail: '专栏' })),
+  { href: '#/read', label: '从零构建 React 组件库', detail: '开发专栏 · 课程目录' },
+  ...chapters.map((c) => ({
+    href: lesson(c.id),
+    label: c.id + '　' + c.t,
+    detail: '专栏 · ' + c.title,
+    keywords: c.names.join(' '),
+  })),
 ];
 function Mark() {
   return (
@@ -38,8 +45,16 @@ function Mark() {
 }
 function Find({ close }: { close: () => void }) {
   const [q, set] = useState('');
+  const word = q.trim().toLowerCase();
   const list = allResults
-    .filter((x) => (x.label + x.detail).toLowerCase().includes(q.trim().toLowerCase()))
+    .filter((x) =>
+      /^\d{1,3}$/.test(word)
+        ? x.href.startsWith('#/read/') && Number(x.href.slice(-3)) === Number(word)
+        : (x.label + x.detail + ('keywords' in x ? x.keywords : '')).toLowerCase().includes(word),
+    )
+    .sort((a, b) =>
+      word ? Number(b.label.toLowerCase() === word) - Number(a.label.toLowerCase() === word) : 0,
+    )
     .slice(0, 10);
   return (
     <Modal open title="搜索组件和专栏" footer={null} onCancel={close}>
@@ -82,20 +97,21 @@ function Home() {
         <div className="lib-wrap lib-intro">
           <div className="lib-lead">
             <div className="lib-meta">
-              <i /> REACT &nbsp;/&nbsp; TYPESCRIPT <span>v{catalog.version}</span>
+              <i /> REACT &nbsp;/&nbsp; TYPESCRIPT
             </div>
             <h1>
               AiDeal <em>UI</em>
             </h1>
-            <h2>从组件源码到可运行的界面</h2>
+            <h2>面向业务开发的 React 组件库</h2>
             <p>
-              在示例里试交互，在专栏里读实现。用同一份类型定义，为开发者和 AI 助手提供组件 API。
+              用 106 个组件搭建业务界面，直接试用交互、查阅
+              API。想自己写一套组件库？从一张订单开始，跟着专栏一步步实现。
             </p>
             <div className="lib-actions">
               <a className="lib-cta" href="#/api/Button">
                 浏览组件　→
               </a>
-              <a href="#/read/01">阅读专栏</a>
+              <a href="#/read">开发专栏</a>
               <a href="#/ai">AI 接入</a>
             </div>
           </div>
@@ -171,102 +187,99 @@ function Home() {
       <section className="lib-wrap lib-experience">
         <div className="lib-eyebrow">PLAYGROUND</div>
         <h2>订单工作台</h2>
-        <p>切换场景，体验不同组件的协作方式。数据仅保留在本次预览中。</p>
+        <p>创建订单，按金额排序，再试着向助手提问。操作只影响当前页面。</p>
         <ConfigProvider mode="light">
           <Showcase />
         </ConfigProvider>
       </section>
       <div className="lib-wrap lib-learn">
-        <div className="lib-eyebrow">UNDER THE HOOD</div>
-        <h2>跟着源码学设计</h2>
-        {['button', 'table-selection', 'ai-streaming']
-          .map((slug) => chapters.find((x) => x.file.endsWith('-' + slug + '.md'))!)
-          .filter(Boolean)
-          .map((c) => (
-            <a key={c.file} href={href(c.file)}>
-              {c.title}
-              <span>↗</span>
-            </a>
-          ))}
+        <div className="lib-eyebrow">开发专栏　/　12 章 · 126 课</div>
+        <h2>从零构建 React 组件库</h2>
+        <p>
+          先让预览按钮不再误提交，再把同一条规则写进类型、测试和 AI
+          的代码示例。最后，让另一支团队用你的组件库完成退款流程。
+        </p>
+        <div className="lib-actions">
+          <a className="lib-cta" href={lesson(1)}>
+            开始第一课　→
+          </a>
+          <a href="#/read">查看课程目录</a>
+          <a href="./orders.html">体验最终项目</a>
+        </div>
       </div>
     </>
   );
 }
-function Live({ file, name }: { file?: string; name?: string }) {
-  const Demo = name ? liveComponents[name] : file ? demos[file] : undefined;
+function Live({ name }: { name: string }) {
+  const Demo = liveComponents[name];
   if (!Demo) return null;
   return (
-    <div className="lib-live">
+    <div
+      className="lib-live"
+      onClick={(event) => {
+        const link = (event.target as Element).closest('a');
+        const hash = link?.getAttribute('href');
+        if (!hash?.startsWith('#') || hash.startsWith('#/') || event.defaultPrevented) return;
+        const anchor = document.getElementById(hash.slice(1));
+        if (hash === '#support' && (!anchor || anchor.getClientRects().length === 0)) {
+          event.preventDefault();
+          const button = Array.from(event.currentTarget.querySelectorAll('button')).find(
+            (x) => x.textContent === '客服备注' && !x.closest('li'),
+          );
+          button?.click();
+          button?.scrollIntoView({ block: 'center' });
+          return;
+        }
+        if (anchor && event.currentTarget.contains(anchor)) {
+          event.preventDefault();
+          anchor.scrollIntoView({ block: 'center' });
+        }
+      }}
+    >
       <div>交互示例</div>
       <ErrorBoundary
-        resetKey={file}
+        resetKey={name}
         fallback={(_, reset) => <Button onClick={reset}>重新加载示例</Button>}
       >
-        <Demo key={file} />
+        <Demo key={name} />
       </ErrorBoundary>
     </div>
   );
 }
-function Docs({ view, id }: { view: string; id: string }) {
+function Docs({ id }: { id: string }) {
   const [query, set] = useState('');
-  const item = components.find((c) => c.name === id);
-  const chapter = chapters.find((c) => c.file.split('-')[0] === id);
-  const index = chapter ? chapters.indexOf(chapter) : -1;
-  const match = (name: string) => name.toLowerCase().includes(query.toLowerCase());
-  const api = view === 'api';
-  const nav = api
-    ? ['基础与布局', ...Object.values(groups)].map((k) => ({
-        k,
-        items: components
-          .filter((x) => group(x) === k && match(x.name + x.description))
-          .map((x) => ({ href: apiLink(x.name), name: x.name, active: x === item })),
-      }))
-    : [
-        {
-          k: '全部章节',
-          items: chapters
-            .filter((x) => match(x.title))
-            .map((x) => ({ name: x.title, href: href(x.file), active: x === chapter })),
-        },
-      ];
+  const item = components.find((x) => x.name === id);
+  const lessonId = mapping[id]?.[0];
+  const nav = ['基础与布局', ...Object.values(groups)].map((k) => ({
+    k,
+    items: components
+      .filter(
+        (x) =>
+          group(x) === k &&
+          (x.name + x.description).toLowerCase().includes(query.trim().toLowerCase()),
+      )
+      .map((x) => ({ href: apiLink(x.name), name: x.name, active: x === item })),
+  }));
   const aside = useRef<HTMLElement>(null);
-  const prose = useRef<HTMLDivElement>(null);
-  React.useLayoutEffect(() => {
-    const root = prose.current;
-    if (!root) return;
-    const blocks = root.querySelectorAll<HTMLElement>('pre, .lib-table-scroll');
-    const refresh = () => {
-      for (const block of blocks) {
-        if (block.scrollWidth > block.clientWidth) {
-          block.tabIndex = 0;
-          block.setAttribute('role', 'group');
-          block.setAttribute(
-            'aria-label',
-            block.tagName === 'PRE' ? '可横向滚动的代码' : '可横向滚动的表格',
-          );
-        } else {
-          block.removeAttribute('tabindex');
-          block.removeAttribute('role');
-          block.removeAttribute('aria-label');
-        }
-      }
-    };
-    refresh();
-    const observer = new ResizeObserver(refresh);
-    blocks.forEach((block) => observer.observe(block));
-    return () => observer.disconnect();
-  }, [chapter]);
   useEffect(() => {
-    const a = aside.current?.querySelector<HTMLElement>('[aria-current]');
-    if (a && aside.current) aside.current.scrollTop = a.offsetTop - 160;
-  }, [id, view]);
+    const node = aside.current?.querySelector<HTMLElement>('[aria-current]');
+    if (!node && query) set('');
+    if (
+      node &&
+      aside.current &&
+      (!aside.current.contains(document.activeElement) ||
+        node.getBoundingClientRect().top < 80 ||
+        node.getBoundingClientRect().bottom > innerHeight)
+    )
+      aside.current.scrollTop = node.offsetTop - 160;
+  }, [id]);
   return (
     <div className="lib-manual lib-wrap">
       <aside ref={aside} className="lib-nav">
         <input
           type="search"
           className="lib-input"
-          placeholder={api ? '筛选组件' : '筛选文章'}
+          placeholder="筛选组件"
           aria-label="筛选目录"
           value={query}
           onChange={(e) => set(e.target.value)}
@@ -287,7 +300,7 @@ function Docs({ view, id }: { view: string; id: string }) {
       </aside>
       <select
         className="lib-mobile lib-input"
-        aria-label="选择章节或组件"
+        aria-label="选择组件"
         value={location.hash}
         onChange={(e) => (location.hash = e.target.value)}
       >
@@ -302,26 +315,30 @@ function Docs({ view, id }: { view: string; id: string }) {
         ))}
       </select>
       <article className="lib-article">
-        {api && item ? (
+        {item ? (
           <>
             <div className="lib-eyebrow">{group(item)} / API</div>
             <h1>{item.name}</h1>
             <p>{item.description}</p>
-            <div className="lib-page-links">
-              {item.article && <a href={href(item.article)}>阅读配套专栏 →</a>}
-              <a href={github + '/blob/main/' + item.file}>查看源码 ↗</a>
+            <div className="api-tools">
+              <a href={lesson(lessonId)}>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  width="17"
+                  height="17"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                >
+                  <path d="M12 6C8 3 5 4 2 5v14c3-1 6-2 10 1 4-3 7-2 10-1V5c-3-1-6-2-10 1v14" />
+                </svg>
+                实现原理 · 第 {String(lessonId).padStart(3, '0')} 课
+                <span aria-hidden="true">→</span>
+              </a>
               <CopyForAI key={item.name} item={item} />
             </div>
-            {item.related && item.related.length > 0 && (
-              <nav aria-label="进阶示例" className="lib-related">
-                {item.related.map((file) => (
-                  <a key={file} href={href(file)}>
-                    {chapters.find((ch) => ch.file === file)?.title}
-                  </a>
-                ))}
-              </nav>
-            )}
-            <Live file={item.article} name={item.name} />
+            <Live name={item.name} />
             <h2>使用示例</h2>
             <p>
               应用入口先引入 <code>import 'aideal-ui/style.css'</code>。
@@ -358,24 +375,7 @@ function Docs({ view, id }: { view: string; id: string }) {
                 </div>
               </React.Fragment>
             ))}
-            <p>常见原生属性已节选，完整约束请查看对应版本的声明文件。</p>
-          </>
-        ) : chapter ? (
-          <>
-            <div className="lib-eyebrow">AIDEAL UI / 开发专栏</div>
-            <h1>{chapter.title}</h1>
-            <Live file={chapter.file} />
-            <div
-              ref={prose}
-              className="lib-prose"
-              dangerouslySetInnerHTML={{ __html: chapter.html }}
-            />
-            <div className="lib-page-links">
-              {index > 0 && <a href={href(chapters[index - 1].file)}>← 上一篇</a>}
-              {index + 1 < chapters.length && (
-                <a href={href(chapters[index + 1].file)}>下一篇 →</a>
-              )}
-            </div>
+            <p>表中列出了常用的原生属性。完整类型可在编辑器中跳转到组件声明查看。</p>
           </>
         ) : (
           <a href="#/">返回首页</a>
@@ -387,9 +387,21 @@ function Docs({ view, id }: { view: string; id: string }) {
 function Website() {
   const [path, go] = useState(location.hash),
     [find, search] = useState(false),
-    [night, dark] = useState(false);
+    [night, dark] = useState(() => {
+      try {
+        return localStorage.getItem('aideal-night') === 'true';
+      } catch {
+        return false;
+      }
+    });
   const [, view, id] = path.split('/');
   const previous = useRef(path);
+  React.useLayoutEffect(() => {
+    if (view === 'read' && id && /^\d{1,2}$/.test(id) && +id > 0) {
+      history.replaceState(null, '', lesson(id));
+      go(location.hash);
+    }
+  }, [view, id]);
   useEffect(() => {
     const target = document.querySelector<HTMLElement>('main h1');
     document.title =
@@ -434,7 +446,7 @@ function Website() {
             <a aria-current={view === 'api' ? 'page' : undefined} href="#/api/Button">
               组件
             </a>
-            <a aria-current={view === 'read' ? 'page' : undefined} href="#/read/01">
+            <a aria-current={view === 'read' ? 'page' : undefined} href="#/read">
               专栏
             </a>
             <a aria-current={view === 'ai' ? 'page' : undefined} href="#/ai">
@@ -457,7 +469,16 @@ function Website() {
               <span>搜索</span>
               <kbd>⌘ K</kbd>
             </button>
-            <button aria-label="切换明暗主题" aria-pressed={night} onClick={() => dark(!night)}>
+            <button
+              aria-label="切换明暗主题"
+              aria-pressed={night}
+              onClick={() => {
+                dark(!night);
+                try {
+                  localStorage.setItem('aideal-night', String(!night));
+                } catch {}
+              }}
+            >
               <svg
                 width="20"
                 height="20"
@@ -479,25 +500,25 @@ function Website() {
                 )}
               </svg>
             </button>
-            <a href={github}>GitHub ↗</a>
           </div>
         </div>
       </header>
       <main>
         {view === 'ai' ? (
           <AiGuide items={components} />
-        ) : view === 'api' || view === 'read' ? (
-          <Docs key={view} view={view} id={id} />
+        ) : view === 'read' ? (
+          <Course id={id} />
+        ) : view === 'api' ? (
+          <Docs id={id || 'Button'} />
         ) : (
           <Home />
         )}
       </main>
       <footer className="lib-footer lib-wrap">
         <span>AiDeal UI　·　MIT</span>
-        <a href="#/api/Button">{components.length} 个组件入口</a>
-        <a href="#/read/01">{chapters.length} 篇专栏</a>
+        <a href="#/api/Button">{components.length} 个组件</a>
+        <a href="#/read">{chapters.length} 课 · 开发专栏</a>
         <a href="#/ai">AI 接入</a>
-        <a href={github}>GitHub ↗</a>
       </footer>
       {find && <Find close={() => search(false)} />}
     </ConfigProvider>

@@ -13,20 +13,9 @@ const files = [
   ['llms-full.txt', '完整说明', '阅读组件参数和代码示例'],
   ['components.json', '结构化目录', '按程序读取属性和重载'],
 ];
-const mcp = JSON.stringify(
-  {
-    mcpServers: {
-      'aideal-ui': { command: 'node', args: ['/path/to/aideal-ui/scripts/mcp.mjs'] },
-    },
-  },
-  null,
-  2,
-);
 const cli = [
-  'pnpm build',
-  'node scripts/cli.mjs search 部门',
-  'node scripts/cli.mjs info Select value',
-  'node scripts/cli.mjs example Select',
+  'curl -fsS https://ui.wliang.bond/components.json -o components.json',
+  'node -e \'const items = require("./components.json").exports; console.log(items.find(x => x.name === "Select").example)\'',
 ].join('\n');
 
 export function CopyForAI({ item }: { item: Item }) {
@@ -276,29 +265,18 @@ export default function AiGuide({ items }: { items: Item[] }) {
     <article className="lib-wrap lib-ai">
       <header>
         <div>
-          <div className="lib-eyebrow">开发指南　/　v{catalog.version}</div>
+          <div className="lib-eyebrow">开发指南　/　AI</div>
           <h1>AI 接入</h1>
           <p>
-            在本地检索 {items.length} 个组件条目。
+            输入需要解决的问题，从 {items.length} 个组件中选择合适的一个。
             {modelName
               ? '也可以让模型推荐组件、生成 TSX 并检查类型。'
-              : '可复制提示词，或启动本地服务接入模型。'}
+              : '复制组件资料和示例，交给编程助手。'}
           </p>
         </div>
         <Diagram />
       </header>
       <Picker items={items} />
-      {!modelName && (
-        <details className="lib-ai-setup">
-          <summary>如何接入模型，在这里生成代码？</summary>
-          <p>
-            当前为离线模式。把源码仓库的 <code>.env.example</code> 复制为 <code>.env.local</code>
-            ，在本机配置模型密钥。安装依赖后执行以下命令，从终端输出的地址进入。
-          </p>
-          <Code title="终端" text={'pnpm docs:build\npnpm ai:serve'} />
-          <a href="#/read/89">阅读第 89 篇 · 接入模型并检查类型 →</a>
-        </details>
-      )}
       <section className="lib-ai-files">
         <h2>下载组件文档</h2>
         <p>把文件添加到助手的项目上下文，或直接复制组件详情页里的提示词。</p>
@@ -326,28 +304,23 @@ export default function AiGuide({ items }: { items: Item[] }) {
         </div>
       </section>
       <section className="lib-ai-tools">
-        <h2>命令行查询</h2>
-        <p>在源码仓库安装依赖后，依次查找组件、核对单选与多选的 value 类型、读取示例。</p>
+        <h2>在本地查询组件</h2>
+        <p>
+          使用 curl 下载目录，再用 Node.js 提取 Select 的示例。把命令中的 Select
+          换成你想查的组件名。
+        </p>
         <Code title="终端" text={cli} />
       </section>
       <section className="lib-ai-tools" id="ai-mcp">
-        <h2>通过 MCP 查询</h2>
+        <h2>把组件资料接入编程助手</h2>
         <p>
-          构建完成后，复制配置到支持 stdio 的客户端。把示例路径换成仓库内{' '}
-          <code>scripts/mcp.mjs</code> 的绝对路径。服务可以读取组件源码，请只连接可信客户端。
+          让助手先查组件名，再核对参数和示例。以选择门店为例，先说明能否自由输入，再验证编号为 0
+          时能否正确提交。
         </p>
-        <Code title="JSON" text={mcp} />
-        <p>
-          先用 <code>search_components</code> 查用途，再把组件名传给{' '}
-          <code>get_component_api</code> 和 <code>get_component_examples</code>。用{' '}
-          <code>validate_component_usage</code> 检查属性名后，还要运行 TypeScript 检查。
-        </p>
-        <nav aria-label="AI 接入专栏" className="lib-related">
-          <a href="#/read/62">第 62 篇 · 探索全部 9 个 MCP 工具 →</a>
-          <a href="#/read/63">第 63 篇 · 检验助手拿到的组件说明 →</a>
-          <a href="#/read/88">第 88 篇 · 从一句需求到能编译的代码 →</a>
-          <a href="#/read/89">第 89 篇 · 接入模型并检查类型 →</a>
-        </nav>
+        <div className="lib-actions">
+          <a href="./assistant.html">试用组件助手</a>
+          <a href="#/read/101">从零实现 MCP 工具　→</a>
+        </div>
       </section>
     </article>
   );
