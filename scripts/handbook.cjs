@@ -29,7 +29,9 @@ const write = (file, s) => {
   fs.writeFileSync(file, s);
 };
 const json = (file, obj) => write(file, JSON.stringify(obj));
-const base = 'https://ui.wliang.bond/';
+const base = (process.env.AIDEAL_SITE_URL || 'https://ui.wliang.bond/').replace(/\/?$/, '/');
+// The URL is also embedded in copyable shell commands and TSX examples.
+assert.match(base, /^https:\/\/[\w.-]+(?:\/[\w.-]+)*\/$/, 'Invalid AIDEAL_SITE_URL');
 const map = load(src + 'components-map.json');
 const catalog = load('dist/components.json');
 const apis = catalog.exports.filter((x) => x.kind === 'component');
@@ -194,6 +196,9 @@ const types =
 write(
   '.generated/data.ts',
   types +
+    '\nexport const siteUrl=' +
+    JSON.stringify(base) +
+    ';' +
     '\nexport const catalog=' +
     JSON.stringify(catalog) +
     ' as unknown as Catalog;\nexport const chapters=' +

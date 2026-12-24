@@ -156,15 +156,21 @@ function Article({
       root.querySelectorAll<HTMLElement>('pre,.lib-table-scroll').forEach((el) => {
         if (el.scrollWidth > el.clientWidth) {
           el.tabIndex = 0;
+          el.setAttribute('role', 'group');
           el.setAttribute(
             'aria-label',
             el.matches('pre') ? '横向滚动查看代码' : '横向滚动查看表格',
           );
-        } else el.removeAttribute('tabindex');
+        } else {
+          el.removeAttribute('tabindex');
+          el.removeAttribute('role');
+          el.removeAttribute('aria-label');
+        }
       });
       scroll();
     };
     const observer = new ResizeObserver(refresh);
+    refresh();
     observer.observe(root);
     const copy = async (e: MouseEvent) => {
       const button = (e.target as HTMLElement).closest('button');
@@ -244,9 +250,11 @@ function Article({
         </div>
         {n === 1 && <OrderTest />}
         {demo && (
-          <a className="lesson-demo" href={'./' + demo[0]}>
-            {demo[1]}　→
-          </a>
+          <div>
+            <a className="lesson-demo" href={'./' + demo[0]}>
+              {demo[1]}　→
+            </a>
+          </div>
         )}
         {body ? (
           <Text key={c.id} content={body.html} root={prose} size={size} />
@@ -476,7 +484,7 @@ export default function Course({ id }: { id?: string }) {
     new Set(get<string[]>('done', []).filter((x) => chapters.some((c) => c.id === x))),
   );
   const q = filter.trim().toLowerCase();
-  const aside = useRef<HTMLElement>(null);
+  const courseList = useRef<HTMLDivElement>(null);
   const [open, expand] = useState<number[]>([chapter?.s]);
   useLayoutEffect(() => {
     if (chapter) {
@@ -485,7 +493,7 @@ export default function Course({ id }: { id?: string }) {
     }
   }, [chapter]);
   useLayoutEffect(() => {
-    const root = aside.current;
+    const root = courseList.current;
     const active = root?.querySelector<HTMLElement>('[aria-current]');
     if (root && active && !q && open.includes(chapter.s))
       root.scrollTop = active.offsetTop - root.clientHeight * 0.36;
@@ -502,7 +510,7 @@ export default function Course({ id }: { id?: string }) {
     .filter((g) => g.list.length);
   return (
     <div className="lib-wrap lib-manual hand-reader">
-      <aside className="lib-nav hand-nav" ref={aside} aria-label="专栏目录">
+      <aside className="lib-nav hand-nav" aria-label="专栏目录">
         <div className="hand-start">
           <a href="#/read">课程目录</a>
           <span>已完成 {progress.size} / 126</span>
@@ -516,27 +524,33 @@ export default function Course({ id }: { id?: string }) {
             onChange={(e) => search(e.target.value)}
           />
         </div>
-        {filtered.map((g) => (
-          <details key={g.s} open={!!q || open.includes(g.s)}>
-            <summary
-              onClick={(e) => {
-                e.preventDefault();
-                if (!q)
-                  expand(open.includes(g.s) ? open.filter((x) => x !== g.s) : [...open, g.s]);
-              }}
-            >
-              <span>{num(g.s)}</span>
-              {g.title}
-            </summary>
-            {g.list.map((x) => (
-              <a href={lesson(x.id)} aria-current={x === chapter ? 'page' : undefined} key={x.id}>
-                <small>{progress.has(x.id) ? '✓' : x.id}</small>
-                {x.t}
-              </a>
-            ))}
-          </details>
-        ))}
-        {!filtered.length && <p>没有找到对应课程。</p>}
+        <div className="hand-lessons" ref={courseList}>
+          {filtered.map((g) => (
+            <details key={g.s} open={!!q || open.includes(g.s)}>
+              <summary
+                onClick={(e) => {
+                  e.preventDefault();
+                  if (!q)
+                    expand(open.includes(g.s) ? open.filter((x) => x !== g.s) : [...open, g.s]);
+                }}
+              >
+                <span>{num(g.s)}</span>
+                {g.title}
+              </summary>
+              {g.list.map((x) => (
+                <a
+                  href={lesson(x.id)}
+                  aria-current={x === chapter ? 'page' : undefined}
+                  key={x.id}
+                >
+                  <small>{progress.has(x.id) ? '✓' : x.id}</small>
+                  {x.t}
+                </a>
+              ))}
+            </details>
+          ))}
+          {!filtered.length && <p>没有找到对应课程。</p>}
+        </div>
       </aside>
       <select
         className="lib-mobile lib-input"

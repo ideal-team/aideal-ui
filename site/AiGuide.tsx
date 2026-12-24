@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { catalog } from '../.generated/data';
+import { catalog, siteUrl } from '../.generated/data';
 import { searchComponents } from '../scripts/component-search.mjs';
 import { promptFor } from '../scripts/ai-prompt.mjs';
 import { ModelPreview, modelName, requestModel } from './ModelPreview';
@@ -14,7 +14,7 @@ const files = [
   ['components.json', '结构化目录', '按程序读取属性和重载'],
 ];
 const cli = [
-  'curl -fsS https://ui.wliang.bond/components.json -o components.json',
+  `curl -fsS ${siteUrl}components.json -o components.json`,
   'node -e \'const items = require("./components.json").exports; console.log(items.find(x => x.name === "Select").example)\'',
 ].join('\n');
 

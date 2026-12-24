@@ -36,6 +36,8 @@ jobs:
       - run: pnpm check
       - run: pnpm consumer
       - run: pnpm docs:build
+        env:
+          AIDEAL_SITE_URL: https://ideal-team.github.io/aideal-ui/
       - run: test -s docs-dist/index.html
       - name: Select browser for integration tests
         run: |

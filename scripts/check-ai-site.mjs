@@ -1,9 +1,14 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { pathToFileURL } from 'node:url';
+import {
+  siteURL as url,
+  mountSite,
+  openComponentChecks,
+  openLesson,
+  lessons,
+} from './test-site.mjs';
 import { chromium } from 'playwright-core';
 
-const url = pathToFileURL('docs-dist/index.html').href;
 const catalog = JSON.parse(readFileSync('docs-dist/components.json', 'utf8'));
 const components = catalog.exports.filter((item) => item.kind === 'component');
 const examples = [
@@ -21,10 +26,7 @@ try {
   const errors = [];
   page.setDefaultTimeout(5000);
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.route(/^https?:/, (route) => {
-    errors.push('External request: ' + route.request().url());
-    return route.abort();
-  });
+  await mountSite(page, errors);
   // Capture the payload at the browser boundary without touching the system clipboard.
   await page.addInitScript(() => {
     Object.defineProperty(navigator, 'clipboard', {
@@ -124,20 +126,40 @@ try {
   await select.waitFor();
   await checkPrompt(result, 'Select', 'options', custom);
 
-  // A file: page must point at the bundled files even when Chrome ignores download.
+  // The published catalog keeps package API signatures but replaces package-only
+  // examples and article paths with the site demos and public lesson links.
+  const signatures = (data) => data.exports.map(({ article, related, example, ...api }) => api);
+  const pkg = JSON.parse(readFileSync('dist/components.json', 'utf8'));
+  assert.equal(catalog.version, pkg.version);
+  assert.deepEqual(signatures(catalog), signatures(pkg));
+  const index = readFileSync('docs-dist/llms.txt', 'utf8');
+  const full = readFileSync('docs-dist/llms-full.txt', 'utf8');
+  assert.ok(full.startsWith(index));
+  for (const item of components) {
+    assert.ok(index.includes('#/api/' + item.name + ')'), item.name);
+    assert.ok(full.includes('## ' + item.name + '\n'), item.name);
+    assert.ok(full.includes(item.example.trim()), item.name);
+    assert.equal(
+      item.example,
+      readFileSync('.generated/demos/api-' + item.name + '.tsx', 'utf8'),
+    );
+  }
   for (const filename of ['llms.txt', 'llms-full.txt', 'components.json']) {
     const link = page.locator('a[download="' + filename + '"]');
     await link.waitFor();
     const target = await link.evaluate((anchor) => anchor.href);
     assert.equal(target, new URL(filename, url).href);
-    assert.deepEqual(readFileSync(new URL(target)), readFileSync('dist/' + filename));
+    const bytes = await page.evaluate(async (href) => (await fetch(href)).text(), target);
+    assert.equal(bytes, readFileSync('docs-dist/' + filename, 'utf8'));
   }
-  const mcp = page.locator('#ai-mcp pre').filter({ hasText: 'mcpServers' });
-  const config = JSON.parse(await mcp.innerText()).mcpServers['aideal-ui'];
-  assert.equal(config.command, 'node');
-  assert.ok(config.args.includes('/path/to/aideal-ui/scripts/mcp.mjs'));
-  await button('复制代码', page.locator('#ai-mcp')).click();
-  assert.equal(await page.evaluate(() => window.lastPrompt), await mcp.textContent());
+  const terminal = page.getByRole('region', { name: '终端' });
+  assert.match(await terminal.innerText(), /curl -fsS .*components\.json -o components\.json/);
+  assert.ok((await terminal.innerText()).includes('Select'));
+  await button('复制代码', page.locator('.lib-code')).click();
+  assert.equal(await page.evaluate(() => window.lastPrompt), await terminal.textContent());
+  const mcp = page.locator('#ai-mcp');
+  assert.equal(await mcp.locator('a[href="./assistant.html"]').count(), 1);
+  assert.equal(await mcp.locator('a[href="#/read/101"]').count(), 1);
 
   for (const mode of ['light', 'dark']) {
     if (mode === 'dark') await button('切换明暗主题').click();
@@ -148,15 +170,15 @@ try {
       const delta = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       assert.ok(delta <= 1, mode + ' ' + width + 'px: page overflow ' + delta + 'px');
     }
-    await mcp.focus();
+    await terminal.focus();
     assert.ok(
-      await mcp.evaluate(
+      await terminal.evaluate(
         (el) => el === document.activeElement && el.scrollWidth > el.clientWidth,
       ),
     );
-    await mcp.press('ArrowRight');
-    await page.waitForFunction((el) => el.scrollLeft > 0, await mcp.elementHandle());
-    await mcp.evaluate((el) => {
+    await terminal.press('ArrowRight');
+    await page.waitForFunction((el) => el.scrollLeft > 0, await terminal.elementHandle());
+    await terminal.evaluate((el) => {
       el.scrollLeft = 0;
     });
     await page.setViewportSize({ width: 1280, height: 810 });
@@ -185,8 +207,17 @@ try {
   await page.keyboard.press('Escape');
   await fallback.waitFor({ state: 'hidden' });
 
-  // Exercise the TSX extracted from the article, including a valid falsy key.
-  await page.goto(url + '#/read/88');
+  await page.goto(url + '#/ai');
+  await mcp.locator('a[href="#/read/101"]').click();
+  await page.waitForURL(url + '#/read/101');
+  await openLesson(page, lessons[100]);
+  await page
+    .locator('.lib-prose pre code')
+    .filter({ hasText: 'inputSchema' })
+    .first()
+    .waitFor({ state: 'attached' });
+  // Keep the controlled Select regression case, including a valid falsy key.
+  await openComponentChecks(page);
   const demo = page.locator('.lib-live');
   const output = demo.locator('output');
   await output.waitFor();

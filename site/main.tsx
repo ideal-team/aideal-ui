@@ -433,7 +433,7 @@ function Website() {
   }, []);
   return (
     <ConfigProvider mode={night ? 'dark' : 'light'} className="lib-site">
-      <header className="lib-header" data-home={!view || undefined}>
+      <header className="lib-header" data-view={view || 'home'}>
         <div className="lib-wrap">
           <a className="lib-word" href="#/">
             <Mark />

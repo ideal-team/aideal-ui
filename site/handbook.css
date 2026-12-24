@@ -310,11 +310,7 @@
 }
 .hand-start {
   flex-wrap: wrap;
-  position: sticky;
-  top: 0;
-  background: var(--ai-surface);
   padding: 24px 0 13px;
-  z-index: 2;
 }
 .hand-start a {
   font-weight: 640;
@@ -344,6 +340,19 @@
 .hand-nav {
   padding-top: 0;
   padding-right: 16px;
+  padding-bottom: 0;
+}
+@media (min-width: 741px) {
+  .hand-nav {
+    display: grid;
+    grid-template-rows: auto minmax(60px, 1fr);
+  }
+}
+.hand-lessons {
+  position: relative;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding-bottom: 40px;
 }
 .hand-nav input {
   font-size: 14px;
@@ -405,10 +414,15 @@
   text-wrap: pretty;
 }
 .hand-head a,
-.hand-api a,
-.lesson-demo {
+.hand-api a {
   color: var(--blue);
   text-decoration: none;
+}
+.lesson-demo {
+  color: var(--blue);
+  display: inline-block;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .hand-head .lib-eyebrow {
   letter-spacing: 0.5px;
@@ -611,6 +625,7 @@
   padding-block: 12px;
 }
 .hand-outline summary {
+  line-height: 32px;
   font-size: 14px;
   font-weight: 560;
 }

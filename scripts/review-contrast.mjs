@@ -40,12 +40,13 @@ export function inspectSamples(nodes) {
         throw Error('Unsupported blend ' + el.tagName);
       if (s.backgroundImage !== 'none') {
         if (
-          !el.matches('.lib-hero, .ad-stats') ||
+          !el.matches('.lib-hero, .ad-stats, .outline-lead') ||
           !s.backgroundImage.startsWith('linear-gradient(')
         )
           throw Error('Unsupported background ' + s.backgroundImage.slice(0, 60));
-        const stops = s.backgroundImage.match(/rgb\([^)]+\)/g)?.map(sample);
-        if (!stops?.length || stops.some((c) => c[3] !== 255))
+        // A computed color-mix(in srgb, ...) stop is serialized as color(srgb ...).
+        const stops = s.backgroundImage.match(/rgb\([^)]+\)|color\(srgb [^)]+\)/g)?.map(sample);
+        if (!stops || stops.length < 2 || stops.some((c) => c[3] !== 255))
           throw Error('Unsupported gradient');
         // Each channel is bounded by its extrema over the entire gradient.
         method.push('gradient');

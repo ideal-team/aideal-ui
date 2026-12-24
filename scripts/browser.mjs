@@ -1,29 +1,23 @@
 import { checkMeasuredRows } from './check-virtual-layout.mjs';
 import { requireContrast } from './contrast.mjs';
 import { chromium } from 'playwright-core';
-import { readFileSync, existsSync, readdirSync } from 'node:fs';
-import { pathToFileURL } from 'node:url';
+import { readFileSync, existsSync } from 'node:fs';
+import { lessons, siteURL as url, mountSite, openLesson } from './test-site.mjs';
 import assert from 'node:assert/strict';
 const chrome = existsSync('/Applications/Google Chrome.app') ? 'chrome' : undefined;
 const browser = await chromium.launch({
   channel: process.env.CHROME_CHANNEL || (process.env.CI ? undefined : chrome),
 });
-const url = pathToFileURL('docs-dist/index.html').href;
 const api = JSON.parse(readFileSync('docs-dist/components.json', 'utf8')).exports.filter(
   (e) => e.kind === 'component',
 );
-const articles = readdirSync('column')
-  .filter((f) => f.endsWith('.md'))
-  .sort();
+const mapping = JSON.parse(readFileSync('site/handbook/components-map.json', 'utf8'));
 try {
-  const page = await browser.newPage();
+  const page = await browser.newPage({ serviceWorkers: 'block' });
   const errors = [];
   page.setDefaultTimeout(5000);
   page.on('pageerror', (e) => errors.push(e.message));
-  page.on('request', (request) => {
-    if (/^https?:/.test(request.url())) errors.push('External request: ' + request.url());
-  });
-  await page.route('https://**/*', (route) => route.abort());
+  await mountSite(page, errors);
   await page.goto(url);
   const btn = (name) => page.getByRole('button', { name, exact: true });
   const tab = (name) => page.getByRole('tab', { name, exact: true });
@@ -92,13 +86,23 @@ try {
   );
   await page.keyboard.press('ArrowRight');
   await page.waitForFunction(() => document.querySelector('.lib-code pre').scrollLeft > 0);
+  // Old bookmarks must resolve to the canonical three-digit URL and the current title.
   await page.goto(url + '#/read/04');
   await page.waitForFunction(
-    () =>
-      document.activeElement?.matches('.lib-article > h1') && document.title.startsWith('04 ·'),
+    (title) =>
+      location.hash === '#/read/004' &&
+      document.activeElement?.matches('.hand-article > h1') &&
+      document.title === title + ' · AiDeal UI',
+    lessons[3].t,
   );
   assert.equal(await page.getByRole('main').count(), 1);
-  assert((await page.getByRole('group', { name: '可横向滚动的代码' }).count()) > 0);
+  const scrollable = page
+    .locator('.lib-prose pre[tabindex="0"][aria-label="横向滚动查看代码"]')
+    .first();
+  await scrollable.waitFor();
+  await scrollable.focus();
+  await page.keyboard.press('ArrowRight');
+  await page.waitForFunction(() => document.activeElement.scrollLeft > 0);
   // Test the frames between the endpoints, with motion enabled.
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto(url + '#/api/Button');
@@ -176,7 +180,7 @@ try {
   await btn('完成').click();
   await page.getByText('引导已完成', { exact: true }).waitFor();
 
-  await checkMeasuredRows(page, url);
+  await checkMeasuredRows(page);
   for (const item of api) {
     await page.goto(url + '#/api/' + item.name);
     await page
@@ -191,29 +195,24 @@ try {
       await btn('再次提醒').click();
       await page.getByText('回执已归档', { exact: true }).waitFor();
     }
-    if (item.name === 'Select') {
-      const advanced = page.getByRole('navigation', { name: '进阶示例' });
-      assert.equal(await advanced.locator('a[href="#/read/76"]').count(), 1);
-    }
+    const id = String(mapping[item.name][0]).padStart(3, '0');
+    const target = '#/read/' + id;
+    assert.equal(await page.locator('.api-tools a').getAttribute('href'), target, item.name);
+    assert.equal(new URL(item.article).hash, target, item.name);
     await widthOk(item.name);
     assert.equal(await page.locator('.lib-live').count(), 1, item.name);
     assert.equal(await btn('重新加载示例').count(), 0, item.name);
   }
-  for (const file of articles) {
-    const id = file.split('-')[0];
-    await page.goto(url + '#/read/' + id);
-    await page
-      .locator('.lib-article>h1')
-      .filter({ hasText: new RegExp('^' + id + ' ·') })
-      .waitFor();
-    await widthOk(file);
+  for (const lesson of lessons) {
+    await openLesson(page, lesson);
+    await widthOk(lesson.id);
   }
   console.log(
     'Verified workbench, search, modal focus,',
     api.length,
     'component pages and',
-    articles.length,
-    'chapters',
+    lessons.length,
+    'lessons',
   );
   assert.deepEqual(errors, []);
 } finally {

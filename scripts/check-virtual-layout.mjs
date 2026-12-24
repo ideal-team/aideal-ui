@@ -1,13 +1,14 @@
+import { openComponentChecks } from './test-site.mjs';
 import assert from 'node:assert/strict';
 import { waitForVirtualLayout } from './virtual-layout.mjs';
 import { reviewContrast } from './review-contrast.mjs';
 
 // Exercise the rows after measurement, including items initially outside the window.
-export async function checkMeasuredRows(page, url) {
+export async function checkMeasuredRows(page) {
+  await openComponentChecks(page);
   const values = [];
   for (const width of [390, 1280]) {
     await page.setViewportSize({ width, height: 840 });
-    await page.goto(url + '#/read/24');
     const region = page.getByRole('list', { name: '异常记录', exact: true });
     await region.waitFor();
     for (const theme of ['dark', 'light']) {

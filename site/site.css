@@ -612,8 +612,9 @@
   }
 }
 @media (max-width: 740px) {
-  /* Let the theme controls scroll past the header on small screens. */
-  .lib-header[data-home] {
+  /* Keep the header from obscuring theme controls or AI suggestions on phones. */
+  .lib-header[data-view='home'],
+  .lib-header[data-view='ai'] {
     position: static;
   }
   .lib-manual {

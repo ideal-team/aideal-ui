@@ -2,20 +2,16 @@ import { waitForVirtualLayout } from './virtual-layout.mjs';
 import { reviewContrast } from './review-contrast.mjs';
 import { requireContrast } from './contrast.mjs';
 import { chromium } from 'playwright-core';
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { pathToFileURL } from 'node:url';
+import { lessons, siteURL as url, mountSite, openLesson } from './test-site.mjs';
 
 const chrome = existsSync('/Applications/Google Chrome.app') ? 'chrome' : undefined;
 const axe = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
-const url = pathToFileURL('docs-dist/index.html').href;
 const components = JSON.parse(readFileSync('docs-dist/components.json', 'utf8')).exports.filter(
   (item) => item.kind === 'component',
 );
-const articles = readdirSync('column')
-  .filter((file) => file.endsWith('.md'))
-  .sort();
-if (!articles.length || !components.some(({ name }) => name === 'Modal')) {
+if (!lessons.length || !components.some(({ name }) => name === 'Modal')) {
   throw new Error('Missing articles or component catalog. Build the site before auditing.');
 }
 const widths = [1280, 390];
@@ -29,12 +25,13 @@ const browser = await chromium.launch({
 async function audit(width, theme) {
   const page = await browser.newPage({
     viewport: { width, height: 840 },
+    serviceWorkers: 'block',
     reducedMotion: 'reduce',
   });
   page.setDefaultTimeout(10000);
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.route(/^https?:/, (route) => route.abort());
+  await mountSite(page, errors);
   const button = (name) => page.getByRole('button', { name, exact: true });
   const tab = (name) => page.getByRole('tab', { name, exact: true });
   const heading = page.locator('.lib-article > h1');
@@ -143,11 +140,13 @@ async function audit(width, theme) {
         await page.waitForFunction(() => document.activeElement?.textContent === '查看订单');
       }
     }
-    for (const file of articles) {
-      current = file;
-      const id = file.split('-')[0];
-      await page.goto(url + '#/read/' + id);
-      await heading.filter({ hasText: new RegExp('^' + id + ' ·') }).waitFor();
+    current = '专栏目录';
+    await page.goto(url + '#/read');
+    await page.locator('.outline-unit').first().waitFor();
+    await inspect();
+    for (const lesson of lessons) {
+      current = lesson.id + ' · ' + lesson.t;
+      await openLesson(page, lesson);
       await inspect();
     }
   } catch (error) {
@@ -178,7 +177,7 @@ const summary = {
   themes,
   toneChecks: checks.length,
   components: components.length,
-  articles: articles.length,
+  articles: lessons.length,
   states: results.length,
   failed: failed.length,
   violations: count('violations'),
